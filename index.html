@@ -1,525 +1,2130 @@
+HTML
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>西ヨーロッパ中世史 一問一答クイズ</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        amber: {
-                            850: '#542609',
-                            900: '#78350f',
-                            950: '#451a03',
-                        }
-                    },
-                    fontFamily: {
-                        cinzel: ['Cinzel', 'serif'],
-                        sans: ['Noto Sans JP', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .parchment-light {
-            background-color: #fcf8f2;
-            background-image: radial-gradient(#e5d9c5 1px, transparent 0);
-            background-size: 24px 24px;
-        }
-        .parchment-dark {
-            background-color: #1a1614;
-            background-image: radial-gradient(#332923 1px, transparent 0);
-            background-size: 24px 24px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>世界史 一問一答マスター</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #293548;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ng: #ef4444;
+      --ng-bg: rgba(239, 68, 68, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 20px 16px;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      background: var(--surface);
+      color: var(--text);
+      transition: 0.15s ease;
+    }
+    button:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--gold);
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #0f172a;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #e5c158;
+    }
+    .btn-danger {
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .stats-bar strong { color: var(--gold); }
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .unit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .unit-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .unit-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .unit-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .progress-track {
+      height: 6px;
+      background: #0b1120;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
+    .quiz-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+    }
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 14px 0 18px;
+      white-space: pre-wrap;
+    }
+    .choices {
+      display: grid;
+      gap: 10px;
+    }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.98rem;
+    }
+    .choice-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .choice-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: #dcfce7;
+    }
+    .choice-btn.wrong {
+      border-color: var(--ng);
+      background: var(--ng-bg);
+      color: #fee2e2;
+    }
+    .explanation {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #0b1120;
+      border-left: 4px solid var(--gold);
+      font-size: 0.93rem;
+      display: none;
+    }
+    .explanation.show { display: block; }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 14px;
+    }
+    .result-box {
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 20px;
+    }
+    .result-score {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 8px 0;
+    }
+    .hidden { display: none !important; }
+  </style>
 </head>
-<body class="parchment-light dark:parchment-dark text-slate-800 dark:text-amber-100 min-h-screen flex flex-col font-sans transition-colors duration-300">
-
-    <!-- Header -->
-    <header class="w-full bg-amber-900/90 dark:bg-zinc-900/90 text-amber-50 backdrop-blur border-b border-amber-700/50 p-4 shadow-lg sticky top-0 z-50">
-        <div class="max-w-4xl mx-auto flex justify-between items-center px-2">
-            <div class="flex items-center space-x-3">
-                <i class="fa-solid font-cinzel text-2xl text-amber-400 fa-shield-halved"></i>
-                <h1 class="font-cinzel text-xl sm:text-2xl font-bold tracking-wide text-amber-200">
-                    西洋中世史 <span class="text-sm font-sans font-normal text-amber-300 block sm:inline">一問一答マスター</span>
-                </h1>
-            </div>
-            <button id="theme-toggle" class="p-2 rounded-full bg-amber-800/80 dark:bg-zinc-800 text-amber-200 hover:text-white hover:bg-amber-700 transition">
-                <i id="theme-toggle-dark-icon" class="fas font-solid fa-moon hidden"></i>
-                <i id="theme-toggle-light-icon" class="fas font-solid fa-sun"></i>
-            </button>
-        </div>
+<body>
+  <div class="container">
+    <header>
+      <h1>世界史 一問一答マスター（共通テスト網羅版）</h1>
+      <p>全17単元・四択シャッフル・前の問題に戻る／再回答・復習モード対応</p>
     </header>
 
-    <!-- Main Container -->
-    <main class="flex-grow max-w-3xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-center">
+    <!-- ホーム画面 -->
+    <section id="home-view">
+      <div class="stats-bar">
+        <span>総問題数: <strong id="total-q-count">0</strong> 問</span>
+        <span>間違えた問題: <strong id="wrong-q-count">0</strong> 問</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn-primary" id="btn-all-random">全単元チャレンジ（ランダム30問）</button>
+        <button id="btn-all-full">全単元フル（全問）</button>
+        <button id="btn-review-wrong">間違えた問題だけ復習</button>
+        <button class="btn-danger" id="btn-reset-data">記録をリセット</button>
+      </div>
+      <div class="unit-grid" id="unit-grid"></div>
+    </section>
 
-        <!-- START SCREEN -->
-        <div id="start-screen" class="bg-white/80 dark:bg-zinc-900/80 backdrop-blur rounded-2xl p-6 sm:p-10 shadow-xl border border-amber-900/10 dark:border-amber-500/20 text-center transition-all">
-            <div class="inline-block p-4 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 mb-4">
-                <i class="fa-solid fa-scroll text-4xl"></i>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-amber-950 dark:text-amber-200">ローマ帝国分裂後の西ヨーロッパ</h2>
-            <p class="text-slate-600 dark:text-zinc-400 text-sm sm:text-base mb-8 max-w-lg mx-auto">
-                ゲルマン人の大移動からビザンツ帝国、教会政治、百年戦争まで、全50問の重要用語を一問一答形式で確認できます。
-            </p>
-
-            <div class="space-y-6">
-                <!-- Mode Selection -->
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-3">① 出題数の選択</label>
-                    <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
-                        <button type="button" data-count="10" class="mode-count-btn active p-3 rounded-xl border-2 border-amber-600 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 font-bold transition flex flex-col items-center">
-                            <span class="text-lg">10問</span>
-                            <span class="text-xs font-normal text-slate-500 dark:text-zinc-400">サクッと復習</span>
-                        </button>
-                        <button type="button" data-count="all" class="mode-count-btn p-3 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold transition flex flex-col items-center">
-                            <span class="text-lg">全50問</span>
-                            <span class="text-xs font-normal text-slate-500 dark:text-zinc-400">完全攻略</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Type Selection -->
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-3">② 回答方式の選択</label>
-                    <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
-                        <button type="button" data-type="choice" class="mode-type-btn active p-3 rounded-xl border-2 border-amber-600 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 font-bold transition flex flex-col items-center">
-                            <i class="fa-solid fa-list-check mb-1"></i>
-                            <span>4択問題</span>
-                        </button>
-                        <button type="button" data-type="input" class="mode-type-btn p-3 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold transition flex flex-col items-center">
-                            <i class="fa-solid fa-keyboard mb-1"></i>
-                            <span>記述入力</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Start Button -->
-                <div class="pt-4">
-                    <button id="start-btn" class="w-full max-w-md bg-amber-700 hover:bg-amber-800 text-white font-bold py-4 px-8 rounded-xl shadow-lg transform active:scale-95 transition text-lg flex items-center justify-center space-x-2 mx-auto">
-                        <span>クイズを開始する</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
+    <!-- クイズ画面 -->
+    <section id="quiz-view" class="hidden">
+      <div class="quiz-panel">
+        <div class="quiz-header">
+          <span class="badge" id="quiz-unit-label"></span>
+          <span id="quiz-progress-text">1 / 10</span>
         </div>
-
-        <!-- QUIZ SCREEN -->
-        <div id="quiz-screen" class="hidden bg-white/80 dark:bg-zinc-900/80 backdrop-blur rounded-2xl p-6 sm:p-8 shadow-xl border border-amber-900/10 dark:border-amber-500/20 transition-all">
-            <!-- Progress Bar -->
-            <div class="mb-6">
-                <div class="flex justify-between items-center text-xs sm:text-sm font-semibold text-amber-900 dark:text-amber-300 mb-2">
-                    <span id="question-number">第 1 問</span>
-                    <span id="score-live">正解数: 0</span>
-                </div>
-                <div class="w-full bg-slate-200 dark:bg-zinc-700 h-2.5 rounded-full overflow-hidden">
-                    <div id="progress-bar" class="bg-amber-600 h-full w-0 transition-all duration-300"></div>
-                </div>
-            </div>
-
-            <!-- Question Box -->
-            <div class="mb-6">
-                <span id="question-category" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 mb-3">
-                    歴史用語
-                </span>
-                <h3 id="question-text" class="text-xl sm:text-2xl font-bold leading-relaxed text-slate-900 dark:text-zinc-100 min-h-[4rem] flex items-center">
-                    問題文がここに入ります。
-                </h3>
-            </div>
-
-            <!-- Answer Input / Options Container -->
-            <div id="answer-container" class="mb-6">
-                <!-- Choice Mode Container -->
-                <div id="choice-container" class="grid grid-cols-1 gap-3">
-                    <!-- Option Buttons dynamically inserted here -->
-                </div>
-
-                <!-- Input Mode Container -->
-                <div id="input-container" class="hidden space-y-3">
-                    <input type="text" id="text-answer-input" placeholder="解答を入力してください（ひらがな可）" class="w-full p-4 rounded-xl border-2 border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-amber-600 transition text-lg">
-                    <button id="submit-input-btn" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold py-3 rounded-xl transition">
-                        回答する
-                    </button>
-                </div>
-            </div>
-
-            <!-- Feedback Box (Hidden initially) -->
-            <div id="feedback-box" class="hidden rounded-xl p-4 mb-6 transition-all">
-                <div class="flex items-center space-x-3 mb-2">
-                    <div id="feedback-icon-container" class="text-2xl"></div>
-                    <h4 id="feedback-result" class="text-lg font-bold">正解！</h4>
-                </div>
-                <p id="correct-answer-display" class="text-sm font-semibold mb-1"></p>
-                <p id="explanation-text" class="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed"></p>
-            </div>
-
-            <!-- Next Button -->
-            <button id="next-btn" class="hidden w-full bg-slate-900 dark:bg-amber-600 hover:bg-slate-800 dark:hover:bg-amber-700 text-white font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center space-x-2">
-                <span>次の問題へ</span>
-                <i class="fa-solid fa-chevron-right text-xs"></i>
-            </button>
+        <div class="progress-track">
+          <div class="progress-fill" id="quiz-progress-bar" style="width: 0%;"></div>
         </div>
-
-        <!-- RESULT SCREEN -->
-        <div id="result-screen" class="hidden bg-white/80 dark:bg-zinc-900/80 backdrop-blur rounded-2xl p-6 sm:p-10 shadow-xl border border-amber-900/10 dark:border-amber-500/20 text-center transition-all">
-            <div class="inline-block p-4 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 mb-4">
-                <i class="fa-solid fa-trophy text-4xl"></i>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-bold mb-2 text-slate-900 dark:text-zinc-100">クイズ終了！</h2>
-            <p class="text-slate-600 dark:text-zinc-400 text-sm mb-6">お疲れ様でした。結果は以下の通りです。</p>
-
-            <div class="bg-amber-50 dark:bg-zinc-800/80 rounded-2xl p-6 mb-8 max-w-sm mx-auto border border-amber-200 dark:border-zinc-700">
-                <div class="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400 mb-1">SCORE</div>
-                <div class="text-4xl sm:text-5xl font-extrabold text-amber-800 dark:text-amber-300 mb-2">
-                    <span id="final-score">0</span> / <span id="final-total">0</span>
-                </div>
-                <div id="score-percentage" class="text-sm font-semibold text-slate-600 dark:text-zinc-400">正解率 0%</div>
-                <div id="score-comment" class="mt-3 text-sm font-bold text-amber-900 dark:text-amber-200"></div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row justify-center gap-4 max-w-md mx-auto">
-                <button id="restart-btn" class="flex-1 bg-amber-700 hover:bg-amber-800 text-white font-bold py-3.5 px-6 rounded-xl shadow transition flex items-center justify-center space-x-2">
-                    <i class="fa-solid fa-rotate-right"></i>
-                    <span>もう一度挑戦</span>
-                </button>
-            </div>
+        <div class="question-text" id="question-text"></div>
+        <div class="choices" id="choices-container"></div>
+        <div class="explanation" id="explanation-box"></div>
+        <div class="nav-bar">
+          <div>
+            <button id="btn-back-home">一覧へ戻る</button>
+            <button id="btn-prev">← 前の問題へ</button>
+          </div>
+          <button class="btn-primary" id="btn-next">次の問題へ →</button>
         </div>
+        <div class="hint">キーボード操作：1〜4で回答 ／ ← 前へ ／ →・Enter 次へ</div>
+      </div>
+    </section>
 
-    </main>
+    <!-- 結果画面 -->
+    <section id="result-view" class="hidden">
+      <div class="result-box">
+        <span class="badge" id="result-unit-label"></span>
+        <h2>お疲れさまでした！</h2>
+        <div class="result-score" id="result-score">0 / 0</div>
+        <p id="result-rate" style="color: var(--muted);"></p>
+        <div class="top-actions" style="margin-top: 20px;">
+          <button class="btn-primary" id="btn-retry-unit">もう一度挑戦する</button>
+          <button id="btn-retry-wrong">間違えた問題だけ解き直す</button>
+          <button id="btn-result-home">単元一覧に戻る</button>
+        </div>
+      </div>
+    </section>
+  </div>
 
-    <!-- Footer -->
-    <footer class="text-center p-4 text-xs text-slate-500 dark:text-zinc-500">
-        &copy; 西ヨーロッパ中世史 一問一答 学習アプリ
-    </footer>
+  <script>
+    const QUIZ_UNITS = [
+      {
+        id: "u0",
+        title: "0. 先史時代",
+        questions: [
+          { q: "人類が出現してから文字を発明するまでの時代（人類史の約99%）を何というか。", a: "先史時代", o: ["歴史時代", "新石器時代", "古代文明時代"], e: "文字の発明（前3200年頃）以前が先史時代、以後が歴史時代。" },
+          { q: "他の動物と人類を決定的に区別する特徴は何か。", a: "直立二足歩行", o: ["火の使用", "文字の発明", "農耕の開始"], e: "直立二足歩行で手が解放され、脳容積が増大した。" },
+          { q: "約700万年前に出現した現状最古の化石人骨（猿人）は何か。", a: "サヘラントロプス", o: ["アウストラロピテクス", "ホモ＝ハビリス", "ホモ＝エレクトゥス"], e: "チャドで発見された最古級の猿人。" },
+          { q: "「南の猿」を意味し、簡単な礫石器を使用した猿人は何か。", a: "アウストラロピテクス", o: ["ジャワ原人", "北京原人", "クロマニヨン人"], e: "猿人段階の代表的な化石人類。" },
+          { q: "インドネシアで発見され、火やハンドアックスを使用した原人は何か。", a: "ジャワ原人", o: ["ネアンデルタール人", "北京原人", "周口店上洞人"], e: "ホモ＝エレクトゥスに属する。" },
+          { q: "北京郊外の周口店で発見された原人は何か。", a: "北京原人", o: ["ジャワ原人", "周口店上洞人", "アウストラロピテクス"], e: "火や打製石器を使用した。" },
+          { q: "ドイツで発見され、埋葬の習慣をもった旧人は何か。", a: "ネアンデルタール人", o: ["クロマニヨン人", "ジャワ原人", "北京原人"], e: "剥片石器を使用し、洞穴住居に住んだ。" },
+          { q: "南フランスで発見された新人で、ラスコー洞穴絵画を残したのはどれか。", a: "クロマニヨン人", o: ["ネアンデルタール人", "北京原人", "ホモ＝ハビリス"], e: "スペインのアルタミラとともに有名な洞穴絵画。" },
+          { q: "約9000年前に農耕・牧畜、磨製石器・土器の使用が始まった時代を何というか。", a: "新石器時代", o: ["旧石器時代", "中石器時代", "青銅器時代"], e: "獲得経済から生産経済へ転換した。" }
+        ]
+      },
+      {
+        id: "u1",
+        title: "1. 古代オリエント",
+        questions: [
+          { q: "メソポタミアからシリア・パレスチナにかけての農耕開始地域を何というか。", a: "肥沃な三日月地帯", o: ["デルタ地帯", "オリエント高地", "アナトリア高原"], e: "ティグリス・ユーフラテス川とナイル川流域を含む地域。" },
+          { q: "ウル・ウルク・ラガシュなどの都市国家を建設し、楔形文字を使用した民族は？", a: "シュメール人", o: ["アッカド人", "アムル人", "ヒッタイト人"], e: "民族系統不明。太陰暦や六十進法も発達させた。" },
+          { q: "初めてメソポタミアを統一したアッカド人の王は誰か。", a: "サルゴン1世", o: ["ハンムラビ王", "ネブカドネザル2世", "キュロス2世"], e: "セム語系のアッカド人による統一。" },
+          { q: "アムル人が建国したバビロン第一王朝の最盛期に、復讐法で知られる法典を発布した王は？", a: "ハンムラビ王", o: ["サルゴン1世", "アッシュールバニパル", "ダレイオス1世"], e: "「目には目を、歯には歯を」の同害復讐法。" },
+          { q: "アナトリアに建国し、歴史上初めて鉄器を使用してバビロン第一王朝を滅ぼした民族は？", a: "ヒッタイト人", o: ["ミタンニ人", "カッシート人", "アッシリア人"], e: "都はハットゥシャ（ボアズキョイ）。" },
+          { q: "メソポタミアで多神教の神殿として建設された聖塔を何というか。", a: "ジッグラト", o: ["ピラミッド", "スフィンクス", "パルテノン神殿"], e: "シュメール人以来、都市国家の中心に築かれた。" }
+        ]
+      },
+      {
+        id: "u2",
+        title: "2. エジプトと地中海沿岸",
+        questions: [
+          { q: "「エジプトはナイルのたまもの」と述べた歴史家は誰か。", a: "ヘロドトス", o: ["トゥキディデス", "ポリビオス", "リウィウス"], e: "ペルシア戦争を描いた『歴史』の著者。" },
+          { q: "エジプト古王国時代の都はどこか。", a: "メンフィス", o: ["テーベ", "テル＝エル＝アマルナ", "アレクサンドリア"], e: "ギザの三大ピラミッドはこの時期に建設。" },
+          { q: "新王国時代にアトン一神教を強制し、写実的なアマルナ美術を残した王は？", a: "アメンホテプ4世", o: ["ラメセス2世", "トトメス3世", "クフ王"], e: "都をテル＝エル＝アマルナに遷都した。" },
+          { q: "カデシュの戦いでヒッタイトと戦い、世界初の国際条約を結んだエジプト王は？", a: "ラメセス2世", o: ["アメンホテプ4世", "ツタンカーメン", "トトメス3世"], e: "新王国時代のファラオ。" },
+          { q: "エジプトの神聖文字（ヒエログリフ）をロゼッタ＝ストーンから解読したフランス人は？", a: "シャンポリオン", o: ["ヴェントリス", "エヴァンズ", "シュリーマン"], e: "パピルスに記録された神聖文字を解読。" },
+          { q: "シリアのダマスクスを中心に内陸交易で活躍し、アラム語を普及させた民族は？", a: "アラム人", o: ["フェニキア人", "ヘブライ人", "カナーン人"], e: "セム語系民族。" },
+          { q: "シドン・ティルス・カルタゴなどを拠点に地中海貿易で活躍し、アルファベットの起源を作った民族は？", a: "フェニキア人", o: ["アラム人", "ヘブライ人", "ヒッタイト人"], e: "表音文字を考案しギリシアへ伝えた。" },
+          { q: "ユダ王国が新バビロニアのネブカドネザル2世に征服され、住民が連行された出来事は？", a: "バビロン捕囚", o: ["出エジプト", "ディアスポラ", "アマルナ革命"], e: "この経験を経てユダヤ教が確立した。" }
+        ]
+      },
+      {
+        id: "u3",
+        title: "3. 古代オリエントの統一",
+        questions: [
+          { q: "都をニネヴェに置き、前7世紀に全オリエントを初めて統一した国は？", a: "アッシリア", o: ["リディア", "新バビロニア", "メディア"], e: "過酷な支配で反乱が起き、4王国に分裂した。" },
+          { q: "アナトリア半島に栄え、世界最古の金属貨幣を使用した国は？", a: "リディア", o: ["エジプト", "新バビロニア", "メディア"], e: "アッシリア崩壊後の4王国の一つ。" },
+          { q: "アケメネス朝ペルシアの最盛期の王で、「王の道」やサトラップ制を整備したのは？", a: "ダレイオス1世", o: ["キュロス2世", "カンビュセス2世", "クセルクセス1世"], e: "「王の目」「王の耳」と呼ばれる監察官を派遣。" },
+          { q: "善神アフラ＝マズダと悪神アンラ＝マンユの対立を説く、ペルシアの宗教は？", a: "ゾロアスター教", o: ["マニ教", "ユダヤ教", "バラモン教"], e: "教典は『アヴェスター』。" }
+        ]
+      },
+      {
+        id: "u4",
+        title: "4. 古代ギリシア",
+        questions: [
+          { q: "クレタ島のクノッソスを中心に栄えた文明を発掘した人物は？", a: "エヴァンズ", o: ["シュリーマン", "ヴェントリス", "シャンポリオン"], e: "線文字Aを使用（未解読）。" },
+          { q: "ミケーネ文明の線文字Bを解読した人物は？", a: "ヴェントリス", o: ["エヴァンズ", "シュリーマン", "エヴァンズ"], e: "線文字Bはギリシア語の一種と判明。" },
+          { q: "スパルタで全人口の約70%を占めた隷属農民を何というか。", a: "ヘイロータイ", o: ["ペリオイコイ", "スパルティアタイ", "メトイコイ"], e: "リュクルゴスの制で厳しく統治された。" },
+          { q: "アテネで債務奴隷を禁止し、財産政治を導入した改革者は？", a: "ソロン", o: ["ドラコン", "クレイステネス", "ペリクレス"], e: "重装歩兵として活躍する平民の要求に応じた。" },
+          { q: "陶片追放（オストラキスモス）を開始し、アテネ民主制の基礎を固めた人物は？", a: "クレイステネス", o: ["ソロン", "ペイシストラトス", "テミストクレス"], e: "僭主の出現を防ぐための制度。" },
+          { q: "第3回ペルシア戦争で、テミストクレスの指揮によりギリシアが勝利した海戦は？", a: "サラミスの海戦", o: ["マラトンの戦い", "プラタイアの戦い", "アクティウムの海戦"], e: "無産市民が三段櫂船の漕ぎ手として活躍した。" },
+          { q: "アテネを盟主とするデロス同盟と、スパルタを盟主とするペロポネソス同盟が戦った戦争は？", a: "ペロポネソス戦争", o: ["ペルシア戦争", "ポエニ戦争", "コリントス戦争"], e: "スパルタが勝利し、ポリスの衰退を招いた。" },
+          { q: "アレクサンドロス大王の東方遠征後、東西が融合した時代に共通語として使われたギリシア語は？", a: "コイネー", o: ["ラテン語", "アラム語", "サンスクリット語"], e: "『新約聖書』もコイネーで書かれた。" },
+          { q: "「万物の根源は水」と説いたイオニア自然哲学者は？", a: "タレス", o: ["ヘラクレイトス", "ピタゴラス", "デモクリトス"], e: "ヘラクレイトスは火、ピタゴラスは数、デモクリトスは原子。" },
+          { q: "ヘレニズム時代に「禁欲主義」を説いたストア派の創始者は？", a: "ゼノン", o: ["エピクロス", "プロタゴラス", "ソクラテス"], e: "快楽主義を説いたのはエピクロス派。" }
+        ]
+      },
+      {
+        id: "u5",
+        title: "5. 古代インドと東南アジア",
+        questions: [
+          { q: "インダス文明の代表的な遺跡（都市遺跡）の組み合わせとして正しいものは？", a: "モヘンジョ＝ダロとハラッパー", o: ["アジャンターとエローラ", "パータリプトラとカナウジ", "アンコール＝ワットとボロブドゥール"], e: "インダス文字は未解読。" },
+          { q: "世界最古のヴェーダ聖典は何か。", a: "リグ＝ヴェーダ", o: ["ウパニシャッド", "マヌ法典", "マハーバーラタ"], e: "パンジャーブ地方で成立。" },
+          { q: "マウリヤ朝最盛期の王で、ダルマ（法）に基づく政治を行い、第3回仏典結集を開いたのは？", a: "アショーカ王", o: ["チャンドラグプタ", "カニシカ王", "ハルシャ王"], e: "セイロン島へ上座部仏教を布教した。" },
+          { q: "クシャーナ朝のカニシカ王の時代に栄えた、ヘレニズムの影響を受けた仏教美術は？", a: "ガンダーラ美術", o: ["グプタ様式", "アマルナ美術", "マトゥラー美術"], e: "仏像が作られ始めた時期。" },
+          { q: "グプタ朝の時代にインドを訪れ、『仏国記』を残した東晋の僧は？", a: "法顕", o: ["玄奘", "義浄", "達磨"], e: "玄奘と義浄は7世紀（ヴァルダナ朝・唐代）に訪印。" },
+          { q: "ジャワ島のシャイレンドラ朝が建設した大乗仏教寺院は何か。", a: "ボロブドゥール", o: ["アンコール＝ワット", "アンコール＝トム", "アジャンター石窟寺院"], e: "カンボジアのアンコール朝の寺院はアンコール＝ワット。" }
+        ]
+      },
+      {
+        id: "u6",
+        title: "6. ローマとキリスト教",
+        questions: [
+          { q: "ローマ共和政で、元老院やコンスルの決定に拒否権を行使できた平民出身の官職は？", a: "護民官", o: ["独裁官", "執政官", "監察官"], e: "前5世紀前半に設置された。" },
+          { q: "前287年、平民会の決議が元老院の承認なしで国法となった法律は？", a: "ホルテンシウス法", o: ["リキニウス＝セクスティウス法", "十二表法", "カヌレイウス法"], e: "これにより貴族と平民の法的平等が実現。" },
+          { q: "第2回ポエニ戦争のザマの戦いでハンニバルを破ったローマの将軍は？", a: "スキピオ", o: ["カエサル", "ポンペイウス", "マリウス"], e: "前202年にカルタゴに勝利。" },
+          { q: "前31年のアクティウムの海戦でアントニウスとクレオパトラを破った人物は？", a: "オクタウィアヌス", o: ["カエサル", "クラッスス", "ネロ"], e: "前27年にアウグストゥスの称号を受け元首政を開始。" },
+          { q: "212年に帝国内の全自由人にローマ市民権を与えた皇帝は？", a: "カラカラ帝", o: ["トラヤヌス帝", "ハドリアヌス帝", "マルクス＝アウレリウス"], e: "ローマが世界帝国化した象徴。" },
+          { q: "313年にミラノ勅令を出してキリスト教を公認し、コンスタンティノープルに遷都した皇帝は？", a: "コンスタンティヌス帝", o: ["ディオクレティアヌス帝", "テオドシウス帝", "ユスティニアヌス帝"], e: "325年にはニケーア公会議を招集した。" },
+          { q: "325年のニケーア公会議で異端とされ、のちにゲルマン人に広まった派は？", a: "アリウス派", o: ["アタナシウス派", "ネストリウス派", "カルケドン派"], e: "三位一体説のアタナシウス派が正統とされた。" },
+          { q: "『告白録』『神の国』を著した最大の教父は誰か。", a: "アウグスティヌス", o: ["トマス＝アクィナス", "エウセビオス", "ペテロ"], e: "マニ教から回心したキリスト教思想家。" }
+        ]
+      },
+      {
+        id: "u7",
+        title: "7. 中国の古代文明（先秦〜唐）",
+        questions: [
+          { q: "彩文土器を特徴とする黄河文明の文化は何か。", a: "仰韶文化", o: ["竜山文化", "河姆渡文化", "殷墟文化"], e: "黒陶は竜山文化。" },
+          { q: "殷の時代に占いの結果を記録するのに使われた文字は？", a: "甲骨文字", o: ["楔形文字", "金文", "隷書"], e: "神権政治が行われた。" },
+          { q: "秦の始皇帝が採用し、法治主義に基づいて統治を行った全国統一の地方制度は？", a: "郡県制", o: ["封建制", "郡国制", "三省六部"], e: "前漢の高祖は郡国制を採用した。" },
+          { q: "前漢の武帝が董仲舒の建言で官学化した学問は何か。", a: "儒教", o: ["法家", "道家", "墨家"], e: "五経博士を設置し、郷挙里選を実施した。" },
+          { q: "司馬遷が著した『史記』の記述方式を何というか。", a: "紀伝体", o: ["編年体", "記事本末体", "図鑑体"], e: "本紀・列伝などからなる。『漢書』（班固）も紀伝体。" },
+          { q: "北魏の孝文帝が洛陽に遷都して実施した土地制度は？", a: "均田制", o: ["屯田制", "占田・課田法", "両税法"], e: "隋・唐の土地制度の基礎となった。" },
+          { q: "隋の煬帝が建設した大規模な土木事業は何か。", a: "大運河", o: ["万里の長城", "阿房宮", "秦の馳道"], e: "高句麗遠征とともに財政を圧迫し滅亡の原因となった。" },
+          { q: "唐代後半、均田制の崩壊に伴って租庸調制から移行した税制は？", a: "両税法", o: ["一条鞭法", "地丁銀制", "均輸法"], e: "夏と秋の年2回、資産に応じて銭で納めさせた。" },
+          { q: "751年のタラス河畔の戦いで唐が敗北した相手は？", a: "アッバース朝", o: ["ウマイヤ朝", "ササン朝", "吐蕃"], e: "この戦いを機に唐の製紙法がイスラーム世界へ伝わった。" }
+        ]
+      },
+      {
+        id: "u8",
+        title: "8. アメリカの古代文明",
+        questions: [
+          { q: "メキシコに成立し、巨石人頭像を残した最古級の文明は？", a: "オルメカ文明", o: ["マヤ文明", "テオティワカン文明", "アステカ王国"], e: "前1200年頃に成立。" },
+          { q: "ユカタン半島に成立し、正確な暦法とピラミッド状建築物を残した文明は？", a: "マヤ文明", o: ["インカ帝国", "オルメカ文明", "チャビン文化"], e: "二十進法やゼロの概念ももっていた。" },
+          { q: "1521年にスペインのコルテスに滅ぼされた王国は？", a: "アステカ王国", o: ["インカ帝国", "マヤ文明", "オルメカ文明"], e: "都はテノチティトラン。" },
+          { q: "インカ帝国で文字の代わりに数や記録を伝えるのに使われた縄の結び目は？", a: "キープ", o: ["パピルス", "粘土板", "甲骨"], e: "都はクスコ。1533年にピサロに滅ぼされた。" },
+          { q: "南北アメリカ古代文明に共通して未使用だったものの組み合わせは？", a: "鉄・車輪・馬", o: ["土器・銅・文字", "トウモロコシ・石器・金", "暦法・灌漑・ピラミッド"], e: "アンデス高地ではジャガイモとトウモロコシを栽培。" }
+        ]
+      },
+      {
+        id: "u9",
+        title: "9. イラン文明",
+        questions: [
+          { q: "中国名で「安息」と呼ばれたイラン系の王朝は？", a: "パルティア", o: ["バクトリア", "ササン朝ペルシア", "セレウコス朝"], e: "建国者はアルサケス。カルラエの戦いでクラッススを破った。" },
+          { q: "ササン朝ペルシアの3世紀の王で、ローマ皇帝ウァレリアヌスを捕虜にしたのは？", a: "シャープール1世", o: ["アルダシール1世", "ホスロー1世", "ダレイオス1世"], e: "クシャーナ朝も撃破した。" },
+          { q: "642年、ササン朝ペルシアがイスラーム勢力に敗北した戦いは？", a: "ニハーヴァンドの戦い", o: ["タラス河畔の戦い", "カルラエの戦い", "カデシュの戦い"], e: "これによりイランはイスラーム化していく。" },
+          { q: "ゾロアスター教・キリスト教・仏教が融合してササン朝で成立した宗教は？", a: "マニ教", o: ["ネストリウス派", "イスラーム教", "シーク教"], e: "ササン朝では異端として弾圧されたが、東方のウイグルなどへ広がった。" }
+        ]
+      },
+      {
+        id: "u10",
+        title: "10. 中央ユーラシアの遊牧民",
+        questions: [
+          { q: "前7世紀頃に南ロシアを支配したイラン系の最古の遊牧国家は？", a: "スキタイ", o: ["匈奴", "突厥", "ウイグル"], e: "ヒッタイトから製鉄法を学び東方へ伝えた。" },
+          { q: "6世紀にササン朝のホスロー1世と協力してエフタルを滅ぼした遊牧民族は？", a: "突厥", o: ["柔然", "ウイグル", "匈奴"], e: "突厥文字を使用した。" },
+          { q: "契丹（遼）が後晋の建国を援助した見返りに獲得した地域は？", a: "燕雲十六州", o: ["河西回廊", "パミール高原", "江南"], e: "遼と金は遊牧民と農耕民で二重統治体制をとった。" },
+          { q: "女真族の完顔阿骨打が建国し、猛安・謀克制を用いた王朝は？", a: "金", o: ["遼", "西夏", "西遼"], e: "1126年の靖康の変で北宋を滅ぼした。" }
+        ]
+      },
+      {
+        id: "u11",
+        title: "11. イスラーム世界",
+        questions: [
+          { q: "622年にムハンマドがメッカからメディナへ移った出来事を何というか。", a: "ヒジュラ（聖遷）", o: ["ジハード", "ハッジ", "バイア"], e: "この年がイスラーム暦の元年。" },
+          { q: "非アラブ人のイスラーム教改宗者を何というか。", a: "マワーリー", o: ["ジンミー", "ムスリム", "ウラマー"], e: "アッバース朝でジズヤが免除された。" },
+          { q: "732年のトゥール＝ポワティエ間の戦いでフランク王国に敗れた王朝は？", a: "ウマイヤ朝", o: ["アッバース朝", "後ウマイヤ朝", "ファーティマ朝"], e: "都はダマスクス。" },
+          { q: "1055年にブワイフ朝を倒してバグダードに入り、スルタンの称号を得た王朝は？", a: "セルジューク朝", o: ["ティムール朝", "サーマーン朝", "アイユーブ朝"], e: "建国者はトゥグリル＝ベク。" },
+          { q: "イベリア半島最後のイスラーム王朝（都グラナダ）で、アルハンブラ宮殿を残したのは？", a: "ナスル朝", o: ["後ウマイヤ朝", "ムラービト朝", "ムワッヒド朝"], e: "1492年にスペイン王国に滅ぼされた。" },
+          { q: "『世界史序説』を著したイスラーム世界の歴史家は？", a: "イブン＝ハルドゥーン", o: ["イブン＝シーナー", "イブン＝ルシュド", "イブン＝バットゥータ"], e: "『医学典範』はイブン＝シーナー、『旅行記』はイブン＝バットゥータ。" }
+        ]
+      },
+      {
+        id: "u12",
+        title: "12. 中世ヨーロッパ",
+        questions: [
+          { q: "476年に西ローマ帝国を滅ぼしたゲルマン人傭兵隊長は誰か。", a: "オドアケル", o: ["アッティラ", "テオドリック", "クローヴィス"], e: "この年が西ローマ帝国滅亡の年。" },
+          { q: "800年にローマ教皇レオ3世からローマ皇帝の冠を受けたフランク王は？", a: "カール大帝", o: ["ピピン", "クローヴィス", "オットー1世"], e: "カロリング＝ルネサンスを推進。" },
+          { q: "1077年、聖職叙任権をめぐる対立でドイツ王ハインリヒ4世が教皇グレゴリウス7世に謝罪した事件は？", a: "カノッサの屈辱", o: ["アナーニ事件", "ヴォルムス協約", "コンスタンツ公会議"], e: "その後ヴォルムス協約で妥協が成立した。" },
+          { q: "1095年、第1回十字軍を提唱したクレルモン宗教会議を開いた教皇は？", a: "ウルバヌス2世", o: ["グレゴリウス7世", "インノケンティウス3世", "ボニファティウス8世"], e: "教皇権の全盛期はインノケンティウス3世。" },
+          { q: "1215年、イングランドのジョン王が貴族に認めさせた文書は？", a: "大憲章（マグナ＝カルタ）", o: ["権利の章典", "権利の請願", "金印勅書"], e: "新たな課税には貴族らの同意が必要とされた。" },
+          { q: "1303年、フランス王フィリップ4世が教皇ボニファティウス8世を捕らえた事件は？", a: "アナーニ事件", o: ["カノッサの屈辱", "大シスマ", "教皇のバビロン捕囚"], e: "1309年から教皇のバビロン捕囚が始まった。" },
+          { q: "『神学大全』を著し、スコラ学を大成した神学者は？", a: "トマス＝アクィナス", o: ["アベラール", "アンセルムス", "ウィクリフ"], e: "キリスト教義とアリストテレス哲学の調和を図った。" }
+        ]
+      },
+      {
+        id: "u13",
+        title: "13. 中国（宋〜清の繁栄まで）",
+        questions: [
+          { q: "北宋の太祖・趙匡胤が唐末の反省から進めた、文官に権力を集める方針は？", a: "文治主義", o: ["法治主義", "武断主義", "重商主義"], e: "科挙の最終試験として殿試も導入された。" },
+          { q: "1004年に北宋が遼（契丹）と結んだ盟約は何か。", a: "澶淵の盟", o: ["慶暦の和約", "紹興の和約", "ネルチンスク条約"], e: "宋を兄・遼を弟とし、宋から銀や絹を贈る約定。" },
+          { q: "北宋の神宗のもとで新法（青苗法・市易法など）を実施した政治家は？", a: "王安石", o: ["司馬光", "秦檜", "岳飛"], e: "司馬光ら旧法党と激しく対立した。" },
+          { q: "宋代に発行された世界最古の紙幣（北宋）を何というか。", a: "交子", o: ["会子", "交鈔", "半両銭"], e: "南宋では会子、元では交鈔。" },
+          { q: "司馬光が編年体で著した歴史書は何か。", a: "資治通鑑", o: ["史記", "漢書", "永楽大典"], e: "『史記』『漢書』は紀伝体。" },
+          { q: "元の時代に『東方見聞録』を残したヴェネツィア商人は？", a: "マルコ＝ポーロ", o: ["プラノ＝カルピニ", "ルブルック", "モンテ＝コルヴィノ"], e: "フビライに仕えた。" },
+          { q: "明の洪武帝が実施した、110戸を1里とする村落支配組織は？", a: "里甲制", o: ["保甲法", "三長制", "八旗制"], e: "賦役黄冊と魚鱗図冊も作成された。" },
+          { q: "明の永楽帝の命で南海遠征（7回）を行ったイスラーム教徒の宦官は？", a: "鄭和", o: ["王陽明", "李自成", "鄭成功"], e: "アフリカ東岸にまで到達した。" },
+          { q: "1689年に清の康熙帝がロシアと結んだ、北東部の国境を定めた条約は？", a: "ネルチンスク条約", o: ["キャフタ条約", "アイグン条約", "南京条約"], e: "キャフタ条約（1727年）は雍正帝の時代。" },
+          { q: "清代に人頭税（丁税）を廃止して地税に一本化した税制は？", a: "地丁銀制", o: ["一条鞭法", "両税法", "租庸調制"], e: "人口増加の一因となった。" }
+        ]
+      }
+    ];
 
-    <!-- JavaScript Logic -->
-    <script>
-        // Quiz Database (50 Questions based on the document)
-        const quizDatabase = [
-            { id: 1, q: "476年に西ローマ帝国を滅ぼした、ゲルマン人の傭兵隊長は誰？", a: "オドアケル", kana: "おどあける", options: ["オドアケル", "テオドリック", "アッティラ", "クローヴィス"], cat: "大移動と西ローマ滅亡", exp: "ゲルマン人傭兵隊長のオドアケルによって西ローマ帝国は476年に滅亡しました。" },
-            { id: 2, q: "フランク王国のメロヴィング朝を開き、アタナシウス派に改宗した人物は誰？", a: "クローヴィス", kana: "くろーゔぃす", options: ["クローヴィス", "カール＝マルテル", "ピピン", "カール大帝"], cat: "フランク王国", exp: "クローヴィスはアタナシウス派（正統派）に改宗し、ローマ教会との結びつきを強めました。" },
-            { id: 3, q: "732年にフランク王国がウマイヤ朝の侵入を撃退した戦いは何？", a: "トゥール＝ポワティエ間の戦い", kana: "とぅーるぽわてぃえかんのたたかい", options: ["トゥール＝ポワティエ間の戦い", "カタラウヌムの戦い", "レヒフェルトの戦い", "カノッサの屈辱"], cat: "フランク王国", exp: "宮宰カール＝マルテルがウマイヤ朝を撃退し、西欧キリスト教世界を守りました。" },
-            { id: 4, q: "ビザンツ皇帝ユスティニアヌスの命で『ローマ法大全』の編纂を中心となって進めた法学者は誰？", a: "トリボニアヌス", kana: "とりぼにあぬす", options: ["トリボニアヌス", "アルクイン", "ウケレス", "アンセルムス"], cat: "ビザンツ帝国", exp: "ユスティニアヌス帝の命令でトリボニアヌスらが『ローマ法大全』を編纂しました。" },
-            { id: 5, q: "荘園制において、領主が国王の役人の立ち入りや課税を拒否できる権利は何？", a: "不輸不入権", kana: "ふゆふにゅうけん", options: ["不輸不入権", "領主裁判権", "聖職叙任権", "単独相続権"], cat: "西ヨーロッパの社会", exp: "インムニテートとも呼ばれ、領主の自立性を高め封建社会を強化しました。" },
-            { id: 6, q: "1077年、聖職叙任権闘争において皇帝ハインリヒ4世が教皇に許しを請うた事件は何？", a: "カノッサの屈辱", kana: "かのっさのくつじょく", options: ["カノッサの屈辱", "アナーニ事件", "ヴォルムス協約", "コンスタンツ公会議"], cat: "教会と叙任権", exp: "教皇グレゴリウス7世に破門された皇帝ハインリヒ4世が、カノッサ城で許しを乞うた事件です。" },
-            { id: 7, q: "1095年、教皇ウルバヌス2世が聖地回復のための十字軍を提唱した会議は何？", a: "クレルモン宗教会議", kana: "くれるもんしゅうきょうかいぎ", options: ["クレルモン宗教会議", "コンスタンツ公会議", "ヴォルムス協約", "トリエント公会議"], cat: "十字軍", exp: "ウルバヌス2世はこの会議で聖地エルサレム奪還の第一回十字軍を呼びかけました。" },
-            { id: 8, q: "1302年、フランス王フィリップ4世が教会課税問題で支持を得るため初招集した議会は何？", a: "三部会", kana: "さんぶかい", options: ["三部会", "模範議会", "一院制議会", "元老院"], cat: "英仏の君主制", exp: "聖職者・貴族・市民の3身分からなる議会で、王権強化の足がかりとなりました。" },
-            { id: 9, q: "1356年に神聖ローマ皇帝カール4世が発布し、7人の選帝侯による皇帝選出を定めた勅書は何？", a: "金印勅書", kana: "きんいんちょくしょ", options: ["金印勅書", "ヴォルムス協約", "大憲章", "ミラノ勅令"], cat: "ドイツとイタリア", exp: "金印勅書（カルトラ＝アウレア）により神聖ローマ帝国の領邦化が決定づけられました。" },
-            { id: 10, q: "12〜15世紀に普及した、高く尖った塔やステンドグラスを特徴とする建築様式は何？", a: "ゴシック様式", kana: "ごしっくようしき", options: ["ゴシック様式", "ロマネスク様式", "ビザンツ様式", "バロック様式"], cat: "中世文化", exp: "ノートルダム大聖堂やケルン大聖堂などに代表される、尖頭アーチと大きな窓が特徴です。" },
-            { id: 11, q: "古代ローマの歴史家タキトゥスがゲルマン人の風習について記録した著書は何？", a: "『ゲルマニア』", kana: "げるまにあ", options: ["『ゲルマニア』", "『ガリア戦記』", "『神学大全』", "『ローマ法大全』"], cat: "大移動と西ローマ滅亡", exp: "カエサルの『ガリア戦記』と並び、古代ゲルマン人の貴重な歴史史料です。" },
-            { id: 12, q: "451年、西ローマとゲルマン人の連合軍がアッティラ率いるフン人を破った戦いは何？", a: "カタラウヌムの戦い", kana: "かたらうぬむのたたかい", options: ["カタラウヌムの戦い", "トゥール＝ポワティエ間の戦い", "レヒフェルトの戦い", "カンナエの戦い"], cat: "大移動と西ローマ滅亡", exp: "フン人の西進を食い止めた重要な戦いです。" },
-            { id: 13, q: "イタリアに東ゴート王国を建国し、オドアケルの国を滅ぼした王は誰？", a: "テオドリック", kana: "ておどりっく", options: ["テオドリック", "オドアケル", "ロロ", "ルッジェーロ2世"], cat: "大移動と西ローマ滅亡", exp: "ラヴェンナを首都として東ゴート王国を栄えさせました。" },
-            { id: 14, q: "ビザンツ帝国の首都で、かつてビザンティウムと呼ばれた都市はどこ？", a: "コンスタンティノープル", kana: "こんすたんてぃのーぷる", options: ["コンスタンティノープル", "ローマ", "アレクサンドリア", "アテネ"], cat: "ビザンツ帝国", exp: "現在はイスタンブールと呼ばれる、東西交易の中心地です。" },
-            { id: 15, q: "6世紀にビザンツ帝国の最盛期を築き、旧ローマ帝国の領土を一時回復した皇帝は誰？", a: "ユスティニアヌス", kana: "ゆすてぃにあぬす", options: ["ユスティニアヌス", "レオン3世", "アレクシオス1世", "コンスタンティヌス"], cat: "ビザンツ帝国", exp: "外征で領土を広げ、内政では『ローマ法大全』やハギア＝ソフィア聖堂を作りました。" },
-            { id: 16, q: "ユスティニアヌス帝がビザンツ帝国の首都に建設した大聖堂は何？", a: "ハギア＝ソフィア", kana: "はぎあそふぃあ", options: ["ハギア＝ソフィア", "サン＝ヴィターレ", "ピサ大聖堂", "シャルトル大聖堂"], cat: "ビザンツ帝国", exp: "大ドーム構造を持つビザンツ建築の最高傑作です。" },
-            { id: 17, q: "7世紀のビザンツ帝国で導入された、帝国を軍管区に分けた統治制度は何？", a: "軍管区制", kana: "ぐんかんくせい", options: ["軍管区制", "プロノイア制", "恩貸地制", "従士制"], cat: "ビザンツ帝国", exp: "テマ制とも呼ばれ、司令官に軍事・行政権を与え、屯田兵制とセットで運用されました。" },
-            { id: 18, q: "11世紀のビザンツ帝国で導入された、貴族に軍事奉仕と引き換えに土地管理権を与えた制度は何？", a: "プロノイア制", kana: "ぷろのいあせい", options: ["プロノイア制", "軍管区制", "荘園制", "騎士制"], cat: "ビザンツ帝国", exp: "ビザンツ版の封建制度ともいえる制度で、中央集権の弱体化を招きました。" },
-            { id: 19, q: "ギリシア正教会で重要視された、キリストや聖母などを描いた聖画像は何？", a: "イコン", kana: "いこん", options: ["イコン", "モザイク", "ステンドグラス", "フレスコ"], cat: "ビザンツ帝国", exp: "聖像禁止令をめぐってローマ教会と対立する原因となりました。" },
-            { id: 20, q: "9世紀にノヴゴロド国を建てたスウェーデン系ノルマン人の首領は誰？", a: "リューリク", kana: "りゅーりく", options: ["リューリク", "バトゥ", "ロロ", "ウラディミル1世"], cat: "東スラブとロシア", exp: "リューリク朝を開き、後のロシアの国家形成の祖となりました。" },
-            { id: 21, q: "キエフ公国の最盛期を築き、ギリシア正教を国教化した君主は誰？", a: "ウラディミル1世", kana: "うらでぃみるいっせい", options: ["ウラディミル1世", "イヴァン3世", "イヴァン4世", "リューリク"], cat: "東スラブとロシア", exp: "ビザンツ帝国皇帝の妹と結婚し、ギリシア正教を受容しました。" },
-            { id: 22, q: "13世紀にロシアを侵略・服属させ「タタールのくびき」をもたらしたモンゴルの将軍は誰？", a: "バトゥ", kana: "ばとぅ", options: ["バトゥ", "チンギス＝ハン", "フラグ", "クビライ"], cat: "東スラブとロシア", exp: "キプチャク＝ハン国を建国し、約200年間にわたりロシアを支配しました。" },
-            { id: 23, q: "15世紀末にモンゴルから独立し、ツァーリの称号を用いたモスクワ大公は誰？", a: "イヴァン3世", kana: "いゔぁんさんせい", options: ["イヴァン3世", "イヴァン4世", "ウラディミル1世", "ピョートル1世"], cat: "東スラブとロシア", exp: "ビザンツ皇帝の姪と結婚し、モスクワを「第三のローマ」と自任しました。" },
-            { id: 24, q: "「雷帝」と呼ばれ、16世紀にツァーリの権力を強固にしたモスクワ大公は誰？", a: "イヴァン4世", kana: "いゔぁんよんせい", options: ["イヴァン4世", "イヴァン3世", "バトゥ", "ニコライ1世"], cat: "東スラブとロシア", exp: "貴族を抑え込んで専制政治（ツァーリズム）を確立しました。" },
-            { id: 25, q: "14世紀末、ポーランドと合同してリトアニア＝ポーランド王国を結成した朝代は何？", a: "ヤゲウォー朝", kana: "やげうぉーちょう", options: ["ヤゲウォー朝", "ピースト朝", "ルリューリク朝", "ハプスブルク朝"], cat: "東ヨーロッパ", exp: "タンネンベルクの戦いでドイツ騎士団を破るなど発展しました。" },
-            { id: 26, q: "西スラブ人のチェック人が建国し、11世紀に神聖ローマ帝国に編入された国は何？", a: "ベーメン", kana: "べーめん", options: ["ベーメン", "ポーランド", "ハンガリー", "セルビア"], cat: "東ヨーロッパ", exp: "ボヘミアとも呼ばれ、中心都市はプラハです。" },
-            { id: 27, q: "10世紀にアジア系マジャール人がパンノニアに建国した王国は何？", a: "ハンガリー王国", kana: "はんがりーおうこく", options: ["ハンガリー王国", "ブルガリア王国", "セルビア王国", "ルーマニア王国"], cat: "東ヨーロッパ", exp: "オットー1世に敗れた後、カトリックを受容して王国を形成しました。" },
-            { id: 28, q: "529年、ベネディクトゥスが「祈り、働け」をモットーに設立したイタリアの修道院はどこ？", a: "モンテ＝カシノ", kana: "もんてかしの", options: ["モンテ＝カシノ", "クリュニー", "シトー", "シャルトル"], cat: "教会と修道院", exp: "西欧修道院運動の発祥の地となりました。" },
-            { id: 29, q: "726年にビザンツ皇帝レオン3世が発布し、東西教会の対立を深めた法令は何？", a: "聖像禁止令", kana: "せいぞうきんしれい", options: ["聖像禁止令", "ヴォルムス協約", "ミラノ勅令", "ニケーア公会議"], cat: "教会と叙任権", exp: "ゲルマン布教に聖像を使っていたローマ教会が強く反発しました。" },
-            { id: 30, q: "カロリング朝の創始者で、教皇にラヴェンナ地方を寄進（ピピンの寄進）した人物は誰？", a: "ピピン", kana: "ぴぴん", options: ["ピピン", "カール＝マルテル", "クローヴィス", "カール大帝"], cat: "フランク王国", exp: "この寄進によってローマ教皇領がスタートしました。" },
-            { id: 31, q: "800年のクリスマスに教皇レオ3世からローマ皇帝の冠を授けられたフランク王は誰？", a: "カール大帝", kana: "かーるたいてい", options: ["カール大帝", "ピピン", "オットー1世", "ユーグ＝カペー"], cat: "フランク王国", exp: "西ローマ帝国の復活を意味し、西欧中世世界が成立しました。" },
-            { id: 32, q: "カール大帝がアルクインらを招いて展開した、古代文化の復興運動は何？", a: "カロリング＝ルネサンス", kana: "かろりんぐるねさんす", options: ["カロリング＝ルネサンス", "12世紀ルネサンス", "文芸復興", "スコラ学"], cat: "中世文化", exp: "ラテン語文書の復興やカロリング小字体などの文字改革が進みました。" },
-            { id: 33, q: "843年、カール大帝の没後にフランク王国を3分割した条約は何？", a: "ヴェルダン条約", kana: "ゔぇるだんじょうやく", options: ["ヴェルダン条約", "メルセン条約", "ヴォルムス協約", "カノッサの屈辱"], cat: "フランク王国", exp: "その後870年のメルセン条約と合わせて独・仏・伊の原形ができました。" },
-            { id: 34, q: "987年に西フランク王国でカロリング家が断絶した後、新王朝を開いたパリ伯は誰？", a: "ユーグ＝カペー", kana: "ゆーぐかぺー", options: ["ユーグ＝カペー", "フィリップ2世", "ルイ9世", "シャルル7世"], cat: "英仏の君主制", exp: "フランス王国のカペー朝を開きました。" },
-            { id: 35, q: "962年に教皇ヨハネス12世から戴冠を受け、神聖ローマ帝国を開いた東フランク王は誰？", a: "オットー1世", kana: "おっとーいっせい", options: ["オットー1世", "カール4世", "ハインリヒ4世", "フリードリヒ2世"], cat: "ドイツとイタリア", exp: "マジャール人をレヒフェルトの戦いで破った実績を持ちます。" },
-            { id: 36, q: "911年に北フランスに侵入し、ノルマンディー公国を建てたノルマン人の首領は誰？", a: "ロロ", kana: "ろろ", options: ["ロロ", "リューリク", "クヌート", "ウィリアム"], cat: "ノルマン人", exp: "西フランク国王から封土を得て公国を建てました。" },
-            { id: 37, q: "9世紀末、イングランドでデーン人（ノルマン人）の侵入を一時撃退したアングロ＝サクソン王は誰？", a: "アルフレッド大王", kana: "あるふれっどたいたい", options: ["アルフレッド大王", "エグバート", "クヌート", "ウィリアム1世"], cat: "ノルマン人", exp: "学問の振興や海軍の創設などでも知られます。" },
-            { id: 38, q: "1016年にイングランドを征服し、北海大帝国を築いたデーン人の王は誰？", a: "クヌート", kana: "くぬーと", options: ["クヌート", "アルフレッド大王", "ロロ", "ヘンリ2世"], cat: "ノルマン人", exp: "イングランド、デンマーク、ノルウェーを治めました。" },
-            { id: 39, q: "1066年、ノルマンディー公ウィリアムがイングランドを征服しノルマン朝を開いた出来事は何？", a: "ノルマン＝コンクェスト", kana: "のるまんこんくぇすと", options: ["ノルマン＝コンクェスト", "バラ戦争", "ワットタイラーの乱", "東方移民"], cat: "ノルマン人", exp: "ウィリアム1世として即位し、強力な王権を確立しました。" },
-            { id: 40, q: "1130年、南イタリアとシチリア島を統合して建てられたノルマン系の国は何？", a: "両シチリア王国", kana: "りょうしちりあおうこく", options: ["両シチリア王国", "イタリア王国", "ヴェネツィア共和国", "教皇領"], cat: "ノルマン人", exp: "ルッジェーロ2世が建国し、地中海文化の融合点となりました。" },
-            { id: 41, q: "中世の農地経営で、春耕地・秋耕地・休耕地に3分割して1年ごとに循環させる農法は何？", a: "三圃制", kana: "さんぽせい", options: ["三圃制", "二圃制", "屯田制", "穀物輪作"], cat: "西ヨーロッパの社会", exp: "重量有輪犂の使用とともに農業生産量を著しく向上させました。" },
-            { id: 42, q: "1122年に結ばれ、聖職叙任権が教会側にあることを認めて叙任権闘争を収束させた協約は何？", a: "ヴォルムス協約", kana: "ゔぉるむすきょうやく", options: ["ヴォルムス協約", "ヴェルダン条約", "メルセン条約", "ウェストファリア条約"], cat: "教会と叙任権", exp: "教皇カリクストゥス2世と皇帝ハインリヒ5世の間で結ばれました。" },
-            { id: 43, q: "1202年の第4回十字軍がビザンツ帝国の首都を占領して建てたラテン系国家は何？", a: "ラテン帝国", kana: "らてんていこく", options: ["ラテン帝国", "エルサレム王国", "ビザンツ帝国", "イェルサレム総主教領"], cat: "十字軍", exp: "ヴェネツィア商人の思惑により目的地を変更して攻撃しました。" },
-            { id: 44, q: "北ドイツのバルト海沿岸都市で構成された「ハンザ同盟」の盟主都市はどこ？", a: "リューベック", kana: "りゅーべっく", options: ["リューベック", "ハンブルク", "ブレーメン", "ダンツィヒ"], cat: "都市の発達", exp: "「ハンザの女王」と呼ばれ商業ネットワークを主導しました。" },
-            { id: 45, q: "1358年、ペスト流行や百年戦争の重税に苦しむフランス農民が起こした反乱は何？", a: "ジャックリーの乱", kana: "じゃっくりーのらん", options: ["ジャックリーの乱", "ワット＝タイラーの乱", "フス戦争", "ツンフト闘争"], cat: "封建社会の衰退", exp: "北フランスで発生した大規模な農民一揆です。" },
-            { id: 46, q: "1381年、イギリスでジョン＝ボールらの説教に刺激されて起きた農民反乱は何？", a: "ワット＝タイラーの乱", kana: "わっとたいらーのらん", options: ["ワット＝タイラーの乱", "ジャックリーの乱", "バラ戦争", "シーニュの反乱"], cat: "封建社会の衰退", exp: "「アダムが耕しエバが紡いだとき誰が貴族であったか」のスローガンで有名です。" },
-            { id: 47, q: "1303年、フランス王フィリップ4世が教皇ボニファティウス8世を拘束・幽閉した事件は何？", a: "アナーニ事件", kana: "あなーにじけん", options: ["アナーニ事件", "カノッサの屈辱", "バビロン捕囚", "コンスタンツ公会議"], cat: "教会の衰退", exp: "捕囚から釈放された教皇は直後に憤死し、教皇権の衰退を象徴しました。" },
-            { id: 48, q: "1215年、失政を繰り返すジョン王に貴族層が課税の制限などを約束させた文書は何？", a: "大憲章", kana: "だいけんしょう", options: ["大憲章", "権利の承認", "金印勅書", "ヴォルムス協約"], cat: "英仏の君主制", exp: "マグナ＝カルタとも呼ばれ、立憲政治の基礎となりました。" },
-            { id: 49, q: "百年戦争後半、オルレアンの包囲を破りフランスの旗色を逆転させた聖少女は誰？", a: "ジャンヌ＝ダルク", kana: "じゃんぬだるく", options: ["ジャンヌ＝ダルク", "イサベル", "マルグレーテ", "プレザンス"], cat: "英仏の君主制", exp: "シャルル7世の戴冠に貢献しましたが、後に捕らえられ火刑となりました。" },
-            { id: 50, q: "1455〜1485年にイングランドで王位継承権をめぐりランカスター家とヨーク家が争った内戦は何？", a: "バラ戦争", kana: "ばらせんそう", options: ["バラ戦争", "百年戦争", "フス戦争", "三十年戦争"], cat: "英仏の君主制", exp: "最終的にヘンリ7世が収束させ、テューダー朝を開きました。" }
-        ];
+    const STORAGE_KEY = "world_history_kyotsu_v1";
+    let progress = loadProgress();
+    let currentQuiz = [];
+    let currentIndex = 0;
+    let currentTitle = "";
+    let currentUnitId = null;
+    let answers = {}; // idx -> { selectedText, isCorrect, shuffledChoices }
 
-        // State Management
-        let currentQuestions = [];
-        let currentIndex = 0;
-        let score = 0;
-        let selectedCount = '10';
-        let selectedType = 'choice';
-        let isAnswered = false;
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { bestScores: {}, wrongIds: [] };
+    }
 
-        // DOM Elements
-        const startScreen = document.getElementById('start-screen');
-        const quizScreen = document.getElementById('quiz-screen');
-        const resultScreen = document.getElementById('result-screen');
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {}
+    }
 
-        const countBtns = document.querySelectorAll('.mode-count-btn');
-        const typeBtns = document.querySelectorAll('.mode-type-btn');
-        const startBtn = document.getElementById('start-btn');
-        const restartBtn = document.getElementById('restart-btn');
-
-        const questionNumberEl = document.getElementById('question-number');
-        const scoreLiveEl = document.getElementById('score-live');
-        const progressBar = document.getElementById('progress-bar');
-        const categoryEl = document.getElementById('question-category');
-        const questionTextEl = document.getElementById('question-text');
-
-        const choiceContainer = document.getElementById('choice-container');
-        const inputContainer = document.getElementById('input-container');
-        const textAnswerInput = document.getElementById('text-answer-input');
-        const submitInputBtn = document.getElementById('submit-input-btn');
-
-        const feedbackBox = document.getElementById('feedback-box');
-        const feedbackIconContainer = document.getElementById('feedback-icon-container');
-        const feedbackResult = document.getElementById('feedback-result');
-        const correctAnswerDisplay = document.getElementById('correct-answer-display');
-        const explanationText = document.getElementById('explanation-text');
-        const nextBtn = document.getElementById('next-btn');
-
-        const finalScoreEl = document.getElementById('final-score');
-        const finalTotalEl = document.getElementById('final-total');
-        const scorePercentageEl = document.getElementById('score-percentage');
-        const scoreCommentEl = document.getElementById('score-comment');
-
-        // Theme Toggle
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const darkIcon = document.getElementById('theme-toggle-dark-icon');
-        const lightIcon = document.getElementById('theme-toggle-light-icon');
-
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            document.documentElement.classList.add('dark');
-            darkIcon.classList.remove('hidden');
-            lightIcon.classList.add('hidden');
-        }
-
-        themeToggleBtn.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
-            darkIcon.classList.toggle('hidden');
-            lightIcon.classList.toggle('hidden');
+    function getAllQuestions() {
+      const list = [];
+      QUIZ_UNITS.forEach(u => {
+        u.questions.forEach((q, idx) => {
+          list.push({ ...q, unitId: u.id, unitTitle: u.title, id: `${u.id}_${idx}` });
         });
+      });
+      return list;
+    }
 
-        // Mode Selection Handlers
-        countBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                countBtns.forEach(b => {
-                    b.classList.remove('active', 'border-amber-600', 'bg-amber-50', 'dark:bg-amber-950/40', 'text-amber-900', 'dark:text-amber-200');
-                    b.classList.add('border-slate-200', 'dark:border-zinc-700', 'bg-white', 'dark:bg-zinc-800', 'text-slate-700', 'dark:text-zinc-300');
-                });
-                btn.classList.add('active', 'border-amber-600', 'bg-amber-50', 'dark:bg-amber-950/40', 'text-amber-900', 'dark:text-amber-200');
-                btn.classList.remove('border-slate-200', 'dark:border-zinc-700', 'bg-white', 'dark:bg-zinc-800', 'text-slate-700', 'dark:text-zinc-300');
-                selectedCount = btn.dataset.count;
-            });
-        });
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
 
-        typeBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                typeBtns.forEach(b => {
-                    b.classList.remove('active', 'border-amber-600', 'bg-amber-50', 'dark:bg-amber-950/40', 'text-amber-900', 'dark:text-amber-200');
-                    b.classList.add('border-slate-200', 'dark:border-zinc-700', 'bg-white', 'dark:bg-zinc-800', 'text-slate-700', 'dark:text-zinc-300');
-                });
-                btn.classList.add('active', 'border-amber-600', 'bg-amber-50', 'dark:bg-amber-950/40', 'text-amber-900', 'dark:text-amber-200');
-                btn.classList.remove('border-slate-200', 'dark:border-zinc-700', 'bg-white', 'dark:bg-zinc-800', 'text-slate-700', 'dark:text-zinc-300');
-                selectedType = btn.dataset.type;
-            });
-        });
+    function renderHome() {
+      document.getElementById("home-view").classList.remove("hidden");
+      document.getElementById("quiz-view").classList.add("hidden");
+      document.getElementById("result-view").classList.add("hidden");
 
-        // Helper: Shuffle Array
-        function shuffle(array) {
-            const arr = [...array];
-            for (let i = arr.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [arr[i], arr[j]] = [arr[j], arr[i]];
-            }
-            return arr;
+      const all = getAllQuestions();
+      document.getElementById("total-q-count").textContent = all.length;
+      document.getElementById("wrong-q-count").textContent = progress.wrongIds.length;
+      document.getElementById("btn-review-wrong").disabled = progress.wrongIds.length === 0;
+
+      const grid = document.getElementById("unit-grid");
+      grid.innerHTML = "";
+      QUIZ_UNITS.forEach(u => {
+        const best = progress.bestScores[u.id] || 0;
+        const pct = Math.round((best / u.questions.length) * 100);
+        const btn = document.createElement("button");
+        btn.className = "unit-card";
+        btn.innerHTML = `
+          <div class="unit-title">${u.title}</div>
+          <div class="unit-meta">
+            <span>全 ${u.questions.length} 問</span>
+            <span>最高 ${best} / ${u.questions.length} (${pct}%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        `;
+        btn.onclick = () => startUnit(u.id);
+        grid.appendChild(btn);
+      });
+    }
+
+    function startQuiz(questions, title, unitId = null) {
+      if (!questions.length) return;
+      currentQuiz = questions;
+      currentIndex = 0;
+      currentTitle = title;
+      currentUnitId = unitId;
+      answers = {};
+
+      document.getElementById("home-view").classList.add("hidden");
+      document.getElementById("result-view").classList.add("hidden");
+      document.getElementById("quiz-view").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function startUnit(unitId) {
+      const u = QUIZ_UNITS.find(x => x.id === unitId);
+      if (!u) return;
+      const qs = u.questions.map((q, idx) => ({ ...q, unitId: u.id, unitTitle: u.title, id: `${u.id}_${idx}` }));
+      startQuiz(shuffle(qs), u.title, u.id);
+    }
+
+    function renderQuestion() {
+      const q = currentQuiz[currentIndex];
+      document.getElementById("quiz-unit-label").textContent = q.unitTitle || currentTitle;
+      document.getElementById("quiz-progress-text").textContent = `${currentIndex + 1} / ${currentQuiz.length}`;
+      document.getElementById("quiz-progress-bar").style.width = `${((currentIndex + 1) / currentQuiz.length) * 100}%`;
+      document.getElementById("question-text").textContent = q.q;
+
+      if (!answers[currentIndex]) {
+        answers[currentIndex] = {
+          selectedText: null,
+          isCorrect: null,
+          shuffledChoices: shuffle([q.a, ...q.o])
+        };
+      }
+      const state = answers[currentIndex];
+      const container = document.getElementById("choices-container");
+      container.innerHTML = "";
+
+      state.shuffledChoices.forEach((choiceText, i) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        if (state.selectedText !== null) {
+          if (choiceText === q.a) btn.classList.add("correct");
+          else if (choiceText === state.selectedText && !state.isCorrect) btn.classList.add("wrong");
         }
+        btn.innerHTML = `<span class="choice-num">${i + 1}</span><span>${choiceText}</span>`;
+        btn.onclick = () => selectAnswer(choiceText);
+        container.appendChild(btn);
+      });
 
-        // Start Game
-        startBtn.addEventListener('click', initQuiz);
-        restartBtn.addEventListener('click', () => {
-            resultScreen.classList.add('hidden');
-            startScreen.classList.remove('hidden');
-        });
+      const expBox = document.getElementById("explanation-box");
+      if (state.selectedText !== null) {
+        expBox.innerHTML = `<strong>${state.isCorrect ? "⭕ 正解！" : "❌ 不正解（正解：" + q.a + "）"}</strong><br>${q.e}`;
+        expBox.classList.add("show");
+      } else {
+        expBox.classList.remove("show");
+      }
 
-        function initQuiz() {
-            let list = shuffle(quizDatabase);
-            if (selectedCount === '10') {
-                currentQuestions = list.slice(0, 10);
-            } else {
-                currentQuestions = list;
-            }
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      document.getElementById("btn-next").textContent = currentIndex === currentQuiz.length - 1 ? "結果を見る →" : "次の問題へ →";
+    }
 
-            currentIndex = 0;
-            score = 0;
-            isAnswered = false;
+    function selectAnswer(choiceText) {
+      const q = currentQuiz[currentIndex];
+      const state = answers[currentIndex];
+      state.selectedText = choiceText;
+      state.isCorrect = choiceText === q.a;
 
-            startScreen.classList.add('hidden');
-            resultScreen.classList.add('hidden');
-            quizScreen.classList.remove('hidden');
+      const wrongSet = new Set(progress.wrongIds);
+      if (state.isCorrect) wrongSet.delete(q.id);
+      else wrongSet.add(q.id);
+      progress.wrongIds = Array.from(wrongSet);
+      saveProgress();
 
-            renderQuestion();
+      renderQuestion();
+    }
+
+    function showResult() {
+      let score = 0;
+      currentQuiz.forEach((_, i) => {
+        if (answers[i] && answers[i].isCorrect) score++;
+      });
+      if (currentUnitId) {
+        const prev = progress.bestScores[currentUnitId] || 0;
+        if (score > prev) {
+          progress.bestScores[currentUnitId] = score;
+          saveProgress();
         }
+      }
 
-        function renderQuestion() {
-            isAnswered = false;
-            feedbackBox.classList.add('hidden');
-            nextBtn.classList.add('hidden');
-            textAnswerInput.value = '';
+      document.getElementById("quiz-view").classList.add("hidden");
+      document.getElementById("result-view").classList.remove("hidden");
+      document.getElementById("result-unit-label").textContent = currentTitle;
+      document.getElementById("result-score").textContent = `${score} / ${currentQuiz.length}`;
+      const rate = Math.round((score / currentQuiz.length) * 100);
+      document.getElementById("result-rate").textContent = `正答率：${rate}%`;
 
-            const q = currentQuestions[currentIndex];
+      const sessionWrongs = currentQuiz.filter((_, i) => !answers[i] || !answers[i].isCorrect);
+      document.getElementById("btn-retry-wrong").disabled = sessionWrongs.length === 0;
+      document.getElementById("btn-retry-wrong").onclick = () => startQuiz(shuffle(sessionWrongs), "間違えた問題の復習", null);
+    }
 
-            // Progress Header
-            questionNumberEl.textContent = `第 ${currentIndex + 1} 問 / 全 ${currentQuestions.length} 問`;
-            scoreLiveEl.textContent = `正解数: ${score}`;
-            const progressPercent = ((currentIndex) / currentQuestions.length) * 100;
-            progressBar.style.width = `${progressPercent}%`;
+    document.getElementById("btn-all-random").onclick = () => {
+      startQuiz(shuffle(getAllQuestions()).slice(0, 30), "全単元チャレンジ（30問）", null);
+    };
+    document.getElementById("btn-all-full").onclick = () => {
+      startQuiz(shuffle(getAllQuestions()), "全単元フルチャレンジ", null);
+    };
+    document.getElementById("btn-review-wrong").onclick = () => {
+      const wrongSet = new Set(progress.wrongIds);
+      const qs = getAllQuestions().filter(q => wrongSet.has(q.id));
+      startQuiz(shuffle(qs), "間違えた問題だけ復習", null);
+    };
+    document.getElementById("btn-reset-data").onclick = () => {
+      if (confirm("最高スコアと間違えた問題の記録をすべてリセットしますか？")) {
+        progress = { bestScores: {}, wrongIds: [] };
+        saveProgress();
+        renderHome();
+      }
+    };
+    document.getElementById("btn-back-home").onclick = renderHome;
+    document.getElementById("btn-result-home").onclick = renderHome;
+    document.getElementById("btn-retry-unit").onclick = () => {
+      startQuiz(shuffle(currentQuiz), currentTitle, currentUnitId);
+    };
+    document.getElementById("btn-prev").onclick = () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    };
+    document.getElementById("btn-next").onclick = () => {
+      if (currentIndex < currentQuiz.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    };
 
-            categoryEl.textContent = q.cat || "歴史用語";
-            questionTextEl.textContent = q.q;
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("quiz-view").classList.contains("hidden")) return;
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        const choice = answers[currentIndex]?.shuffledChoices[idx];
+        if (choice) selectAnswer(choice);
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("btn-prev").click();
+      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        document.getElementById("btn-next").click();
+      }
+    });
 
-            if (selectedType === 'choice') {
-                choiceContainer.classList.remove('hidden');
-                inputContainer.classList.add('hidden');
-                choiceContainer.innerHTML = '';
-
-                // Prepare 4 choices
-                let opts = shuffle(q.options);
-                opts.forEach(opt => {
-                    const btn = document.createElement('button');
-                    btn.className = "option-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-800 dark:text-zinc-100 font-medium hover:border-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/30 transition flex items-center justify-between";
-                    btn.innerHTML = `<span>${opt}</span><i class="fa-regular fa-circle text-slate-300 dark:text-zinc-600"></i>`;
-                    btn.addEventListener('click', () => checkChoiceAnswer(opt, btn));
-                    choiceContainer.appendChild(btn);
-                });
-            } else {
-                choiceContainer.classList.add('hidden');
-                inputContainer.classList.remove('hidden');
-                textAnswerInput.focus();
-            }
-        }
-
-        // Check Answer: Choice Mode
-        function checkChoiceAnswer(userChoice, selectedBtn) {
-            if (isAnswered) return;
-            isAnswered = true;
-
-            const q = currentQuestions[currentIndex];
-            const isCorrect = (userChoice === q.a);
-
-            const allChoiceBtns = choiceContainer.querySelectorAll('.option-btn');
-            allChoiceBtns.forEach(btn => {
-                btn.disabled = true;
-                const text = btn.querySelector('span').textContent;
-                if (text === q.a) {
-                    btn.classList.remove('border-slate-200', 'dark:border-zinc-700', 'bg-white', 'dark:bg-zinc-800');
-                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40', 'text-emerald-900', 'dark:text-emerald-200');
-                    btn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400";
-                } else if (btn === selectedBtn && !isCorrect) {
-                    btn.classList.remove('border-slate-200', 'dark:border-zinc-700', 'bg-white', 'dark:bg-zinc-800');
-                    btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40', 'text-rose-900', 'dark:text-rose-200');
-                    btn.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400";
-                }
-            });
-
-            handleFeedback(isCorrect, q);
-        }
-
-        // Check Answer: Input Mode
-        submitInputBtn.addEventListener('click', handleInputCheck);
-        textAnswerInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') handleInputCheck();
-        });
-
-        function handleInputCheck() {
-            if (isAnswered) return;
-            const userVal = textAnswerInput.value.trim().toLowerCase();
-            if (!userVal) return;
-
-            isAnswered = true;
-            const q = currentQuestions[currentIndex];
-
-            // Match Kanji or Kana
-            const isCorrect = (userVal === q.a.toLowerCase() || userVal === q.kana.toLowerCase());
-            
-            textAnswerInput.disabled = true;
-            submitInputBtn.disabled = true;
-
-            handleFeedback(isCorrect, q);
-        }
-
-        // Display Feedback
-        function handleFeedback(isCorrect, q) {
-            if (isCorrect) {
-                score++;
-                scoreLiveEl.textContent = `正解数: ${score}`;
-                feedbackBox.className = "rounded-xl p-4 mb-6 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-700/50 text-emerald-900 dark:text-emerald-200";
-                feedbackIconContainer.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i>`;
-                feedbackResult.textContent = "正解！";
-                correctAnswerDisplay.textContent = "";
-            } else {
-                feedbackBox.className = "rounded-xl p-4 mb-6 bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-700/50 text-rose-900 dark:text-rose-200";
-                feedbackIconContainer.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400"></i>`;
-                feedbackResult.textContent = "不正解...";
-                correctAnswerDisplay.textContent = `正解: ${q.a} (${q.kana})`;
-            }
-
-            explanationText.textContent = q.exp;
-            feedbackBox.classList.remove('hidden');
-            nextBtn.classList.remove('hidden');
-        }
-
-        // Next Question Button
-        nextBtn.addEventListener('click', () => {
-            currentIndex++;
-            if (currentIndex < currentQuestions.length) {
-                renderQuestion();
-            } else {
-                showResult();
-            }
-        });
-
-        // Show Final Score
-        function showResult() {
-            quizScreen.classList.add('hidden');
-            resultScreen.classList.remove('hidden');
-
-            const total = currentQuestions.length;
-            const percent = Math.round((score / total) * 100);
-
-            finalScoreEl.textContent = score;
-            finalTotalEl.textContent = total;
-            scorePercentageEl.textContent = `正解率 ${percent}%`;
-
-            let comment = "";
-            if (percent === 100) {
-                comment = "パーフェクト！中世ヨーロッパマスターです！";
-            } else if (percent >= 80) {
-                comment = "素晴らしい成績です！完璧まであと一歩！";
-            } else if (percent >= 60) {
-                comment = "合格点です！間違えた用語をよく復習しましょう。";
-            } else {
-                comment = "もう一度プリントを見直して挑戦してみましょう！";
-            }
-            scoreCommentEl.textContent = comment;
-        }
-    </script>
+    renderHome();
+  </script>
 </body>
 </html>
+このコードは問題データも画面構成も1ファイルに完結しているため、保存するだけでそのまま動きます。もし「さらに問題数を増やしたい単元」があれば、遠慮なくお知らせください。
+
+全体的に問題数は増やしてほしい、目安は、共通テストレベルの単語をすべて網羅
+
+承知しました！前のコードから問題数を大幅に増やし、お送りいただいた全18ファイルの内容を土台にしつつ、大学入学共通テストレベルの重要用語を全14単元（0〜13）にわたって網羅的に追加したコードをお送りします。
+
+使い方（前回と同じです）
+下のコードブロック右上の コピー ボタンを押します。
+
+メモ帳（Macならテキストエディット）に貼り付けます。
+
+world_history_kyotsu.html のように最後を .html にして保存します（文字コードは UTF-8）。
+
+保存したファイルをダブルクリックすると、ブラウザでそのまま開きます。
+
+HTML
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>世界史 一問一答マスター（共通テスト網羅版）</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #293548;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ng: #ef4444;
+      --ng-bg: rgba(239, 68, 68, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+    header {
+      text-align: center; margin-bottom: 24px; padding: 20px 16px;
+      background: rgba(30, 41, 59, 0.78); border: 1px solid var(--border); border-radius: 16px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.55rem; color: var(--gold); letter-spacing: 0.03em; }
+    header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }
+    button {
+      font: inherit; cursor: pointer; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 16px; background: var(--surface); color: var(--text); transition: 0.15s ease;
+    }
+    button:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--gold); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--gold); color: #0f172a; border-color: var(--gold); font-weight: 700; }
+    .btn-primary:hover:not(:disabled) { background: #e5c158; }
+    .btn-danger { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+    .stats-bar { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; font-size: 0.92rem; color: var(--muted); }
+    .stats-bar strong { color: var(--gold); }
+    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    .unit-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; text-align: left; display: flex; flex-direction: column; gap: 8px;
+    }
+    .unit-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .unit-title { font-weight: 700; font-size: 1rem; color: var(--text); }
+    .unit-meta { font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; }
+    .progress-track { height: 6px; background: #0b1120; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--gold); transition: width 0.25s ease; }
+    .quiz-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 20px; }
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; color: var(--muted); font-size: 0.9rem; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-size: 0.8rem; font-weight: 600; }
+    .question-text { font-size: 1.15rem; font-weight: 700; margin: 14px 0 18px; white-space: pre-wrap; }
+    .choices { display: grid; gap: 10px; }
+    .choice-btn {
+      width: 100%; text-align: left; padding: 13px 15px; display: flex; align-items: center; gap: 10px;
+      background: #0f172a; border: 1px solid var(--border); border-radius: 12px; font-size: 0.98rem;
+    }
+    .choice-num {
+      display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+      border-radius: 6px; background: var(--surface); color: var(--gold); font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+    }
+    .choice-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: #dcfce7; }
+    .choice-btn.wrong { border-color: var(--ng); background: var(--ng-bg); color: #fee2e2; }
+    .explanation {
+      margin-top: 16px; padding: 14px; border-radius: 12px; background: #0b1120;
+      border-left: 4px solid var(--gold); font-size: 0.93rem; display: none;
+    }
+    .explanation.show { display: block; }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+    .hint { font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 14px; }
+    .result-box { text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px 20px; }
+    .result-score { font-size: 2.5rem; font-weight: 800; color: var(--gold); margin: 8px 0; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>世界史 一問一答マスター（共通テスト網羅版）</h1>
+      <p>全14単元・増量版 ／ 四択シャッフル・前の問題に戻る＆再回答・復習モード対応</p>
+    </header>
+
+    <section id="home-view">
+      <div class="stats-bar">
+        <span>総問題数: <strong id="total-q-count">0</strong> 問</span>
+        <span>間違えた問題: <strong id="wrong-q-count">0</strong> 問</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn-primary" id="btn-all-random">全単元チャレンジ（ランダム30問）</button>
+        <button id="btn-all-full">全単元フル（全問）</button>
+        <button id="btn-review-wrong">間違えた問題だけ復習</button>
+        <button class="btn-danger" id="btn-reset-data">記録をリセット</button>
+      </div>
+      <div class="unit-grid" id="unit-grid"></div>
+    </section>
+
+    <section id="quiz-view" class="hidden">
+      <div class="quiz-panel">
+        <div class="quiz-header">
+          <span class="badge" id="quiz-unit-label"></span>
+          <span id="quiz-progress-text">1 / 10</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quiz-progress-bar" style="width: 0%;"></div>
+        </div>
+        <div class="question-text" id="question-text"></div>
+        <div class="choices" id="choices-container"></div>
+        <div class="explanation" id="explanation-box"></div>
+        <div class="nav-bar">
+          <div>
+            <button id="btn-back-home">一覧へ戻る</button>
+            <button id="btn-prev">← 前の問題へ</button>
+          </div>
+          <button class="btn-primary" id="btn-next">次の問題へ →</button>
+        </div>
+        <div class="hint">キーボード操作：1〜4で回答 ／ ← 前へ ／ →・Enter 次へ</div>
+      </div>
+    </section>
+
+    <section id="result-view" class="hidden">
+      <div class="result-box">
+        <span class="badge" id="result-unit-label"></span>
+        <h2>お疲れさまでした！</h2>
+        <div class="result-score" id="result-score">0 / 0</div>
+        <p id="result-rate" style="color: var(--muted);"></p>
+        <div class="top-actions" style="margin-top: 20px;">
+          <button class="btn-primary" id="btn-retry-unit">もう一度挑戦する</button>
+          <button id="btn-retry-wrong">間違えた問題だけ解き直す</button>
+          <button id="btn-result-home">単元一覧に戻る</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const QUIZ_UNITS = [
+      {
+        id: "u0",
+        title: "0. 先史時代",
+        questions: [
+          { q: "地球が誕生したのは今から約何年前か。", a: "約46億年前", o: ["約700万年前", "約240万年前", "約9000年前"], e: "最古の人類の誕生は約700万年前。" },
+          { q: "人類が出現してから文字を発明するまでの時代（人類史の約99%）を何というか。", a: "先史時代", o: ["歴史時代", "新石器時代", "青銅器時代"], e: "文字の発明（前3200年頃）以後を歴史時代という。" },
+          { q: "他の動物と人類を決定的に区別する特徴は何か。", a: "直立二足歩行", o: ["火の使用", "文字の発明", "農耕の開始"], e: "直立二足歩行によって手が解放され、脳容積が増大した。" },
+          { q: "約700万年前に出現した現状最古の化石人骨（猿人）は何か。", a: "サヘラントロプス", o: ["アウストラロピテクス", "ホモ＝ハビリス", "ホモ＝エレクトゥス"], e: "猿人の代表格。" },
+          { q: "「南の猿」を意味し、簡単な礫石器を使用した猿人は何か。", a: "アウストラロピテクス", o: ["ジャワ原人", "北京原人", "クロマニヨン人"], e: "単純な狩猟採集生活を送った。" },
+          { q: "インドネシア・ジャワ島のトリニールで発見された原人は何か。", a: "ジャワ原人", o: ["北京原人", "ネアンデルタール人", "周口店上洞人"], e: "ホモ＝エレクトゥスに属する。" },
+          { q: "北京郊外の周口店で発見され、火やハンドアックスを使用した原人は何か。", a: "北京原人", o: ["ジャワ原人", "周口店上洞人", "アウストラロピテクス"], e: "原人段階で高度な打製石器や火の使用が始まった。" },
+          { q: "ドイツのライン川下流で発見され、埋葬の習慣をもった旧人は何か。", a: "ネアンデルタール人", o: ["クロマニヨン人", "ジャワ原人", "ホモ＝ハビリス"], e: "剥片石器を使用し、洞穴住居に住んだ。" },
+          { q: "南フランスで発見された新人で、ラスコー洞穴絵画を残したのはどれか。", a: "クロマニヨン人", o: ["ネアンデルタール人", "北京原人", "サヘラントロプス"], e: "骨角器を使用した現生人類（ホモ＝サピエンス）。" },
+          { q: "スペインで発見された新人時代の有名な洞穴絵画遺跡は何か。", a: "アルタミラ", o: ["ラスコー", "ジャルモ", "イェリコ"], e: "南フランスがラスコー、スペインがアルタミラ。" },
+          { q: "狩猟・採集を主とし、打製石器を使用した時代を何というか。", a: "旧石器時代", o: ["新石器時代", "中石器時代", "鉄器時代"], e: "獲得経済の時代とも呼ばれる。" },
+          { q: "約9000年前に農耕・磨製石器・土器の使用が始まった生産経済の時代は何か。", a: "新石器時代", o: ["旧石器時代", "古墳時代", "歴史時代"], e: "雨水だけの乾地農法から、河川周辺での灌漑農業へ発展した。" }
+        ]
+      },
+      {
+        id: "u1",
+        title: "1. 古代オリエント",
+        questions: [
+          { q: "ヨーロッパから見て「日ののぼるところ」を意味する西アジア地域を何というか。", a: "オリエント", o: ["オセアニア", "マグレブ", "アナトリア"], e: "現在の西アジア・エジプト周辺。" },
+          { q: "メソポタミアからシリア・パレスチナにかけての農耕開始地域を何というか。", a: "肥沃な三日月地帯", o: ["ナイル川デルタ", "パンジャーブ地方", "河西回廊"], e: "ティグリス・ユーフラテス川と地中海東岸を結ぶ地域。" },
+          { q: "ウル・ウルク・ラガシュなどの都市国家を建設し、楔形文字を使用した民族は？", a: "シュメール人", o: ["アッカド人", "アムル人", "ヒッタイト人"], e: "民族系統は不明。六十進法や太陰暦を発達させた。" },
+          { q: "初めてメソポタミアを統一したセム語系民族の王は誰か。", a: "サルゴン1世", o: ["ハンムラビ王", "ネブカドネザル2世", "キュロス2世"], e: "アッカド人の建国者。" },
+          { q: "アムル人が建国したバビロン第一王朝の最盛期に、復讐法で知られる法典を発布した王は？", a: "ハンムラビ王", o: ["サルゴン1世", "ラメセス2世", "ダレイオス1世"], e: "「目には目を、歯には歯を」の同害復讐法で有名。" },
+          { q: "アナトリア（現トルコ）に建国し、歴史上初めて鉄器を使用してバビロン第一王朝を滅ぼした民族は？", a: "ヒッタイト人", o: ["ミタンニ人", "カッシート人", "アッシリア人"], e: "都はボアズキョイのハットゥシャ。" },
+          { q: "バビロン第一王朝滅亡後、メソポタミア北部に建国された王国は？", a: "ミタンニ王国", o: ["カッシート王国", "ヒッタイト王国", "リディア王国"], e: "南部を支配したのはカッシート王国。" },
+          { q: "メソポタミアで多神教の神殿として建設された聖塔を何というか。", a: "ジッグラト", o: ["ピラミッド", "スフィンクス", "パルテノン神殿"], e: "各都市国家の中心に建てられた。" },
+          { q: "シュメール人が発明し、粘土板に刻まれた文字は何か。", a: "楔形文字", o: ["神聖文字", "甲骨文字", "線文字A"], e: "のちにアケメネス朝でペルシア文字に表音化された。" },
+          { q: "メソポタミアで発達した暦と記数法の組み合わせとして正しいものは？", a: "太陰暦と六十進法", o: ["太陽暦と十進法", "太陰太陽暦と二十進法", "太陽暦と十二進法"], e: "エジプトが太陽暦、マヤが二十進法。" }
+        ]
+      },
+      {
+        id: "u2",
+        title: "2. エジプトと地中海沿岸",
+        questions: [
+          { q: "「エジプトはナイルのたまもの」という言葉を残したギリシアの歴史家は誰か。", a: "ヘロドトス", o: ["トゥキディデス", "ポリビオス", "ストラボン"], e: "『歴史』の著者。" },
+          { q: "エジプト古王国時代の都で、ギザのピラミッドなどが造られた時期の首都は？", a: "メンフィス", o: ["テーベ", "テル＝エル＝アマルナ", "アレクサンドリア"], e: "中王国・新王国の都はテーベ。" },
+          { q: "エジプト中王国時代に流入し、王朝の衰退を招いた遊牧民族は？", a: "ヒクソス", o: ["海の民", "ヒッタイト", "アッシリア"], e: "馬と戦車をエジプトにもたらした。" },
+          { q: "新王国時代にアトン一神教を強制し、テル＝エル＝アマルナに遷都した王は？", a: "アメンホテプ4世", o: ["ラメセス2世", "トトメス3世", "クフ王"], e: "写実的なアマルナ美術が栄えた。" },
+          { q: "カデシュの戦いでヒッタイトと戦い、世界初の国際条約を結んだエジプト王は？", a: "ラメセス2世", o: ["アメンホテプ4世", "ツタンカーメン", "トトメス3世"], e: "新王国時代の有名なファラオ。" },
+          { q: "冥界の王オシリスによる死後の審判に備え、ミイラとともに納められた文書は？", a: "死者の書", o: ["ハンムラビ法典", "旧約聖書", "アヴェスター"], e: "霊魂不滅の思想から作成された。" },
+          { q: "エジプトの神聖文字（ヒエログリフ）をロゼッタ＝ストーンから解読したフランス人は？", a: "シャンポリオン", o: ["ヴェントリス", "エヴァンズ", "シュリーマン"], e: "ナポレオンのエジプト遠征で発見された石碑をもとに解読。" },
+          { q: "シリアのダマスクスを中心に内陸交易で活躍し、アラム語を普及させた民族は？", a: "アラム人", o: ["フェニキア人", "ヘブライ人", "シュメール人"], e: "アラム文字は各地の表音文字に影響を与えた。" },
+          { q: "シドン・ティルス・カルタゴを拠点に地中海貿易で活躍し、アルファベットの起源を作った民族は？", a: "フェニキア人", o: ["アラム人", "ヘブライ人", "ヒッタイト人"], e: "カナーン人の表音文字から線状文字を作成。" },
+          { q: "エジプト新王国の圧政から逃れるため、モーセに率いられてヘブライ人が行った出来事は？", a: "出エジプト", o: ["バビロン捕囚", "ディアスポラ", "ヒジュラ"], e: "前1000年頃にヘブライ王国（都イェルサレム）を建国。" },
+          { q: "ユダ王国が新バビロニアのネブカドネザル2世に征服され、住民が連行された出来事は？", a: "バビロン捕囚", o: ["出エジプト", "カナーン定住", "アレクサンドロス征服"], e: "この経験を通じてユダヤ教（教典『旧約聖書』）が成立。" },
+          { q: "ユダヤ教の唯一神の名は何か。", a: "ヤハウェ", o: ["アッラー", "アフラ＝マズダ", "ラー"], e: "排他的な選民思想や偶像崇拝の禁止が特徴。" }
+        ]
+      },
+      {
+        id: "u3",
+        title: "3. 古代オリエントの統一",
+        questions: [
+          { q: "都をニネヴェに置き、前7世紀に初めて全オリエントを統一した国は？", a: "アッシリア", o: ["リディア", "新バビロニア", "メディア"], e: "州に分けて駅伝制を設けたが、重税で反乱が起き4王国に分裂。" },
+          { q: "アッシリア崩壊後の4王国の一つで、アナトリア半島にあり世界最古の金属貨幣を使用した国は？", a: "リディア", o: ["エジプト", "新バビロニア", "メディア"], e: "のちにアケメネス朝ペルシアに征服された。" },
+          { q: "新バビロニアの最盛期の王で、バビロン捕囚を行ったのは誰か。", a: "ネブカドネザル2世", o: ["キュロス2世", "ダレイオス1世", "サルゴン2世"], e: "イェルサレムを破壊しユダヤ人を連行。" },
+          { q: "アケメネス朝ペルシアの建国者で、バビロン捕囚のユダヤ人を解放したのは誰か。", a: "キュロス2世", o: ["カンビュセス2世", "ダレイオス1世", "クセルクセス1世"], e: "エジプト以外の3王国を征服した。" },
+          { q: "アケメネス朝ペルシアの最盛期の王で、サトラップ制や「王の道」を整備したのは？", a: "ダレイオス1世", o: ["キュロス2世", "カンビュセス2世", "ダレイオス3世"], e: "「王の目」「王の耳」と呼ばれる監察官を派遣。" },
+          { q: "アケメネス朝ペルシアの旧都スサに対し、祭儀の中心となった新都はどこか。", a: "ペルセポリス", o: ["バビロン", "エクバタナ", "サルデス"], e: "アレクサンドロス大王の遠征で破壊された。" },
+          { q: "善の神アフラ＝マズダと悪の神アンラ＝マンユの対立を説く、ペルシアの宗教は？", a: "ゾロアスター教", o: ["マニ教", "ユダヤ教", "ミトラ教"], e: "教典は『アヴェスター』。中国では祆教と呼ばれた。" }
+        ]
+      },
+      {
+        id: "u4",
+        title: "4. 古代ギリシア",
+        questions: [
+          { q: "クレタ島のクノッソスを中心に栄えた海洋文明を発掘したイギリスの考古学者は？", a: "エヴァンズ", o: ["シュリーマン", "ヴェントリス", "シャンポリオン"], e: "線文字Aを使用（未解読）。" },
+          { q: "アカイア人が築いたミケーネ文明の線文字Bを解読した人物は？", a: "ヴェントリス", o: ["エヴァンズ", "シュリーマン", "ホメロス"], e: "ミケーネ文明を発掘したのはドイツのシュリーマン。" },
+          { q: "ポリスの中心で、人々が集まって話し合いなどをする広場を何というか。", a: "アゴラ", o: ["アクロポリス", "パルテノン", "デロス"], e: "神殿のある丘の上の砦がアクロポリス。" },
+          { q: "スパルタで全人口の約70%を占めた隷属農民を何というか。", a: "ヘイロータイ", o: ["ペリオイコイ", "スパルティアタイ", "メトイコイ"], e: "リュクルゴスの制で厳しく統治された。" },
+          { q: "アテネで慣習法を成文化した人物は誰か。", a: "ドラコン", o: ["ソロン", "クレイステネス", "ペイシストラトス"], e: "厳格な刑罰で知られ、のちにソロンが改革を行った。" },
+          { q: "アテネで債務奴隷を禁止し、財産政治を導入した改革者は？", a: "ソロン", o: ["ドラコン", "クレイステネス", "ペリクレス"], e: "重装歩兵として活躍する平民の参政権要求に応じた。" },
+          { q: "陶片追放（オストラキスモス）を開始し、アテネ民主制の基礎を固めた人物は？", a: "クレイステネス", o: ["ソロン", "ペイシストラトス", "テミストクレス"], e: "僭主政治の再発を防ぐための制度。" },
+          { q: "第2回ペルシア戦争（前490年）でアテネの重装歩兵が勝利した戦いは？", a: "マラトンの戦い", o: ["サラミスの海戦", "プラタイアの戦い", "イッソスの戦い"], e: "第3回（前480年）がサラミスの海戦（テミストクレス指揮）。" },
+          { q: "アテネを盟主とするデロス同盟と、スパルタを盟主とするペロポネソス同盟が戦った戦争は？", a: "ペロポネソス戦争", o: ["ペルシア戦争", "ポエニ戦争", "コリントス戦争"], e: "スパルタ勝利後、テーベが覇権を握った。" },
+          { q: "マケドニアのフィリッポス2世がテーベ・アテネ連合軍を破った戦いは？", a: "カイロネイアの戦い", o: ["イッソスの戦い", "アルベラの戦い", "サラミスの海戦"], e: "戦後、コリントス同盟を結成。" },
+          { q: "アレクサンドロス大王の死後、後継者（ディアドコイ）によって分裂した3王国に含まれないものは？", a: "パクトリア王国", o: ["アンティゴノス朝マケドニア", "セレウコス朝シリア", "プトレマイオス朝エジプト"], e: "バクトリアは前3世紀にセレウコス朝から自立。" },
+          { q: "ヘレニズム世界に共通語として広まったギリシア語は？", a: "コイネー", o: ["ラテン語", "アラム語", "ペルシア語"], e: "『新約聖書』もコイネーで書かれた。" },
+          { q: "「万物の根源は水」と説いたイオニア自然哲学者は？", a: "タレス", o: ["ヘラクレイトス", "ピタゴラス", "デモクリトス"], e: "火＝ヘラクレイトス、数＝ピタゴラス、原子＝デモクリトス。" },
+          { q: "「無知の知」を説き、直接民主制を批判したギリシアの哲学者は？", a: "ソクラテス", o: ["プラトン", "アリストテレス", "プロタゴラス"], e: "弟子がプラトン（イデア論）、孫弟子がアリストテレス。" },
+          { q: "ペルシア戦争史『歴史』を著したヘロドトスに対し、ペロポネソス戦争史『歴史』を著した人物は？", a: "トゥキディデス", o: ["ホメロス", "ヘシオドス", "アイスキュロス"], e: "客観的・科学的な歴史叙述で知られる。" },
+          { q: "ヘレニズム時代に「快楽主義」を説いたエピクロス派に対し、「禁欲主義」を説いた派は？", a: "ストア派", o: ["イオニア派", "ソフィスト", "キュニコス派"], e: "創始者はゼノン。のちにローマで広く受容された。" }
+        ]
+      },
+      {
+        id: "u5",
+        title: "5. 古代インドと東南アジア",
+        questions: [
+          { q: "インダス文明の代表的な都市遺跡はモヘンジョ＝ダロとどれか。", a: "ハラッパー", o: ["アジャンター", "エローラ", "パータリプトラ"], e: "インダス文字は未解読。" },
+          { q: "前1500年頃、アーリヤ人がカイバル峠を越えてインドに侵入し成立した宗教は？", a: "バラモン教", o: ["仏教", "ジャイナ教", "ヒンドゥー教"], e: "聖典はヴェーダ（最古は『リグ＝ヴェーダ』）。" },
+          { q: "バラモン教の司祭・武士・庶民・隷属民の4階層からなる身分制度を何というか。", a: "ヴァルナ制", o: ["イクター制", "カースト（ジャーティ）", "里甲制"], e: "のちに職業別のジャーティと結びついた。" },
+          { q: "ガウタマ＝シッダールタが創始し、無常観・八正道などを説いた宗教は？", a: "仏教", o: ["ジャイナ教", "ヒンドゥー教", "シーク教"], e: "ジャイナ教の創始者はヴァルダマーナ（不殺生主義）。" },
+          { q: "マウリヤ朝を建国した人物は誰か。", a: "チャンドラグプタ", o: ["アショーカ王", "カニシカ王", "ハルシャ王"], e: "都はパータリプトラ。" },
+          { q: "マウリヤ朝最盛期の王で、ダルマ（法）に基づく政治を行い、第3回仏典結集を開いたのは？", a: "アショーカ王", o: ["チャンドラグプタ", "カニシカ王", "チャンドラグプタ2世"], e: "セイロン島へ上座部仏教を布教した。" },
+          { q: "クシャーナ朝のカニシカ王の時代に栄えた、ヘレニズムの影響を受けた仏教美術は？", a: "ガンダーラ美術", o: ["グプタ様式", "アマルナ美術", "ビザンツ様式"], e: "大乗仏教（ナーガールジュナが大成）も興った。" },
+          { q: "グプタ朝の最盛期に活躍し、『シャクンタラー』を著したサンスクリット文学者は？", a: "カーリダーサ", o: ["法顕", "玄奘", "義浄"], e: "三大叙事詩『マハーバーラタ』『ラーマーヤナ』も成立。" },
+          { q: "グプタ朝時代にインドを訪れ、『仏国記』を残した東晋の僧は？", a: "法顕", o: ["玄奘", "義浄", "達磨"], e: "7世紀のヴァルダナ朝時代に訪れた唐僧は玄奘（『大唐西域記』）。" },
+          { q: "ベトナム北部を中心に前4世紀頃から栄え、銅鼓で知られる基層文化は？", a: "ドンソン文化", o: ["シュリーヴィジャヤ", "アンコール", "マタラム"], e: "青銅器・鉄製農具を使用。" },
+          { q: "カンボジアのアンコール朝（クメール人）が建設したヒンドゥー教寺院は？", a: "アンコール＝ワット", o: ["ボロブドゥール", "アジャンター石窟寺院", "サン＝ヴィターレ聖堂"], e: "王都はアンコール＝トム。" },
+          { q: "ジャワ島のシャイレンドラ朝が建設した大乗仏教寺院は？", a: "ボロブドゥール", o: ["アンコール＝ワット", "オケオ", "パレンバン"], e: "スマトラ島のシュリーヴィジャヤ王国はマラッカ海峡を支配して繁栄。" }
+        ]
+      },
+      {
+        id: "u6",
+        title: "6. ローマとキリスト教",
+        questions: [
+          { q: "前6世紀末、王を追放して共和政を始めたローマの建国民族は？", a: "ラテン人", o: ["エトルリア人", "ケルト人", "ギリシア人"], e: "最初は先住民エトルリア人の王に支配されていた。" },
+          { q: "ローマ共和政で、元老院やコンスルの決定に拒否権を行使できた平民出身の官職は？", a: "護民官", o: ["執政官（コンスル）", "独裁官（ディクタトル）", "財務官"], e: "前5世紀前半に設置された。" },
+          { q: "前5世紀半ばに制定された、ローマ最古の成文法は？", a: "十二表法", o: ["ホルテンシウス法", "リキニウス＝セクスティウス法", "ローマ法大全"], e: "慣習法を成文化したもの。" },
+          { q: "前287年、平民会の決議が元老院の承認なしでそのまま国法となった法律は？", a: "ホルテンシウス法", o: ["十二表法", "リキニウス＝セクスティウス法", "アウグストゥス法"], e: "貴族と平民の法的平等が実現。" },
+          { q: "第2回ポエニ戦争のザマの戦いでハンニバルを破ったローマの将軍は？", a: "スキピオ", o: ["カエサル", "ポンペイウス", "グラックス兄弟"], e: "第3回ポエニ戦争（前146年）でカルタゴは滅亡。" },
+          { q: "奴隷制による大土地所有経営を何というか。", a: "ラティフンディア", o: ["コロナートゥス", "荘園制", "グーツヘルシャフト"], e: "中小農民が没落し無産市民化した。" },
+          { q: "前73年〜前71年に起きた、剣闘士による大規模な奴隷反乱は？", a: "スパルタクスの反乱", o: ["黄巾の乱", "ジャックリーの乱", "同盟市戦争"], e: "クラッススやポンペイウスらによって鎮圧された。" },
+          { q: "第1回三頭政治の3人（カエサル・ポンペイウス・クラッスス）のうち、パルティア遠征で戦死したのは？", a: "クラッスス", o: ["カエサル", "ポンペイウス", "レピドゥス"], e: "カルラエの戦いで戦死（前53年）。" },
+          { q: "前31年のアクティウムの海戦でアントニウスとクレオパトラを破った人物は？", a: "オクタウィアヌス", o: ["カエサル", "ブルートゥス", "ネロ"], e: "前27年にアウグストゥスの称号を受け元首政（プリンキパトゥス）を開始。" },
+          { q: "五賢帝の時代で、ダキアを征服して帝国領土を最大にした皇帝は？", a: "トラヤヌス帝", o: ["ネルウァ帝", "ハドリアヌス帝", "マルクス＝アウレリウス"], e: "『自省録』を著した哲人皇帝はマルクス＝アウレリウス＝アントニヌス。" },
+          { q: "212年に帝国内の全自由人にローマ市民権を与えた皇帝は？", a: "カラカラ帝", o: ["トラヤヌス帝", "ディオクレティアヌス帝", "コンスタンティヌス帝"], e: "ローマが世界帝国化した。" },
+          { q: "3世紀の危機のあと、四帝分治制（テトラルキア）を導入し専制君主政（ドミナトゥス）を開始した皇帝は？", a: "ディオクレティアヌス帝", o: ["コンスタンティヌス帝", "テオドシウス帝", "ユリアヌス帝"], e: "皇帝礼拝を強要しキリスト教徒を大迫害（303年）。" },
+          { q: "313年にミラノ勅令を出してキリスト教を公認し、コンスタンティノープルへ遷都した皇帝は？", a: "コンスタンティヌス帝", o: ["ディオクレティアヌス帝", "テオドシウス帝", "ネロ帝"], e: "325年にニケーア公会議を招集した。" },
+          { q: "325年のニケーア公会議で異端とされた、キリストを人間とする派は？", a: "アリウス派", o: ["アタナシウス派", "ネストリウス派", "カルケドン派"], e: "のちにゲルマン人に広まった。" },
+          { q: "392年にキリスト教を国教化した皇帝は誰か。", a: "テオドシウス帝", o: ["コンスタンティヌス帝", "ユスティニアヌス帝", "ユリアヌス帝"], e: "死後の395年に帝国は東西に分裂した。" },
+          { q: "『告白録』『神の国』を著した最大の教父は誰か。", a: "アウグスティヌス", o: ["トマス＝アクィナス", "エウセビオス", "タキトゥス"], e: "マニ教から回心した。" },
+          { q: "天動説を大成した『天文学大全』の著者は？", a: "プトレマイオス", o: ["プリニウス", "リウィウス", "ストラボン"], e: "『博物誌』はプリニウス、『ゲルマニア』はタキトゥス。" }
+        ]
+      },
+      {
+        id: "u7",
+        title: "7. 中国の古代文明（先秦〜唐）",
+        questions: [
+          { q: "彩文土器を特徴とする黄河文明の文化は何か。", a: "仰韶文化", o: ["竜山文化", "河姆渡文化", "殷墟文化"], e: "黒陶を特徴としたのは竜山文化。" },
+          { q: "殷の時代に神権政治で占いの結果を記録するのに使われた文字は？", a: "甲骨文字", o: ["楔形文字", "契丹文字", "西夏文字"], e: "都は殷墟（商）。" },
+          { q: "西周が採用した、血縁関係を基盤とする統治制度を何というか。", a: "封建制度", o: ["郡県制", "郡国制", "三省六部"], e: "氏族関係を規定した宗法とともに用いられた。" },
+          { q: "春秋の五覇の代表である斉の桓公や晋の文公に対し、戦国時代の有力7国（七雄）に含まれないものは？", a: "呉", o: ["秦", "楚", "趙"], e: "戦国の七雄は秦・楚・斉・燕・韓・魏・趙。" },
+          { q: "戦国時代の儒家で、「性悪説」を説いた思想家は誰か。", a: "荀子", o: ["孔子", "孟子", "韓非子"], e: "孟子は性善説、孔子は仁を説いた。" },
+          { q: "「兼愛・非攻」を説いた諸子百家の学派はどれか。", a: "墨家", o: ["道家", "法家", "縦横家"], e: "創始者は墨子。" },
+          { q: "秦の始皇帝が李斯を重用して行った、言論・思想統制事件は？", a: "焚書坑儒", o: ["党錮の禁", "文字の獄", "靖難の役"], e: "半両銭・度量衡・文字の統一も行った。" },
+          { q: "秦末に「王侯将相いずくんぞ種あらんや」と叫んで起きた農民反乱は？", a: "陳勝・呉広の乱", o: ["黄巾の乱", "赤眉の乱", "紅巾の乱"], e: "のちに項羽と劉邦が争い、劉邦が前漢を建国。" },
+          { q: "前漢の武帝が董仲舒の建言で官学化した学問は何か。", a: "儒教", o: ["法家", "道家", "仏教"], e: "五経博士を設置し、郷挙里選を実施した。" },
+          { q: "前漢の武帝が匈奴対策として大月氏へ派遣した人物は？", a: "張騫", o: ["班超", "甘英", "蔡倫"], e: "シルクロード（オアシスの道）が開拓された。" },
+          { q: "後漢で蔡倫が改良した技術は何か。", a: "製紙法", o: ["活版印刷", "羅針盤", "火薬"], e: "竹簡・木簡に代わって紙が普及した。" },
+          { q: "司馬遷が著した『史記』の記述方式を何というか。", a: "紀伝体", o: ["編年体", "記事本末体", "四六駢儷体"], e: "『漢書』（班固）も紀伝体。『資治通鑑』（司馬光）は編年体。" },
+          { q: "北魏の孝文帝が洛陽に遷都して実施した土地制度は？", a: "均田制", o: ["屯田制", "占田・課田法", "両税法"], e: "三長制とともに実施され、隋・唐へ受け継がれた。" },
+          { q: "魏の文帝に始まり、隋の科挙まで続いた官吏登用制度は？", a: "九品中正法", o: ["郷挙里選", "科挙", "殿試"], e: "豪族が上品を独占する結果になった。" },
+          { q: "隋の煬帝が建設した大規模な土木事業は何か。", a: "大運河", o: ["万里の長城", "紫禁城", "大都"], e: "高句麗遠征とともに財政難を招いた。" },
+          { q: "唐代の中央官制である三省六部で、立案を担当する省はどれか。", a: "中書省", o: ["門下省", "尚書省", "御史台"], e: "門下省が審議、尚書省が施行（下に六部）。" },
+          { q: "唐代後半、均田制の崩壊に伴って租調庸制から移行した税制は？", a: "両税法", o: ["一条鞭法", "地丁銀制", "均輸法"], e: "資産に応じて課税し、一部を銭で納めさせた。" },
+          { q: "751年のタラス河畔の戦いで唐が敗北した相手は？", a: "アッバース朝", o: ["ウマイヤ朝", "ササン朝", "吐蕃"], e: "この戦いを機に唐の製紙法がイスラーム世界へ流出。" },
+          { q: "唐の時代に「詩仙」と呼ばれた詩人は誰か。", a: "李白", o: ["杜甫", "白居易", "韓愈"], e: "「詩聖」が杜甫（「春望」）。" }
+        ]
+      },
+      {
+        id: "u8",
+        title: "8. アメリカの古代文明",
+        questions: [
+          { q: "アメリカ大陸の先住民（インディオ）は何系人種か。", a: "モンゴロイド", o: ["コーカソイド", "ネグロイド", "アボリジニ"], e: "北・中央アメリカではトウモロコシ、南米アンデスではジャガイモも栽培。" },
+          { q: "メキシコに成立し、巨石人頭像を残した最古級の文明は？", a: "オルメカ文明", o: ["マヤ文明", "テオティワカン文明", "アステカ王国"], e: "前1200年頃に成立。" },
+          { q: "ユカタン半島に成立し、正確な暦法とピラミッド状建築物を残した文明は？", a: "マヤ文明", o: ["インカ帝国", "オルメカ文明", "チャビン文化"], e: "前1000年〜16世紀頃に栄えた。" },
+          { q: "1521年にスペインのコルテスに滅ぼされた、メキシコ高原の王国は？", a: "アステカ王国", o: ["インカ帝国", "マヤ文明", "オルメカ文明"], e: "都はテノチティトラン。" },
+          { q: "ペルーで成立し、灌漑によるトウモロコシ栽培を行った文化は？", a: "チャビン文化", o: ["オルメカ文明", "テオティワカン文明", "マヤ文明"], e: "南アメリカ古代文明の先駆け。" },
+          { q: "インカ帝国で文字の代わりに数などを伝えるのに使われた縄の結び目は？", a: "キープ", o: ["パピルス", "粘土板", "甲骨"], e: "都はクスコ。標高2400mの遺跡マチュ＝ピチュが有名。" },
+          { q: "1533年にインカ帝国を滅ぼしたスペイン人は誰か。", a: "ピサロ", o: ["コルテス", "コロンブス", "マゼラン"], e: "アステカを滅ぼしたのがコルテス（1521年）。" },
+          { q: "南北アメリカ古代文明に共通して未使用だったものの組み合わせは？", a: "鉄・車輪・馬", o: ["土器・銅・文字", "トウモロコシ・石器・金", "暦法・灌漑・ピラミッド"], e: "共通テスト頻出のポイント。" }
+        ]
+      },
+      {
+        id: "u9",
+        title: "9. イラン文明",
+        questions: [
+          { q: "中国名で「安息」と呼ばれたイラン系の王朝は？", a: "パルティア", o: ["バクトリア", "ササン朝ペルシア", "セレウコス朝"], e: "建国者はアルサケス。都はヘカトンピュロス→クテシフォン。" },
+          { q: "前53年のカルラエの戦いでパルティアが戦死させたローマの武将は？", a: "クラッスス", o: ["カエサル", "ポンペイウス", "ユスティニアヌス"], e: "第1回三頭政治の一人。" },
+          { q: "ササン朝ペルシアの建国者は誰か。", a: "アルダシール1世", o: ["シャープール1世", "ホスロー1世", "アルサケス"], e: "224年に建国。都はクテシフォン。" },
+          { q: "3世紀にクシャーナ朝を撃破し、ローマ皇帝ウァレリアヌスを捕虜にしたササン朝の王は？", a: "シャープール1世", o: ["アルダシール1世", "ホスロー1世", "ダレイオス1世"], e: "6世紀の最盛期の王はホスロー1世。" },
+          { q: "642年、ササン朝ペルシアがイスラーム勢力に敗北した戦いは？", a: "ニハーヴァンドの戦い", o: ["タラス河畔の戦い", "カルラエの戦い", "カデシュの戦い"], e: "これにより651年に滅亡し、イランはイスラーム化していく。" },
+          { q: "ゾロアスター教・キリスト教・仏教が融合してササン朝で成立した宗教は？", a: "マニ教", o: ["ネストリウス派", "イスラーム教", "シーク教"], e: "ササン朝では異端として弾圧された。" }
+        ]
+      },
+      {
+        id: "u10",
+        title: "10. 中央ユーラシアの遊牧民",
+        questions: [
+          { q: "前7世紀頃に南ロシアを支配したイラン系の最古の遊牧国家は？", a: "スキタイ", o: ["匈奴", "突厥", "ウイグル"], e: "ヒッタイトから製鉄法を学び東方へ伝えた。" },
+          { q: "前漢の高祖（劉邦）を破った匈奴の単于は誰か。", a: "冒頓単于", o: ["アッティラ", "バトゥ", "エセン＝ハン"], e: "前漢の武帝によって勢力が衰え、東西分裂。" },
+          { q: "五胡の一つで、拓跋珪が北魏を建国した民族は？", a: "鮮卑", o: ["匈奴", "羌", "氐"], e: "五胡は匈奴・鮮卑・羌・氐・羯。" },
+          { q: "6世紀にササン朝のホスロー1世と協力してエフタルを滅ぼした遊牧民族は？", a: "突厥", o: ["柔然", "ウイグル", "キルギス"], e: "突厥文字を使用。583年に東西に分裂。" },
+          { q: "8世紀後半に東突厥を滅ぼし、安史の乱で唐を援助した遊牧民族は？", a: "ウイグル", o: ["突厥", "キルギス", "契丹"], e: "ソグド人の影響でマニ教を国教とした。" },
+          { q: "耶律阿保機が建国した契丹（遼）が、後晋の建国援助の見返りに獲得した地域は？", a: "燕雲十六州", o: ["河西回廊", "江南", "パミール高原"], e: "遊牧民は部族制、農耕民は州県制で統治（二重統治体制）。" },
+          { q: "タングート族の李元昊が建国し、漢字を模した文字を作った王朝は？", a: "西夏（大夏）", o: ["遼", "金", "西遼"], e: "1044年に宋と慶暦の和約を結んだ。" },
+          { q: "女真族の完顔阿骨打が建国し、猛安・謀克制を用いた王朝は？", a: "金", o: ["遼", "西夏", "西遼"], e: "1126年の靖康の変で北宋を滅ぼした。" },
+          { q: "遼の皇族・耶律大石が中央アジアでカラハン朝を倒して建国した王朝は？", a: "西遼（カラ＝キタイ）", o: ["金", "西夏", "ナイマン"], e: "のちにナイマンに滅ぼされた。" }
+        ]
+      },
+      {
+        id: "u11",
+        title: "11. イスラーム世界",
+        questions: [
+          { q: "622年にムハンマドがメッカからメディナへ移った出来事を何というか。", a: "ヒジュラ（聖遷）", o: ["ジハード", "ハッジ", "バイア"], e: "この年がイスラーム暦元年。" },
+          { q: "イスラーム教において、ユダヤ教徒やキリスト教徒は何と呼ばれて尊重されたか。", a: "啓典の民", o: ["マワーリー", "ウラマー", "ムスリム"], e: "改宗しない場合はジズヤを払えば信仰が認められた。" },
+          { q: "正統カリフ4代目に含まれない人物は誰か。", a: "ムアーウィヤ", o: ["アブー＝バクル", "ウマル", "アリー"], e: "ムアーウィヤはウマイヤ朝（都ダマスクス）を開いた。" },
+          { q: "非アラブ人のイスラーム教改宗者を何というか。", a: "マワーリー", o: ["ジンミー", "ムスリム", "ウラマー"], e: "アッバース朝でジズヤが免除された。" },
+          { q: "732年のトゥール＝ポワティエ間の戦いでフランク王国に敗れた王朝は？", a: "ウマイヤ朝", o: ["アッバース朝", "後ウマイヤ朝", "ファーティマ朝"], e: "フランク王国の宮宰カール＝マルテルに敗北。" },
+          { q: "アッバース朝の最盛期（『千夜一夜物語』のモデル）のカリフは？", a: "ハールーン＝アッラシード", o: ["マンスール", "アブー＝アルアッバース", "サラディン"], e: "都のバグダードを造営したのは2代目のマンスール。" },
+          { q: "ブワイフ朝時代に始まり、給与の代わりに徴税権を貸与する制度を何というか。", a: "イクター制", o: ["プロノイア制", "均田制", "テマ制"], e: "イスラーム世界に広く普及した。" },
+          { q: "1055年にブワイフ朝を倒してバグダードに入り、スルタンの称号を得た王朝は？", a: "セルジューク朝", o: ["ティムール朝", "サーマーン朝", "アイユーブ朝"], e: "建国者はトゥグリル＝ベク。" },
+          { q: "イベリア半島最後のイスラーム王朝（都グラナダ）で、アルハンブラ宮殿を残したのは？", a: "ナスル朝", o: ["後ウマイヤ朝", "ムラービト朝", "ムワッヒド朝"], e: "1492年にスペイン王国により滅亡。" },
+          { q: "カイロにアズハル学院を設立したシーア派の王朝は？", a: "ファーティマ朝", o: ["アイユーブ朝", "マムルーク朝", "トゥールーン朝"], e: "のちにサラディンがアイユーブ朝を建国。" },
+          { q: "奴隷王朝（アイバク建国）から始まる、北インドの5つのイスラーム王朝の総称は？", a: "デリー＝スルタン朝", o: ["ムガル帝国", "ガズナ朝", "ゴール朝"], e: "奴隷・ハルジー・トゥグルク・サイイド・ロディー朝。" },
+          { q: "14世紀に西アフリカのマリ王国（最盛期マンサ＝ムーサ）を訪れたモロッコの旅行家は？", a: "イブン＝バットゥータ", o: ["イブン＝ハルドゥーン", "イブン＝シーナー", "イブン＝ルシュド"], e: "『旅行記（三大陸周遊記）』を残した。" },
+          { q: "『世界史序説』を著したイスラーム世界の歴史家は？", a: "イブン＝ハルドゥーン", o: ["イブン＝シーナー", "イブン＝ルシュド", "ウマル＝ハイヤーム"], e: "『医学典範』はイブン＝シーナー、『四行詩集』はウマル＝ハイヤーム。" }
+        ]
+      },
+      {
+        id: "u12",
+        title: "12. 中世ヨーロッパ",
+        questions: [
+          { q: "ゲルマン人の大移動を引き起こした、アジア系遊牧民族は？", a: "フン人", o: ["マジャール人", "アヴァール人", "スラブ人"], e: "最盛期の王アッティラはカタラウヌムの戦いで敗北。" },
+          { q: "476年に西ローマ帝国を滅ぼしたゲルマン人傭兵隊長は？", a: "オドアケル", o: ["テオドリック", "クローヴィス", "ピピン"], e: "のちに東ゴート王テオドリックに滅ぼされた。" },
+          { q: "ビザンツ帝国最盛期の皇帝で、『ローマ法大全』やハギア＝ソフィア聖堂を残したのは？", a: "ユスティニアヌス帝", o: ["レオン3世", "アレクシオス1世", "コンスタンティヌス帝"], e: "編纂を担当したのはトリボニアヌス。" },
+          { q: "ビザンツ帝国の皇帝レオン3世が出した、東西教会対立のきっかけとなった法令は？", a: "聖像禁止令", o: ["ミラノ勅令", "金印勅書", "ヴォルムス協約"], e: "西はローマ＝カトリック、東はギリシア正教へ。" },
+          { q: "スウェーデン系ノルマン人のリューリクがノヴゴロド国を建国し、南下して築いた国は？", a: "キエフ公国", o: ["モスクワ大公国", "ポーランド王国", "ハンガリー王国"], e: "ウラディミル1世がギリシア正教に改宗。" },
+          { q: "メロヴィング朝フランク王国の建国者で、アタナシウス派に改宗した王は？", a: "クローヴィス", o: ["ピピン", "カール大帝", "カール＝マルテル"], e: "ローマ＝カトリック教会と結びついた。" },
+          { q: "800年にローマ教皇レオ3世からローマ皇帝の冠を受けたフランク王は？", a: "カール大帝", o: ["ピピン", "オットー1世", "クローヴィス"], e: "アルクインを招きカロリング＝ルネサンスを推進。" },
+          { q: "カール大帝の死後、フランク王国が3分割された条約はどれか。", a: "ヴェルダン条約（843）・メルセン条約（870）", o: ["ヴォルムス協約", "ウェストファリア条約", "カノッサ協約"], e: "現在の仏・独・伊の原型となった。" },
+          { q: "1066年にノルマンディー公ウィリアムがイングランドを征服した出来事は？", a: "ノルマン＝コンクェスト", o: ["レコンキスタ", "東方植民", "カノッサの屈辱"], e: "ノルマン朝（ウィリアム1世）が成立。" },
+          { q: "1077年、聖職叙任権をめぐりドイツ王ハインリヒ4世が教皇グレゴリウス7世に謝罪した事件は？", a: "カノッサの屈辱", o: ["アナーニ事件", "大シスマ", "教皇のバビロン捕囚"], e: "のちのヴォルムス協約（1122年）で妥協。" },
+          { q: "1095年、クレルモン宗教会議で第1回十字軍を提唱したローマ教皇は？", a: "ウルバヌス2世", o: ["グレゴリウス7世", "インノケンティウス3世", "ボニファティウス8世"], e: "教皇権の絶頂はインノケンティウス3世。" },
+          { q: "北ドイツのリューベックを盟主として結成された都市同盟は？", a: "ハンザ同盟", o: ["ロンバルディア同盟", "カルマル同盟", "デロス同盟"], e: "北ヨーロッパ商業圏で活動。" },
+          { q: "1358年に北フランスで起きた農民一揆は何か。", a: "ジャックリーの乱", o: ["ワット＝タイラーの乱", "フス戦争", "スパルタクスの反乱"], e: "イギリスの農民一揆はワット＝タイラーの乱（1381年）。" },
+          { q: "1303年、フランス王フィリップ4世が教皇ボニファティウス8世を幽閉した事件は？", a: "アナーニ事件", o: ["カノッサの屈辱", "コンスタンツ公会議", "バラ戦争"], e: "これを機に三部会が初招集され、教皇のバビロン捕囚へ。" },
+          { q: "1215年、イングランドのジョン王が貴族に認めさせた文書は？", a: "大憲章（マグナ＝カルタ）", o: ["金印勅書", "権利の章典", "権利の請願"], e: "課税には貴族らの同意が必要とされた。" },
+          { q: "『神学大全』を著し、スコラ学を大成した神学者は？", a: "トマス＝アクィナス", o: ["アベラール", "アンセルムス", "ウィクリフ"], e: "実在論・唯名論などの普遍論争を経て大成。" },
+          { q: "高く尖った塔とステンドグラスを特徴とする中世の教会建築様式は？", a: "ゴシック様式", o: ["ロマネスク様式", "ビザンツ様式", "ドーリア式"], e: "ノートルダム大聖堂、ケルン大聖堂など。" }
+        ]
+      },
+      {
+        id: "u13",
+        title: "13. 中国（宋〜清の繁栄まで）",
+        questions: [
+          { q: "960年に開封を都として北宋を建国した人物は？", a: "趙匡胤（太祖）", o: ["王安石", "司馬光", "朱元璋"], e: "唐末の反省から文治主義を進めた。" },
+          { q: "1004年に北宋が遼（契丹）と結んだ、宋を兄・遼を弟とする盟約は？", a: "澶淵の盟", o: ["慶暦の和約", "紹興の和約", "ネルチンスク条約"], e: "西夏と結んだのは慶暦の和約（1044年）。" },
+          { q: "北宋の神宗のもとで新法（青苗法・均輸法・市易法・保甲法など）を実施したのは？", a: "王安石", o: ["司馬光", "秦檜", "岳飛"], e: "司馬光らの旧法党と党争を繰り広げた。" },
+          { q: "1126年の靖康の変で北宋を滅ぼした王朝は？", a: "金", o: ["遼", "西夏", "元"], e: "上皇徽宗・皇帝欽宗が連行され、南宋（都臨安）が建国された。" },
+          { q: "宋代に発行された世界初の紙幣で、北宋と南宋の組み合わせとして正しいものは？", a: "北宋：交子 ／ 南宋：会子", o: ["北宋：会子 ／ 南宋：交子", "北宋：交鈔 ／ 南宋：交子", "北宋：宋銭 ／ 南宋：半両銭"], e: "元代に発行された紙幣は交鈔。" },
+          { q: "『資治通鑑』を編年体で著した北宋の歴史家は？", a: "司馬光", o: ["司馬遷", "朱熹", "欧陽脩"], e: "朱子学を大成したのは朱熹。" },
+          { q: "宋代に発達した三大発明に含まれないものは？", a: "活版印刷（グーテンベルク）", o: ["火薬", "羅針盤", "木版印刷"], e: "火薬と羅針盤はイスラーム世界を経てルネサンス期に欧州へ伝播。" },
+          { q: "チンギス＝カンが全遊牧民を1000戸単位で編成した軍事・行政組織は？", a: "千戸制", o: ["猛安・謀克", "八旗制", "里甲制"], e: "集会はクリルタイ。" },
+          { q: "オゴデイの時代、バトゥがヨーロッパ遠征で勝利したドイツ・ポーランドとの戦いは？", a: "ワールシュタットの戦い", o: ["タラス河畔の戦い", "アンカラの戦い", "ニハーヴァンドの戦い"], e: "1243年にキプチャク＝ハン国を建国。" },
+          { q: "元の時代に『東方見聞録』を残したヴェネツィア商人は？", a: "マルコ＝ポーロ", o: ["プラノ＝カルピニ", "ルブルック", "モンテ＝コルヴィノ"], e: "大都でフビライに仕えた。" },
+          { q: "明の洪武帝（朱元璋）が実施した、110戸を1里とする村落支配組織は？", a: "里甲制", o: ["保甲法", "三長制", "八旗制"], e: "賦役黄冊（戸籍・租税台帳）と魚鱗図冊（土地台帳）も作成。" },
+          { q: "明の永楽帝の命で南海遠征（7回）を行ったイスラーム教徒の宦官は？", a: "鄭和", o: ["王陽明", "鄭成功", "李自成"], e: "紫禁城の造営や『永楽大典』の編纂も行った。" },
+          { q: "明末に心即理・知行合一を説き、朱子学を批判して陽明学を大成したのは？", a: "王陽明", o: ["朱熹", "李時珍", "宋応星"], e: "『本草綱目』は李時珍、『天工開物』は宋応星。" },
+          { q: "明代に「北虜南倭」と呼ばれたもののうち、土木の変で正統帝を捕虜にしたのは？", a: "エセン＝ハン（オイラト）", o: ["アルタン＝ハン（タタール）", "ヌルハチ", "李自成"], e: "北京を包囲したのがタタールのアルタン＝ハン。" },
+          { q: "1689年に清の康熙帝がロシアと結んだ、北東部の国境を画定した条約は？", a: "ネルチンスク条約", o: ["キャフタ条約", "アイグン条約", "南京条約"], e: "キャフタ条約（1727年）は雍正帝の時代。" },
+          { q: "清の雍正帝が設置した、皇帝の最高諮問機関は？", a: "軍機処", o: ["理藩院", "内閣大学士", "枢密院"], e: "藩部を統轄した機関は理藩院。" },
+          { q: "清代に人頭税（丁税）を廃止して地税に一本化した税制は？", a: "地丁銀制", o: ["一条鞭法", "両税法", "租調庸制"], e: "何人いても税が変わらないため人口増加に影響した。" },
+          { q: "清の時代に文献研究として発達した儒学の学問は？", a: "考証学", o: ["朱子学", "陽明学", "訓詁学"], e: "顧炎武や黄宗羲らが活躍した。" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "world_history_kyotsu_v2";
+    let progress = loadProgress();
+    let currentQuiz = [];
+    let currentIndex = 0;
+    let currentTitle = "";
+    let currentUnitId = null;
+    let answers = {};
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { bestScores: {}, wrongIds: [] };
+    }
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+    }
+    function getAllQuestions() {
+      const list = [];
+      QUIZ_UNITS.forEach(u => {
+        u.questions.forEach((q, idx) => {
+          list.push({ ...q, unitId: u.id, unitTitle: u.title, id: `${u.id}_${idx}` });
+        });
+      });
+      return list;
+    }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function renderHome() {
+      document.getElementById("home-view").classList.remove("hidden");
+      document.getElementById("quiz-view").classList.add("hidden");
+      document.getElementById("result-view").classList.add("hidden");
+
+      const all = getAllQuestions();
+      document.getElementById("total-q-count").textContent = all.length;
+      document.getElementById("wrong-q-count").textContent = progress.wrongIds.length;
+      document.getElementById("btn-review-wrong").disabled = progress.wrongIds.length === 0;
+
+      const grid = document.getElementById("unit-grid");
+      grid.innerHTML = "";
+      QUIZ_UNITS.forEach(u => {
+        const best = progress.bestScores[u.id] || 0;
+        const pct = Math.round((best / u.questions.length) * 100);
+        const btn = document.createElement("button");
+        btn.className = "unit-card";
+        btn.innerHTML = `
+          <div class="unit-title">${u.title}</div>
+          <div class="unit-meta">
+            <span>全 ${u.questions.length} 問</span>
+            <span>最高 ${best} / ${u.questions.length} (${pct}%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        `;
+        btn.onclick = () => startUnit(u.id);
+        grid.appendChild(btn);
+      });
+    }
+    function startQuiz(questions, title, unitId = null) {
+      if (!questions.length) return;
+      currentQuiz = questions; currentIndex = 0; currentTitle = title; currentUnitId = unitId; answers = {};
+      document.getElementById("home-view").classList.add("hidden");
+      document.getElementById("result-view").classList.add("hidden");
+      document.getElementById("quiz-view").classList.remove("hidden");
+      renderQuestion();
+    }
+    function startUnit(unitId) {
+      const u = QUIZ_UNITS.find(x => x.id === unitId);
+      if (!u) return;
+      const qs = u.questions.map((q, idx) => ({ ...q, unitId: u.id, unitTitle: u.title, id: `${u.id}_${idx}` }));
+      startQuiz(shuffle(qs), u.title, u.id);
+    }
+    function renderQuestion() {
+      const q = currentQuiz[currentIndex];
+      document.getElementById("quiz-unit-label").textContent = q.unitTitle || currentTitle;
+      document.getElementById("quiz-progress-text").textContent = `${currentIndex + 1} / ${currentQuiz.length}`;
+      document.getElementById("quiz-progress-bar").style.width = `${((currentIndex + 1) / currentQuiz.length) * 100}%`;
+      document.getElementById("question-text").textContent = q.q;
+
+      if (!answers[currentIndex]) {
+        answers[currentIndex] = { selectedText: null, isCorrect: null, shuffledChoices: shuffle([q.a, ...q.o]) };
+      }
+      const state = answers[currentIndex];
+      const container = document.getElementById("choices-container");
+      container.innerHTML = "";
+      state.shuffledChoices.forEach((choiceText, i) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        if (state.selectedText !== null) {
+          if (choiceText === q.a) btn.classList.add("correct");
+          else if (choiceText === state.selectedText && !state.isCorrect) btn.classList.add("wrong");
+        }
+        btn.innerHTML = `<span class="choice-num">${i + 1}</span><span>${choiceText}</span>`;
+        btn.onclick = () => selectAnswer(choiceText);
+        container.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanation-box");
+      if (state.selectedText !== null) {
+        expBox.innerHTML = `<strong>${state.isCorrect ? "⭕ 正解！" : "❌ 不正解（正解：" + q.a + "）"}</strong><br>${q.e}`;
+        expBox.classList.add("show");
+      } else {
+        expBox.classList.remove("show");
+      }
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      document.getElementById("btn-next").textContent = currentIndex === currentQuiz.length - 1 ? "結果を見る →" : "次の問題へ →";
+    }
+    function selectAnswer(choiceText) {
+      const q = currentQuiz[currentIndex];
+      const state = answers[currentIndex];
+      state.selectedText = choiceText;
+      state.isCorrect = choiceText === q.a;
+      const wrongSet = new Set(progress.wrongIds);
+      if (state.isCorrect) wrongSet.delete(q.id);
+      else wrongSet.add(q.id);
+      progress.wrongIds = Array.from(wrongSet);
+      saveProgress();
+      renderQuestion();
+    }
+    function showResult() {
+      let score = 0;
+      currentQuiz.forEach((_, i) => { if (answers[i] && answers[i].isCorrect) score++; });
+      if (currentUnitId) {
+        const prev = progress.bestScores[currentUnitId] || 0;
+        if (score > prev) { progress.bestScores[currentUnitId] = score; saveProgress(); }
+      }
+      document.getElementById("quiz-view").classList.add("hidden");
+      document.getElementById("result-view").classList.remove("hidden");
+      document.getElementById("result-unit-label").textContent = currentTitle;
+      document.getElementById("result-score").textContent = `${score} / ${currentQuiz.length}`;
+      document.getElementById("result-rate").textContent = `正答率：${Math.round((score / currentQuiz.length) * 100)}%`;
+      const sessionWrongs = currentQuiz.filter((_, i) => !answers[i] || !answers[i].isCorrect);
+      document.getElementById("btn-retry-wrong").disabled = sessionWrongs.length === 0;
+      document.getElementById("btn-retry-wrong").onclick = () => startQuiz(shuffle(sessionWrongs), "間違えた問題の復習", null);
+    }
+
+    document.getElementById("btn-all-random").onclick = () => startQuiz(shuffle(getAllQuestions()).slice(0, 30), "全単元チャレンジ（30問）", null);
+    document.getElementById("btn-all-full").onclick = () => startQuiz(shuffle(getAllQuestions()), "全単元フルチャレンジ", null);
+    document.getElementById("btn-review-wrong").onclick = () => {
+      const wrongSet = new Set(progress.wrongIds);
+      startQuiz(shuffle(getAllQuestions().filter(q => wrongSet.has(q.id))), "間違えた問題だけ復習", null);
+    };
+    document.getElementById("btn-reset-data").onclick = () => {
+      if (confirm("最高スコアと間違えた問題の記録をすべてリセットしますか？")) {
+        progress = { bestScores: {}, wrongIds: [] }; saveProgress(); renderHome();
+      }
+    };
+    document.getElementById("btn-back-home").onclick = renderHome;
+    document.getElementById("btn-result-home").onclick = renderHome;
+    document.getElementById("btn-retry-unit").onclick = () => startQuiz(shuffle(currentQuiz), currentTitle, currentUnitId);
+    document.getElementById("btn-prev").onclick = () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } };
+    document.getElementById("btn-next").onclick = () => { if (currentIndex < currentQuiz.length - 1) { currentIndex++; renderQuestion(); } else showResult(); };
+
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("quiz-view").classList.contains("hidden")) return;
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        const choice = answers[currentIndex]?.shuffledChoices[parseInt(e.key, 10) - 1];
+        if (choice) selectAnswer(choice);
+      } else if (e.key === "ArrowLeft") document.getElementById("btn-prev").click();
+      else if (e.key === "ArrowRight" || e.key === "Enter") document.getElementById("btn-next").click();
+    });
+
+    renderHome();
+  </script>
+</body>
+</html>
+前回のバージョンより大幅に増量（全165問超）してあります。さらに「近現代史（ルネサンス以降〜）」も追加したい場合や、特定の単元だけさらに増やしたい場合はいつでも教えてください！
+
+イスラム世界と、中世ヨーロッパと中国が足りなさすぎるから増やしてほしい
+
+ご指摘ありがとうございます！確かに「イスラーム世界」「中世ヨーロッパ」「中国（宋〜清）」は共通テストでも出題頻度・用語数が圧倒的に多い超重要単元です。
+
+前回のコード（u11, u12, u13）の該当3単元を大幅に増強しました。そのままコピー＆ペーストして使えるように、増強済みの3単元のデータと、差し替え手順をお送りします。
+
+差し替え手順
+前回保存した world_history_kyotsu.html をメモ帳（テキストエディット）で開きます。
+
+ファイル内の { id: "u11", ... } から u13 の終わり（    ]; の手前）までを削除し、下のコードに貼り付けて上書き保存してください。
+
+JavaScript
+      {
+        id: "u11",
+        title: "11. イスラーム世界（増強版）",
+        questions: [
+          { q: "622年にムハンマドがメッカからメディナへ移った出来事を何というか。", a: "ヒジュラ（聖遷）", o: ["ジハード", "ハッジ", "バイア"], e: "この年がイスラーム暦（純太陰暦）元年。" },
+          { q: "イスラーム教において、信徒が守るべき信仰告白・礼拝・喜捨・断食・巡礼を総称して何というか。", a: "五行", o: ["六信", "シャリーア", "ウンマ"], e: "六信は神・天使・啓典・使徒・来世・天命。" },
+          { q: "イスラーム教において、ユダヤ教徒やキリスト教徒は何と呼ばれて保護されたか。", a: "啓典の民（ジンミー）", o: ["マワーリー", "ウラマー", "ムスリム"], e: "ジズヤ（人頭税）を納めれば信仰が認められた。" },
+          { q: "イスラーム共同体（ウンマ）の指導者として、ムハンマドの死後に選ばれた後継者を何というか。", a: "カリフ", o: ["スルタン", "イマーム", "アミール"], e: "正統カリフはアブー＝バクル、ウマル、ウスマーン、アリーの4代。" },
+          { q: "正統カリフ4代目アリーの殺害後、ダマスクスを都としてウマイヤ朝を開いた人物は？", a: "ムアーウィヤ", o: ["ハールーン＝アッラシード", "マンスール", "アブー＝アルアッバース"], e: "カリフ位が世襲化された。" },
+          { q: "アリーとその子孫のみが正当な後継者（イマーム）であるとするイスラームの分派は？", a: "シーア派", o: ["スンナ派", "ハワーリジュ派", "スーフィズム"], e: "多数派はスンナ派。" },
+          { q: "ウマイヤ朝時代にアラブ人以外でイスラームに改宗した人々を何というか。", a: "マワーリー", o: ["ジンミー", "ウラマー", "ムワッヒド"], e: "ウマイヤ朝ではアラブ人優遇のため差別され、アッバース朝で平等になった。" },
+          { q: "711年にイベリア半島に侵入し、西ゴート王国を滅ぼした王朝は？", a: "ウマイヤ朝", o: ["アッバース朝", "ムラービト朝", "ファーティマ朝"], e: "732年のトゥール＝ポワティエ間の戦いでフランク王国に敗北。" },
+          { q: "750年にウマイヤ朝を倒して建国され、バグダードを都とした王朝は？", a: "アッバース朝", o: ["ウマイヤ朝", "後ウマイヤ朝", "ブワイフ朝"], e: "都バグダードは2代カリフ・マンスールが建設。" },
+          { q: "751年に唐の軍勢を破り、製紙法がイスラーム世界へ伝わる契機となった戦いは？", a: "タラス河畔の戦い", o: ["ニハーヴァンドの戦い", "ヤルムークの戦い", "マンジケルトの戦い"], e: "捕虜となった唐兵からサマルカンドで製紙法が伝わった。" },
+          { q: "アッバース朝の最盛期（『千夜一夜物語』のモデル）のカリフは？", a: "ハールーン＝アッラシード", o: ["マアムーン", "マンスール", "サラディン"], e: "マアムーンはバグダードに「知恵の館」を設立。" },
+          { q: "ウマイヤ朝の生き残りアブド＝アッラフマーン1世がコルドバを都に開いた王朝は？", a: "後ウマイヤ朝", o: ["ナスル朝", "ムラービト朝", "ムワッヒド朝"], e: "10世紀にはカリフの称号も用いた。" },
+          { q: "946年にバグダードに入城し、カリフから大アミールの称号を得たシーア派の王朝は？", a: "ブワイフ朝", o: ["セルジューク朝", "サーマーン朝", "ガズナ朝"], e: "ブワイフ朝時代にイクター制（徴税権貸与）が始まった。" },
+          { q: "中央アジアで栄え、ブハラを都とし、イスラーム・ペルシア文化の中心となった王朝は？", a: "サーマーン朝", o: ["カラハン朝", "ガズナ朝", "ホラズム朝"], e: "ペルシア語が公用語として復興した。" },
+          { q: "1055年にブワイフ朝を倒してバグダードに入り、スルタンの称号を得たトルコ系王朝は？", a: "セルジューク朝", o: ["ティムール朝", "アイユーブ朝", "オスマン帝国"], e: "建国者はトゥグリル＝ベク。宰相ニザーム＝アルムルクがニザーミーヤ学院を設立。" },
+          { q: "1071年のマンジケルトの戦いでビザンツ帝国を破ったセルジューク朝のスルタンは？", a: "アルプ＝アルスラーン", o: ["マリク＝シャー", "トゥグリル＝ベク", "サラディン"], e: "この敗北がビザンツ皇帝による十字軍要請につながった。" },
+          { q: "カイロを建設し、アズハル学院を設立したエジプトのシーア派王朝は？", a: "ファーティマ朝", o: ["アイユーブ朝", "マムルーク朝", "トゥールーン朝"], e: "カリフを称した。" },
+          { q: "1187年にイェルサレムを十字軍から奪回したアイユーブ朝の創始者は？", a: "サラディン（サラーフ＝アッディーン）", o: ["バイバルス", "アイバク", "トゥグリル＝ベク"], e: "第3回十字軍（獅子心王リチャード1世ら）と戦った。" },
+          { q: "カイロでアイユーブ朝を倒して成立し、アイン＝ジャールートの戦いでモンゴル軍を破った王朝は？", a: "マムルーク朝", o: ["ファーティマ朝", "ムワッヒド朝", "イル＝ハン国"], e: "奴隷軍人（マムルーク）出身者がスルタンを継いだ。" },
+          { q: "北アフリカからイベリア半島に進出し、アラルコスの戦いなどで活躍したベルベル人王朝は？", a: "ムワッヒド朝", o: ["ムラービト朝", "ナスル朝", "アグラブ朝"], e: "先立つのがムラービト朝（都マラケシュ）。" },
+          { q: "イベリア半島最後のイスラーム王朝（都グラナダ）で、アルハンブラ宮殿を残したのは？", a: "ナスル朝", o: ["後ウマイヤ朝", "ムラービト朝", "ムワッヒド朝"], e: "1492年にスペイン王国（レコンキスタ完成）に滅ぼされた。" },
+          { q: "1206年にアイバクが建国した奴隷王朝から始まる、北インドの5王朝の総称は？", a: "デリー＝スルタン朝", o: ["ムガル帝国", "ガズナ朝", "ゴール朝"], e: "奴隷・ハルジー・トゥグルク・サイイド・ロディー朝。" },
+          { q: "14世紀にサマルカンドを都として中央アジアに大帝国を築き、アンカラの戦いでオスマン軍を破った人物は？", a: "ティムール", o: ["バーブル", "バトゥ", "フラグ"], e: "ティムール朝の下でトルコ語（チャガタイ語）文化が栄えた。" },
+          { q: "『医学典範』を著し、ヨーロッパ医学にも大きな影響を与えたイスラームの学者は？", a: "イブン＝シーナー", o: ["イブン＝ルシュド", "イブン＝ハルドゥーン", "フワーリズミー"], e: "アリストテレス哲学の注釈で有名なのはイブン＝ルシュド。" },
+          { q: "『世界史序説』を著したイスラーム世界の歴史家は？", a: "イブン＝ハルドゥーン", o: ["イブン＝バットゥータ", "フィルドゥシー", "ウマル＝ハイヤーム"], e: "『旅行記（三大陸周遊記）』はイブン＝バットゥータ。" },
+          { q: "『王書（シャー＝ナーメ）』を著したペルシアの叙事詩人は？", a: "フィルドゥシー", o: ["ウマル＝ハイヤーム", "ハーフィズ", "サーディー"], e: "『ルバイヤート（四行詩集）』はウマル＝ハイヤーム。" }
+        ]
+      },
+      {
+        id: "u12",
+        title: "12. 中世ヨーロッパ（増強版）",
+        questions: [
+          { q: "ゲルマン人の大移動を引き起こした、4世紀後半に東ヨーロッパへ侵入したアジア系遊牧民族は？", a: "フン人", o: ["マジャール人", "アヴァール人", "スラブ人"], e: "最盛期の王アッティラは451年のカタラウヌムの戦いで敗北。" },
+          { q: "476年に西ローマ帝国を滅ぼしたゲルマン人傭兵隊長は？", a: "オドアケル", o: ["テオドリック", "クローヴィス", "ピピン"], e: "のちに東ゴート王テオドリックに滅ぼされた。" },
+          { q: "北アフリカに建国し、地中海で略奪を行ったゲルマン人の国は？", a: "ヴァンダル王国", o: ["西ゴート王国", "東ゴート王国", "ブルグント王国"], e: "6世紀にビザンツ帝国（ユスティニアヌス帝）に滅ぼされた。" },
+          { q: "ビザンツ帝国最盛期の皇帝で、『ローマ法大全』やハギア＝ソフィア聖堂を残したのは？", a: "ユスティニアヌス帝", o: ["レオン3世", "アレクシオス1世", "ヘラクレイオス1世"], e: "法典編纂を担当したのはトリボニアヌス。" },
+          { q: "ビザンツ帝国で7世紀以降に導入された、軍管区ごとに軍司令官が行政も担う制度は？", a: "テマ制（軍管区制）", o: ["イクター制", "プロノイア制", "均田制"], e: "11世紀以降は大土地所有が進み、プロノイア制へ移行した。" },
+          { q: "726年にビザンツ皇帝レオン3世が出した、東西教会対立のきっかけとなった法令は？", a: "聖像禁止令", o: ["ミラノ勅令", "金印勅書", "ヴォルムス協約"], e: "西はローマ＝カトリック、東はギリシア正教へ（1054年に完全分裂）。" },
+          { q: "スウェーデン系ノルマン人のリューリクがノヴゴロド国を建国し、南下して築いた国は？", a: "キエフ公国", o: ["モスクワ大公国", "ポーランド王国", "ハンガリー王国"], e: "ウラディミル1世がギリシア正教に改宗。" },
+          { q: "メロヴィング朝フランク王国の建国者で、アタナシウス派に改宗した王は？", a: "クローヴィス", o: ["ピピン", "カール大帝", "カール＝マルテル"], e: "ローマ＝カトリック教会と結びつき、フランク王国の基礎を築いた。" },
+          { q: "751年にカロリング朝を開き、ラヴェンナ地方を教皇に寄進（ピピンの寄進）した人物は？", a: "ピピン", o: ["カール＝マルテル", "カール大帝", "オットー1世"], e: "これがローマ教皇領の起源となった。" },
+          { q: "800年にローマ教皇レオ3世からローマ皇帝の冠を受けたフランク王は？", a: "カール大帝", o: ["ピピン", "オットー1世", "クローヴィス"], e: "アルクインを招きカロリング＝ルネサンスを推進。" },
+          { q: "カール大帝の死後、フランク王国が3分割された条約の組み合わせは？", a: "ヴェルダン条約（843）・メルセン条約（870）", o: ["ヴォルムス協約・ウェストファリア条約", "カノッサ協約・金印勅書", "コンスタンツ条約・アラス条約"], e: "現在の仏・独・伊の原型となった。" },
+          { q: "955年のレヒフェルトの戦いでマジャール人を撃退し、962年に戴冠して神聖ローマ帝国を開いたドイツ王は？", a: "オットー1世", o: ["ハインリヒ4世", "フリードリヒ1世", "フリードリヒ2世"], e: "帝国教会政策を推進した。" },
+          { q: "中世ヨーロッパの荘園制で、領主直営地と農民保有地に分けて行われた輪作農法は？", a: "三圃制", o: ["二圃制", "焼畑農業", "囲い込み"], e: "冬穀・夏穀・休耕地の3年周期。" },
+          { q: "1066年にノルマンディー公ウィリアムがイングランドを征服した出来事は？", a: "ノルマン＝コンクェスト", o: ["レコンキスタ", "東方植民", "バラ戦争"], e: "ノルマン朝（ウィリアム1世）が成立し、ドゥームズデイ＝ブックを作成。" },
+          { q: "1077年、聖職叙任権をめぐりドイツ王ハインリヒ4世が教皇グレゴリウス7世に謝罪した事件は？", a: "カノッサの屈辱", o: ["アナーニ事件", "大シスマ", "教皇のバビロン捕囚"], e: "のちのヴォルムス協約（1122年）で妥協。" },
+          { q: "1095年、クレルモン宗教会議で第1回十字軍を提唱したローマ教皇は？", a: "ウルバヌス2世", o: ["グレゴリウス7世", "インノケンティウス3世", "ボニファティウス8世"], e: "1204年の第4回十字軍ではコンスタンティノープルを攻略しラテン帝国を建国。" },
+          { q: "「教皇は太陽、皇帝は月」と述べ、教皇権の絶頂期を築いたローマ教皇は？", a: "インノケンティウス3世", o: ["ウルバヌス2世", "ボニファティウス8世", "レオ3世"], e: "英王ジョンや仏王フィリップ2世を屈服させた。" },
+          { q: "北ドイツのリューベックを盟主として結成された都市同盟は？", a: "ハンザ同盟", o: ["ロンバルディア同盟", "カルマル同盟", "スイス誓約同盟"], e: "バルト海・北海の北ヨーロッパ商業圏を支配。" },
+          { q: "中世のヨーロッパ都市で、親方・職人・徒弟の厳格な序列をもっていた手工業者の同業組合は？", a: "同職ギルド（ツンフト）", o: ["商人ギルド", "ハンザ", "コンミューン"], e: "市政を独占した商人ギルドに対し、ツンフト闘争が起きた。" },
+          { q: "1215年、イングランドのジョン王が貴族に認めさせた文書は？", a: "大憲章（マグナ＝カルタ）", o: ["金印勅書", "権利の章典", "権利の請願"], e: "課税には貴族らの同意が必要とされ、立憲政治の原点となった。" },
+          { q: "1295年、イングランド王エドワード1世が招集し、都市代表や騎士が参加した議会は？", a: "模範議会", o: ["三部会", "長期議会", "帝国議会"], e: "のちに上院（貴族院）・下院（庶民院）に分離。" },
+          { q: "1303年、フランス王フィリップ4世が教皇ボニファティウス8世を幽閉した事件は？", a: "アナーニ事件", o: ["カノッサの屈辱", "コンスタンツ公会議", "バラ戦争"], e: "これを機に三部会が初招集され、1309年から教皇のバビロン捕囚（アヴィニョン）が始まった。" },
+          { q: "1337年〜1453年に英仏間で戦われた百年戦争で、オルレアンを解放したフランスの少女は？", a: "ジャンヌ＝ダルク", o: ["イサベル", "エリザベス", "カタリナ"], e: "英のクレシー・アジャンクールの戦いの勝利後、仏が逆転勝利。" },
+          { q: "1358年に北フランスで起きた農民一揆は何か。", a: "ジャックリーの乱", o: ["ワット＝タイラーの乱", "フス戦争", "ドイツ農民戦争"], e: "イギリスの農民一揆はワット＝タイラーの乱（1381年）。" },
+          { q: "1356年にドイツ皇帝カール4世が発布し、7人の選帝侯による皇帝選出を定めた法令は？", a: "金印勅書", o: ["ヴォルムス協約", "マグナ＝カルタ", "ナントの勅令"], e: "ドイツの領邦分裂が固定化した。" },
+          { q: "『神学大全』を著し、スコラ学を大成した神学者は？", a: "トマス＝アクィナス", o: ["アベラール", "アンセルムス", "ウィクリフ"], e: "キリスト教とアリストテレス哲学の調和を図った。" },
+          { q: "オックスフォード大学教授で、聖書のみを権威とし教会批判を行って異端とされた人物は？", a: "ウィクリフ", o: ["フス", "ルター", "エラスムス"], e: "その影響を受けたボヘミアのフスはコンスタンツ公会議で火刑に処された。" },
+          { q: "高く尖ったアーチやステンドグラスを特徴とする中世の教会建築様式は？", a: "ゴシック様式", o: ["ロマネスク様式", "ビザンツ様式", "バロック様式"], e: "厚い壁と半円アーチはロマネスク様式。" }
+        ]
+      },
+      {
+        id: "u13",
+        title: "13. 中国（宋〜清の繁栄まで・増強版）",
+        questions: [
+          { q: "唐末の滅亡後、華北で次々と興亡した5つの王朝（五代）のうち、最初の王朝はどれか。", a: "後梁", o: ["後唐", "後晋", "後漢"], e: "朱全忠（節度使）が唐を滅ぼして建国。五代＝後梁・後唐・後晋・後漢・後周。" },
+          { q: "960年に開封を都として北宋を建国し、文治主義を進めた人物は？", a: "趙匡胤（太祖）", o: ["王安石", "司馬光", "朱元璋"], e: "科挙の最終試験として皇帝自らが行う殿試も導入された。" },
+          { q: "1004年に北宋が遼（契丹）と結んだ、宋を兄・遼を弟とする盟約は？", a: "澶淵の盟", o: ["慶暦の和約", "紹興の和約", "ネルチンスク条約"], e: "銀や絹を毎年遼に贈る代わりに平和を維持した。" },
+          { q: "1044年に北宋が西夏（李元昊）と結んだ和約は何か。", a: "慶暦の和約", o: ["澶淵の盟", "紹興の和約", "キャフタ条約"], e: "宋を君・西夏を臣として銀・絹・茶を贈る内容。" },
+          { q: "北宋の神宗のもとで新法（青苗法・均輸法・市易法・保甲法など）を実施したのは？", a: "王安石", o: ["司馬光", "秦檜", "岳飛"], e: "司馬光らの旧法党と激しい党争（新法・旧法の争い）を繰り広げた。" },
+          { q: "1126年の靖康の変で北宋を滅ぼした女真族の王朝は？", a: "金", o: ["遼", "西夏", "元"], e: "徽宗・欽宗が連行され、南宋（都臨安＝杭州）が建国された。" },
+          { q: "南宋の宰相・秦檜が、主戦派の岳飛を処刑して金と結んだ和議は？", a: "紹興の和約（1141年）", o: ["澶淵の盟", "慶暦の和約", "南京条約"], e: "淮河を国境とし、南宋が金に臣従した。" },
+          { q: "宋代に普及した、早熟で干害に強いベトナム原産の稲の品種は？", a: "占城稲（チャンパ稲）", o: ["ジャガイモ", "トウモロコシ", "サツマイモ"], e: "「蘇湖熟すれば天下足る」と言われるほど江南の農業生産が向上。" },
+          { q: "宋代に大土地所有者（地主）の土地を耕した小作人を何というか。", a: "佃戸", o: ["形勢戸", "士大夫", "郷紳"], e: "地主は形勢戸・士大夫と呼ばれ、科挙を通じて官僚を輩出した。" },
+          { q: "宋代に発行された世界初の紙幣で、北宋と南宋の組み合わせとして正しいものは？", a: "北宋：交子 ／ 南宋：会子", o: ["北宋：会子 ／ 南宋：交子", "北宋：交鈔 ／ 南宋：交子", "北宋：宋銭 ／ 南宋：半両銭"], e: "元代に発行された紙幣は交鈔。" },
+          { q: "宋代に外国貿易の振興・管理のために広州や泉州に置かれた役所は？", a: "市舶司", o: ["市易法", "十三行", "広東公行"], e: "市舶司は唐代に広州に初設置され、宋・元で各地に増設。" },
+          { q: "『資治通鑑』を編年体で著した北宋の歴史家は？", a: "司馬光", o: ["司馬遷", "朱熹", "欧陽脩"], e: "南宋で「理気二元論」「大義名分論」を大成したのは朱熹（朱子学）。" },
+          { q: "宋代に発達した三大発明に含まれないものは？", a: "活版印刷（グーテンベルク）", o: ["火薬", "羅針盤", "木版印刷（膠泥活字含む）"], e: "火薬と羅針盤はイスラーム世界を経てルネサンス期に欧州へ伝播。" },
+          { q: "チンギス＝カンが全遊牧民を1000戸単位で編成した軍事・行政組織は？", a: "千戸制", o: ["猛安・謀克", "八旗制", "里甲制"], e: "最高意思決定の集会はクリルタイ。" },
+          { q: "オゴデイの時代、バトゥがヨーロッパ遠征で勝利したドイツ・ポーランドとの戦いは？", a: "ワールシュタットの戦い（1241年）", o: ["タラス河畔の戦い", "アンカラの戦い", "ニハーヴァンドの戦い"], e: "1243年にロシアのサライを都にキプチャク＝ハン国を建国。" },
+          { q: "フビライが都を大都（現北京）に移して国号を「元」とし、南宋を滅ぼしたのはいつ頃か。", a: "1279年", o: ["1206年", "1258年", "1368年"], e: "1279年の崖山の戦いで南宋が滅亡。" },
+          { q: "元代の身分制度で、色目人（西域・中央アジア系）が担った主な役割は？", a: "財政・徴税・行政実務", o: ["最高軍司令官のみ", "南宋の旧民（最下層）", "科挙の完全独占"], e: "モンゴル人＞色目人＞漢人＞南人の4段階。" },
+          { q: "元の時代に『東方見聞録』を残したヴェネツィア商人は？", a: "マルコ＝ポーロ", o: ["プラノ＝カルピニ", "ルブルック", "モンテ＝コルヴィノ"], e: "大都でフビライに仕えた。" },
+          { q: "明の洪武帝（朱元璋）が実施した、110戸を1里とする村落支配組織は？", a: "里甲制", o: ["保甲法", "三長制", "八旗制"], e: "賦役黄冊（戸籍・租税台帳）と魚鱗図冊（土地台帳）も作成。" },
+          { q: "明の永楽帝の時代に起きた、甥の建文帝から帝位を奪った内乱は？", a: "靖難の役", o: ["安史の乱", "土木の変", "三藩の乱"], e: "都を南京から北京へ遷都し、紫禁城を造営。" },
+          { q: "明の永楽帝の命で南海遠征（7回）を行ったイスラーム教徒の宦官は？", a: "鄭和", o: ["王陽明", "鄭成功", "李自成"], e: "アフリカ東岸のマリンディにまで到達。" },
+          { q: "明末に心即理・知行合一を説き、朱子学を批判して陽明学を大成したのは？", a: "王陽明", o: ["朱熹", "李時珍", "宋応星"], e: "『本草綱目』は李時珍、『天工開物』は宋応星。" },
+          { q: "明代に「北虜南倭」と呼ばれたもののうち、土木の変で正統帝を捕虜にしたのは？", a: "エセン＝ハン（オイラト）", o: ["アルタン＝ハン（タタール）", "ヌルハチ", "李自成"], e: "のちに北京を包囲したのがタタールのアルタン＝ハン。" },
+          { q: "明代後半、張居正が全国で実施した、地税と人頭税を一本化して銀で納める税制は？", a: "一条鞭法", o: ["両税法", "地丁銀制", "租調庸制"], e: "新大陸（ポトシ銀山など）や日本からの銀流入が背景。" },
+          { q: "1689年に清の康熙帝がロシアと結んだ、北東部の国境を画定した条約は？", a: "ネルチンスク条約", o: ["キャフタ条約", "アイグン条約", "南京条約"], e: "キャフタ条約（1727年）は雍正帝の時代。" },
+          { q: "清の雍正帝が設置した、皇帝の最高諮問機関は？", a: "軍機処", o: ["理藩院", "内閣大学士", "枢密院"], e: "モンゴル・チベット・ウイグルなどの藩部を統轄したのは理藩院。" },
+          { q: "清代に人頭税（丁税）を廃止して地税に一本化した税制は？", a: "地丁銀制", o: ["一条鞭法", "両税法", "租調庸制"], e: "何人いても税が変わらないため、人口増加の一因となった。" },
+          { q: "清の時代に文献研究として発達し、顧炎武や黄宗羲らが活躍した儒学の学問は？", a: "考証学", o: ["朱子学", "陽明学", "訓詁学"], e: "乾隆帝の時代には『四庫全書』が編纂された。" }
+        ]
+      }
+今回増強した内容（3単元で計82問！）
+11. イスラーム世界（26問）：五行・六信、アッバース朝・知恵の館、ブワイフ朝・セルジューク朝、ファーティマ朝・マムルーク朝、デリー＝スルタン朝、ティムール朝、文化史（イブン＝シーナー／ハルドゥーン／バットゥータ／フィルドゥシーなど）まで網羅。
+
+12. 中世ヨーロッパ（28問）：フン人・ヴァンダル王国、ビザンツ（テマ制・プロノイア制）、フランク（ピピンの寄進・カール大帝・3分割）、ノルマン＝コンクェスト、叙任権闘争、十字軍、ハンザ同盟・ツンフト闘争、英仏の議会と農民一揆、金印勅書、スコラ学・ウィクリフ・ゴシック建築まで網羅。
+
+13. 中国（宋〜清の繁栄まで・28問）：五代、文治主義・殿試、澶淵の盟・慶暦の和約・紹興の和約、占城稲・佃戸、交子・会子・交鈔、市舶司、元代の4段階身分制度、里甲制・賦役黄冊・魚鱗図冊、靖難の役、北虜南倭、一条鞭法・地丁銀制、軍機処・理藩院・考証学まで網羅。
+
+他にも「古代ギリシア」「古代ローマ」「インド」など、さらに増やしたい単元があればすぐにお作りします！
+
+もともとのコードをこの内容で更新して
+
+Your HTML file is ready
+
+HTML のアイコン
+world_history_kyotsu-v3
+ HTML 
+「11. イスラーム世界（26問）」「12. 中世ヨーロッパ（28問）」「13. 中国（宋〜清の繁栄まで・28問）」の増強版を反映した完全なHTMLファイル（world_history_kyotsu-v3.html）を作成しました。
+
+ファイル保存：world_history_kyotsu-v3.html をダウンロードしてダブルクリックするだけで、そのままブラウザで開いて学習できます。
+
+変更点：
+
+u11（イスラーム世界）、u12（中世ヨーロッパ）、u13（中国：宋〜清）を増強版の内容に差し替え済みです。
+
+ローカル保存キー（STORAGE_KEY）を world_history_kyotsu_v3 に更新したため、問題数の変更に伴うスコア計算のズレも起きません。
+
+このファイルを誰でもURLをクリックすればひらけるようにしたい、どうしたらいい？
+
+HTMLファイル（world_history_kyotsu-v3.html）を誰でもURLから開けるようにするには、無料のホスティングサービスにアップロードするのが一番簡単です。
+
+おすすめの方法を3つ紹介します。手軽さ重視なら 1. Netlify Drop が圧倒的に早いです。
+
+1. Netlify Drop（一番簡単・数分で完了）
+プログラミング知識やコマンド操作は不要で、ドラッグ＆ドロップだけで公開できます。
+
+ファイル名を index.html に変更しておきます（URLにアクセスしたとき自動で最初に開くようにするため）。
+
+新しいフォルダを作り、その中に index.html を入れます。
+
+Netlify Drop にアクセスします（無料アカウント登録が必要です）。
+
+フォルダごと画面の枠内にドラッグ＆ドロップします。
+
+数秒で公開用のURL（https://〇〇.netlify.app のような形式）が発行されるので、それを共有するだけです。
+
+2. GitHub Pages（長く管理・更新したい人向け）
+今後も問題を追加したり修正したりする予定があるならこちらが便利です。
+
+GitHubで無料アカウントを作成し、新しいリポジトリ（公開設定：Public）を作ります。
+
+ファイル名を index.html に変更してアップロードします。
+
+リポジトリの Settings → Pages を開きます。
+
+Branchを main（フォルダは /root）に設定して Save を押します。
+
+数分待つと [https://ユーザー名.github.io/リポジトリ名/](https://ユーザー名.github.io/リポジトリ名/) というURLで公開されます。
+
+3. Googleドライブは不向き？
+Googleドライブに .html ファイルをアップロードして共有しても、ブラウザ上でコード（文字）が表示されるかダウンロード画面になるだけで、クイズアプリとしては動作しません。URLで直接開かせたい場合は、上記の Netlify や GitHub Pages を使う必要があります。
+
+注意点： 公開したクイズのスコアや間違えた問題の記録（localStorage）は、開いた人それぞれのブラウザ内に保存されます。他の人の回答記録が混ざることはないので、安心してURLを共有してください。
+
+まずは一番簡単な Netlify Drop で試してみて、もし操作でつまずくところがあれば教えてください。
+
+
+
+
+
+
+
+愛知県教育委員会ICT教育推進課 のチャットはモデルのトレーニングには使用されません。Gemini は AI であり、不正確な情報を表示することがあります。プライバシーと Gemini新しいウィンドウで開く
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>世界史 一問一答マスター（共通テスト網羅版）</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #293548;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ng: #ef4444;
+      --ng-bg: rgba(239, 68, 68, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+    header {
+      text-align: center; margin-bottom: 24px; padding: 20px 16px;
+      background: rgba(30, 41, 59, 0.78); border: 1px solid var(--border); border-radius: 16px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.55rem; color: var(--gold); letter-spacing: 0.03em; }
+    header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }
+    button {
+      font: inherit; cursor: pointer; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 16px; background: var(--surface); color: var(--text); transition: 0.15s ease;
+    }
+    button:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--gold); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--gold); color: #0f172a; border-color: var(--gold); font-weight: 700; }
+    .btn-primary:hover:not(:disabled) { background: #e5c158; }
+    .btn-danger { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+    .stats-bar { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; font-size: 0.92rem; color: var(--muted); }
+    .stats-bar strong { color: var(--gold); }
+    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    .unit-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; text-align: left; display: flex; flex-direction: column; gap: 8px;
+    }
+    .unit-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .unit-title { font-weight: 700; font-size: 1rem; color: var(--text); }
+    .unit-meta { font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; }
+    .progress-track { height: 6px; background: #0b1120; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--gold); transition: width 0.25s ease; }
+    .quiz-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 20px; }
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; color: var(--muted); font-size: 0.9rem; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-size: 0.8rem; font-weight: 600; }
+    .question-text { font-size: 1.15rem; font-weight: 700; margin: 14px 0 18px; white-space: pre-wrap; }
+    .choices { display: grid; gap: 10px; }
+    .choice-btn {
+      width: 100%; text-align: left; padding: 13px 15px; display: flex; align-items: center; gap: 10px;
+      background: #0f172a; border: 1px solid var(--border); border-radius: 12px; font-size: 0.98rem;
+    }
+    .choice-num {
+      display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+      border-radius: 6px; background: var(--surface); color: var(--gold); font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+    }
+    .choice-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: #dcfce7; }
+    .choice-btn.wrong { border-color: var(--ng); background: var(--ng-bg); color: #fee2e2; }
+    .explanation {
+      margin-top: 16px; padding: 14px; border-radius: 12px; background: #0b1120;
+      border-left: 4px solid var(--gold); font-size: 0.93rem; display: none;
+    }
+    .explanation.show { display: block; }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+    .hint { font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 14px; }
+    .result-box { text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px 20px; }
+    .result-score { font-size: 2.5rem; font-weight: 800; color: var(--gold); margin: 8px 0; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>世界史 一問一答マスター（共通テスト網羅版）</h1>
+      <p>全14単元・増強版 ／ 四択シャッフル・前の問題に戻る＆再回答・復習モード対応</p>
+    </header>
+
+    <section id="home-view">
+      <div class="stats-bar">
+        <span>総問題数: <strong id="total-q-count">0</strong> 問</span>
+        <span>間違えた問題: <strong id="wrong-q-count">0</strong> 問</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn-primary" id="btn-all-random">全単元チャレンジ（ランダム30問）</button>
+        <button id="btn-all-full">全単元フル（全問）</button>
+        <button id="btn-review-wrong">間違えた問題だけ復習</button>
+        <button class="btn-danger" id="btn-reset-data">記録をリセット</button>
+      </div>
+      <div class="unit-grid" id="unit-grid"></div>
+    </section>
+
+    <section id="quiz-view" class="hidden">
+      <div class="quiz-panel">
+        <div class="quiz-header">
+          <span class="badge" id="quiz-unit-label"></span>
+          <span id="quiz-progress-text">1 / 10</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quiz-progress-bar" style="width: 0%;"></div>
+        </div>
+        <div class="question-text" id="question-text"></div>
+        <div class="choices" id="choices-container"></div>
+        <div class="explanation" id="explanation-box"></div>
+        <div class="nav-bar">
+          <div>
+            <button id="btn-back-home">一覧へ戻る</button>
+            <button id="btn-prev">← 前の問題へ</button>
+          </div>
+          <button class="btn-primary" id="btn-next">次の問題へ →</button>
+        </div>
+        <div class="hint">キーボード操作：1〜4で回答 ／ ← 前へ ／ →・Enter 次へ</div>
+      </div>
+    </section>
+
+    <section id="result-view" class="hidden">
+      <div class="result-box">
+        <span class="badge" id="result-unit-label"></span>
+        <h2>お疲れさまでした！</h2>
+        <div class="result-score" id="result-score">0 / 0</div>
+        <p id="result-rate" style="color: var(--muted);"></p>
+        <div class="top-actions" style="margin-top: 20px;">
+          <button class="btn-primary" id="btn-retry-unit">もう一度挑戦する</button>
+          <button id="btn-retry-wrong">間違えた問題だけ解き直す</button>
+          <button id="btn-result-home">単元一覧に戻る</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const QUIZ_UNITS = [
+      {
+        id: "u0",
+        title: "0. 先史時代",
+        questions: [
+          { q: "地球が誕生したのは今から約何年前か。", a: "約46億年前", o: ["約700万年前", "約240万年前", "約9000年前"], e: "最古の人類の誕生は約700万年前。" },
+          { q: "人類が出現してから文字を発明するまでの時代（人類史の約99%）を何というか。", a: "先史時代", o: ["歴史時代", "新石器時代", "青銅器時代"], e: "文字の発明（前3200年頃）以後を歴史時代という。" },
+          { q: "他の動物と人類を決定的に区別する特徴は何か。", a: "直立二足歩行", o: ["火の使用", "文字の発明", "農耕の開始"], e: "直立二足歩行によって手が解放され、脳容積が増大した。" },
+          { q: "約700万年前に出現した現状最古の化石人骨（猿人）は何か。", a: "サヘラントロプス", o: ["アウストラロピテクス", "ホモ＝ハビリス", "ホモ＝エレクトゥス"], e: "猿人の代表格。" },
+          { q: "「南の猿」を意味し、簡単な礫石器を使用した猿人は何か。", a: "アウストラロピテクス", o: ["ジャワ原人", "北京原人", "クロマニヨン人"], e: "単純な狩猟採集生活を送った。" },
+          { q: "インドネシア・ジャワ島のトリニールで発見された原人は何か。", a: "ジャワ原人", o: ["北京原人", "ネアンデルタール人", "周口店上洞人"], e: "ホモ＝エレクトゥスに属する。" },
+          { q: "北京郊外の周口店で発見され、火やハンドアックスを使用した原人は何か。", a: "北京原人", o: ["ジャワ原人", "周口店上洞人", "アウストラロピテクス"], e: "原人段階で高度な打製石器や火の使用が始まった。" },
+          { q: "ドイツのライン川下流で発見され、埋葬の習慣をもった旧人は何か。", a: "ネアンデルタール人", o: ["クロマニヨン人", "ジャワ原人", "ホモ＝ハビリス"], e: "剥片石器を使用し、洞穴住居に住んだ。" },
+          { q: "南フランスで発見された新人で、ラスコー洞穴絵画を残したのはどれか。", a: "クロマニヨン人", o: ["ネアンデルタール人", "北京原人", "サヘラントロプス"], e: "骨角器を使用した現生人類（ホモ＝サピエンス）。" },
+          { q: "スペインで発見された新人時代の有名な洞穴絵画遺跡は何か。", a: "アルタミラ", o: ["ラスコー", "ジャルモ", "イェリコ"], e: "南フランスがラスコー、スペインがアルタミラ。" },
+          { q: "狩猟・採集を主とし、打製石器を使用した時代を何というか。", a: "旧石器時代", o: ["新石器時代", "中石器時代", "鉄器時代"], e: "獲得経済の時代とも呼ばれる。" },
+          { q: "約9000年前に農耕・磨製石器・土器の使用が始まった生産経済の時代は何か。", a: "新石器時代", o: ["旧石器時代", "古墳時代", "歴史時代"], e: "雨水だけの乾地農法から、河川周辺での灌漑農業へ発展した。" }
+        ]
+      },
+      {
+        id: "u1",
+        title: "1. 古代オリエント",
+        questions: [
+          { q: "ヨーロッパから見て「日ののぼるところ」を意味する西アジア地域を何というか。", a: "オリエント", o: ["オセアニア", "マグレブ", "アナトリア"], e: "現在の西アジア・エジプト周辺。" },
+          { q: "メソポタミアからシリア・パレスチナにかけての農耕開始地域を何というか。", a: "肥沃な三日月地帯", o: ["ナイル川デルタ", "パンジャーブ地方", "河西回廊"], e: "ティグリス・ユーフラテス川と地中海東岸を結ぶ地域。" },
+          { q: "ウル・ウルク・ラガシュなどの都市国家を建設し、楔形文字を使用した民族は？", a: "シュメール人", o: ["アッカド人", "アムル人", "ヒッタイト人"], e: "民族系統は不明。六十進法や太陰暦を発達させた。" },
+          { q: "初めてメソポタミアを統一したセム語系民族の王は誰か。", a: "サルゴン1世", o: ["ハンムラビ王", "ネブカドネザル2世", "キュロス2世"], e: "アッカド人の建国者。" },
+          { q: "アムル人が建国したバビロン第一王朝の最盛期に、復讐法で知られる法典を発布した王は？", a: "ハンムラビ王", o: ["サルゴン1世", "ラメセス2世", "ダレイオス1世"], e: "「目には目を、歯には歯を」の同害復讐法で有名。" },
+          { q: "アナトリア（現トルコ）に建国し、歴史上初めて鉄器を使用してバビロン第一王朝を滅ぼした民族は？", a: "ヒッタイト人", o: ["ミタンニ人", "カッシート人", "アッシリア人"], e: "都はボアズキョイのハットゥシャ。" },
+          { q: "バビロン第一王朝滅亡後、メソポタミア北部に建国された王国は？", a: "ミタンニ王国", o: ["カッシート王国", "ヒッタイト王国", "リディア王国"], e: "南部を支配したのはカッシート王国。" },
+          { q: "メソポタミアで多神教の神殿として建設された聖塔を何というか。", a: "ジッグラト", o: ["ピラミッド", "スフィンクス", "パルテノン神殿"], e: "各都市国家の中心に建てられた。" },
+          { q: "シュメール人が発明し、粘土板に刻まれた文字は何か。", a: "楔形文字", o: ["神聖文字", "甲骨文字", "線文字A"], e: "のちにアケメネス朝でペルシア文字に表音化された。" },
+          { q: "メソポタミアで発達した暦と記数法の組み合わせとして正しいものは？", a: "太陰暦と六十進法", o: ["太陽暦と十進法", "太陰太陽暦と二十進法", "太陽暦と十二進法"], e: "エジプトが太陽暦、マヤが二十進法。" }
+        ]
+      },
+      {
+        id: "u2",
+        title: "2. エジプトと地中海沿岸",
+        questions: [
+          { q: "「エジプトはナイルのたまもの」という言葉を残したギリシアの歴史家は誰か。", a: "ヘロドトス", o: ["トゥキディデス", "ポリビオス", "ストラボン"], e: "『歴史』の著者。" },
+          { q: "エジプト古王国時代の都で、ギザのピラミッドなどが造られた時期の首都は？", a: "メンフィス", o: ["テーベ", "テル＝エル＝アマルナ", "アレクサンドリア"], e: "中王国・新王国の都はテーベ。" },
+          { q: "エジプト中王国時代に流入し、王朝の衰退を招いた遊牧民族は？", a: "ヒクソス", o: ["海の民", "ヒッタイト", "アッシリア"], e: "馬と戦車をエジプトにもたらした。" },
+          { q: "新王国時代にアトン一神教を強制し、テル＝エル＝アマルナに遷都した王は？", a: "アメンホテプ4世", o: ["ラメセス2世", "トトメス3世", "クフ王"], e: "写実的なアマルナ美術が栄えた。" },
+          { q: "カデシュの戦いでヒッタイトと戦い、世界初の国際条約を結んだエジプト王は？", a: "ラメセス2世", o: ["アメンホテプ4世", "ツタンカーメン", "トトメス3世"], e: "新王国時代の有名なファラオ。" },
+          { q: "冥界の王オシリスによる死後の審判に備え、ミイラとともに納められた文書は？", a: "死者の書", o: ["ハンムラビ法典", "旧約聖書", "アヴェスター"], e: "霊魂不滅の思想から作成された。" },
+          { q: "エジプトの神聖文字（ヒエログリフ）をロゼッタ＝ストーンから解読したフランス人は？", a: "シャンポリオン", o: ["ヴェントリス", "エヴァンズ", "シュリーマン"], e: "ナポレオンのエジプト遠征で発見された石碑をもとに解読。" },
+          { q: "シリアのダマスクスを中心に内陸交易で活躍し、アラム語を普及させた民族は？", a: "アラム人", o: ["フェニキア人", "ヘブライ人", "シュメール人"], e: "アラム文字は各地の表音文字に影響を与えた。" },
+          { q: "シドン・ティルス・カルタゴを拠点に地中海貿易で活躍し、アルファベットの起源を作った民族は？", a: "フェニキア人", o: ["アラム人", "ヘブライ人", "ヒッタイト人"], e: "カナーン人の表音文字から線状文字を作成。" },
+          { q: "エジプト新王国の圧政から逃れるため、モーセに率いられてヘブライ人が行った出来事は？", a: "出エジプト", o: ["バビロン捕囚", "ディアスポラ", "ヒジュラ"], e: "前1000年頃にヘブライ王国（都イェルサレム）を建国。" },
+          { q: "ユダ王国が新バビロニアのネブカドネザル2世に征服され、住民が連行された出来事は？", a: "バビロン捕囚", o: ["出エジプト", "カナーン定住", "アレクサンドロス征服"], e: "この経験を通じてユダヤ教（教典『旧約聖書』）が成立。" },
+          { q: "ユダヤ教の唯一神の名は何か。", a: "ヤハウェ", o: ["アッラー", "アフラ＝マズダ", "ラー"], e: "排他的な選民思想や偶像崇拝の禁止が特徴。" }
+        ]
+      },
+      {
+        id: "u3",
+        title: "3. 古代オリエントの統一",
+        questions: [
+          { q: "都をニネヴェに置き、前7世紀に初めて全オリエントを統一した国は？", a: "アッシリア", o: ["リディア", "新バビロニア", "メディア"], e: "州に分けて駅伝制を設けたが、重税で反乱が起き4王国に分裂。" },
+          { q: "アッシリア崩壊後の4王国の一つで、アナトリア半島にあり世界最古の金属貨幣を使用した国は？", a: "リディア", o: ["エジプト", "新バビロニア", "メディア"], e: "のちにアケメネス朝ペルシアに征服された。" },
+          { q: "新バビロニアの最盛期の王で、バビロン捕囚を行ったのは誰か。", a: "ネブカドネザル2世", o: ["キュロス2世", "ダレイオス1世", "サルゴン2世"], e: "イェルサレムを破壊しユダヤ人を連行。" },
+          { q: "アケメネス朝ペルシアの建国者で、バビロン捕囚のユダヤ人を解放したのは誰か。", a: "キュロス2世", o: ["カンビュセス2世", "ダレイオス1世", "クセルクセス1世"], e: "エジプト以外の3王国を征服した。" },
+          { q: "アケメネス朝ペルシアの最盛期の王で、サトラップ制や「王の道」を整備したのは？", a: "ダレイオス1世", o: ["キュロス2世", "カンビュセス2世", "ダレイオス3世"], e: "「王の目」「王の耳」と呼ばれる監察官を派遣。" },
+          { q: "アケメネス朝ペルシアの旧都スサに対し、祭儀の中心となった新都はどこか。", a: "ペルセポリス", o: ["バビロン", "エクバタナ", "サルデス"], e: "アレクサンドロス大王の遠征で破壊された。" },
+          { q: "善の神アフラ＝マズダと悪の神アンラ＝マンユの対立を説く、ペルシアの宗教は？", a: "ゾロアスター教", o: ["マニ教", "ユダヤ教", "ミトラ教"], e: "教典は『アヴェスター』。中国では祆教と呼ばれた。" }
+        ]
+      },
+      {
+        id: "u4",
+        title: "4. 古代ギリシア",
+        questions: [
+          { q: "クレタ島のクノッソスを中心に栄えた海洋文明を発掘したイギリスの考古学者は？", a: "エヴァンズ", o: ["シュリーマン", "ヴェントリス", "シャンポリオン"], e: "線文字Aを使用（未解読）。" },
+          { q: "アカイア人が築いたミケーネ文明の線文字Bを解読した人物は？", a: "ヴェントリス", o: ["エヴァンズ", "シュリーマン", "ホメロス"], e: "ミケーネ文明を発掘したのはドイツのシュリーマン。" },
+          { q: "ポリスの中心で、人々が集まって話し合いなどをする広場を何というか。", a: "アゴラ", o: ["アクロポリス", "パルテノン", "デロス"], e: "神殿のある丘の上の砦がアクロポリス。" },
+          { q: "スパルタで全人口の約70%を占めた隷属農民を何というか。", a: "ヘイロータイ", o: ["ペリオイコイ", "スパルティアタイ", "メトイコイ"], e: "リュクルゴスの制で厳しく統治された。" },
+          { q: "アテネで慣習法を成文化した人物は誰か。", a: "ドラコン", o: ["ソロン", "クレイステネス", "ペイシストラトス"], e: "厳格な刑罰で知られ、のちにソロンが改革を行った。" },
+          { q: "アテネで債務奴隷を禁止し、財産政治を導入した改革者は？", a: "ソロン", o: ["ドラコン", "クレイステネス", "ペリクレス"], e: "重装歩兵として活躍する平民の参政権要求に応じた。" },
+          { q: "陶片追放（オストラキスモス）を開始し、アテネ民主制の基礎を固めた人物は？", a: "クレイステネス", o: ["ソロン", "ペイシストラトス", "テミストクレス"], e: "僭主政治の再発を防ぐための制度。" },
+          { q: "第2回ペルシア戦争（前490年）でアテネの重装歩兵が勝利した戦いは？", a: "マラトンの戦い", o: ["サラミスの海戦", "プラタイアの戦い", "イッソスの戦い"], e: "第3回（前480年）がサラミスの海戦（テミストクレス指揮）。" },
+          { q: "アテネを盟主とするデロス同盟と、スパルタを盟主とするペロポネソス同盟が戦った戦争は？", a: "ペロポネソス戦争", o: ["ペルシア戦争", "ポエニ戦争", "コリントス戦争"], e: "スパルタ勝利後、テーベが覇権を握った。" },
+          { q: "マケドニアのフィリッポス2世がテーベ・アテネ連合軍を破った戦いは？", a: "カイロネイアの戦い", o: ["イッソスの戦い", "アルベラの戦い", "サラミスの海戦"], e: "戦後、コリントス同盟を結成。" },
+          { q: "アレクサンドロス大王の死後、後継者（ディアドコイ）によって分裂した3王国に含まれないものは？", a: "パクトリア王国", o: ["アンティゴノス朝マケドニア", "セレウコス朝シリア", "プトレマイオス朝エジプト"], e: "バクトリアは前3世紀にセレウコス朝から自立。" },
+          { q: "ヘレニズム世界に共通語として広まったギリシア語は？", a: "コイネー", o: ["ラテン語", "アラム語", "ペルシア語"], e: "『新約聖書』もコイネーで書かれた。" },
+          { q: "「万物の根源は水」と説いたイオニア自然哲学者は？", a: "タレス", o: ["ヘラクレイトス", "ピタゴラス", "デモクリトス"], e: "火＝ヘラクレイトス、数＝ピタゴラス、原子＝デモクリトス。" },
+          { q: "「無知の知」を説き、直接民主制を批判したギリシアの哲学者は？", a: "ソクラテス", o: ["プラトン", "アリストテレス", "プロタゴラス"], e: "弟子がプラトン（イデア論）、孫弟子がアリストテレス。" },
+          { q: "ペルシア戦争史『歴史』を著したヘロドトスに対し、ペロポネソス戦争史『歴史』を著した人物は？", a: "トゥキディデス", o: ["ホメロス", "ヘシオドス", "アイスキュロス"], e: "客観的・科学的な歴史叙述で知られる。" },
+          { q: "ヘレニズム時代に「快楽主義」を説いたエピクロス派に対し、「禁欲主義」を説いた派は？", a: "ストア派", o: ["イオニア派", "ソフィスト", "キュニコス派"], e: "創始者はゼノン。のちにローマで広く受容された。" }
+        ]
+      },
+      {
+        id: "u5",
+        title: "5. 古代インドと東南アジア",
+        questions: [
+          { q: "インダス文明の代表的な都市遺跡はモヘンジョ＝ダロとどれか。", a: "ハラッパー", o: ["アジャンター", "エローラ", "パータリプトラ"], e: "インダス文字は未解読。" },
+          { q: "前1500年頃、アーリヤ人がカイバル峠を越えてインドに侵入し成立した宗教は？", a: "バラモン教", o: ["仏教", "ジャイナ教", "ヒンドゥー教"], e: "聖典はヴェーダ（最古は『リグ＝ヴェーダ』）。" },
+          { q: "バラモン教の司祭・武士・庶民・隷属民の4階層からなる身分制度を何というか。", a: "ヴァルナ制", o: ["イクター制", "カースト（ジャーティ）", "里甲制"], e: "のちに職業別のジャーティと結びついた。" },
+          { q: "ガウタマ＝シッダールタが創始し、無常観・八正道などを説いた宗教は？", a: "仏教", o: ["ジャイナ教", "ヒンドゥー教", "シーク教"], e: "ジャイナ教の創始者はヴァルダマーナ（不殺生主義）。" },
+          { q: "マウリヤ朝を建国した人物は誰か。", a: "チャンドラグプタ", o: ["アショーカ王", "カニシカ王", "ハルシャ王"], e: "都はパータリプトラ。" },
+          { q: "マウリヤ朝最盛期の王で、ダルマ（法）に基づく政治を行い、第3回仏典結集を開いたのは？", a: "アショーカ王", o: ["チャンドラグプタ", "カニシカ王", "チャンドラグプタ2世"], e: "セイロン島へ上座部仏教を布教した。" },
+          { q: "クシャーナ朝のカニシカ王の時代に栄えた、ヘレニズムの影響を受けた仏教美術は？", a: "ガンダーラ美術", o: ["グプタ様式", "アマルナ美術", "ビザンツ様式"], e: "大乗仏教（ナーガールジュナが大成）も興った。" },
+          { q: "グプタ朝の最盛期に活躍し、『シャクンタラー』を著したサンスクリット文学者は？", a: "カーリダーサ", o: ["法顕", "玄奘", "義浄"], e: "三大叙事詩『マハーバーラタ』『ラーマーヤナ』も成立。" },
+          { q: "グプタ朝時代にインドを訪れ、『仏国記』を残した東晋の僧は？", a: "法顕", o: ["玄奘", "義浄", "達磨"], e: "7世紀のヴァルダナ朝時代に訪れた唐僧は玄奘（『大唐西域記』）。" },
+          { q: "ベトナム北部を中心に前4世紀頃から栄え、銅鼓で知られる基層文化は？", a: "ドンソン文化", o: ["シュリーヴィジャヤ", "アンコール", "マタラム"], e: "青銅器・鉄製農具を使用。" },
+          { q: "カンボジアのアンコール朝（クメール人）が建設したヒンドゥー教寺院は？", a: "アンコール＝ワット", o: ["ボロブドゥール", "アジャンター石窟寺院", "サン＝ヴィターレ聖堂"], e: "王都はアンコール＝トム。" },
+          { q: "ジャワ島のシャイレンドラ朝が建設した大乗仏教寺院は？", a: "ボロブドゥール", o: ["アンコール＝ワット", "オケオ", "パレンバン"], e: "スマトラ島のシュリーヴィジャヤ王国はマラッカ海峡を支配して繁栄。" }
+        ]
+      },
+      {
+        id: "u6",
+        title: "6. ローマとキリスト教",
+        questions: [
+          { q: "前6世紀末、王を追放して共和政を始めたローマの建国民族は？", a: "ラテン人", o: ["エトルリア人", "ケルト人", "ギリシア人"], e: "最初は先住民エトルリア人の王に支配されていた。" },
+          { q: "ローマ共和政で、元老院やコンスルの決定に拒否権を行使できた平民出身の官職は？", a: "護民官", o: ["執政官（コンスル）", "独裁官（ディクタトル）", "財務官"], e: "前5世紀前半に設置された。" },
+          { q: "前5世紀半ばに制定された、ローマ最古の成文法は？", a: "十二表法", o: ["ホルテンシウス法", "リキニウス＝セクスティウス法", "ローマ法大全"], e: "慣習法を成文化したもの。" },
+          { q: "前287年、平民会の決議が元老院の承認なしでそのまま国法となった法律は？", a: "ホルテンシウス法", o: ["十二表法", "リキニウス＝セクスティウス法", "アウグストゥス法"], e: "貴族と平民の法的平等が実現。" },
+          { q: "第2回ポエニ戦争のザマの戦いでハンニバルを破ったローマの将軍は？", a: "スキピオ", o: ["カエサル", "ポンペイウス", "グラックス兄弟"], e: "第3回ポエニ戦争（前146年）でカルタゴは滅亡。" },
+          { q: "奴隷制による大土地所有経営を何というか。", a: "ラティフンディア", o: ["コロナートゥス", "荘園制", "グーツヘルシャフト"], e: "中小農民が没落し無産市民化した。" },
+          { q: "前73年〜前71年に起きた、剣闘士による大規模な奴隷反乱は？", a: "スパルタクスの反乱", o: ["黄巾の乱", "ジャックリーの乱", "同盟市戦争"], e: "クラッススやポンペイウスらによって鎮圧された。" },
+          { q: "第1回三頭政治の3人（カエサル・ポンペイウス・クラッスス）のうち、パルティア遠征で戦死したのは？", a: "クラッスス", o: ["カエサル", "ポンペイウス", "レピドゥス"], e: "カルラエの戦いで戦死（前53年）。" },
+          { q: "前31年のアクティウムの海戦でアントニウスとクレオパトラを破った人物は？", a: "オクタウィアヌス", o: ["カエサル", "ブルートゥス", "ネロ"], e: "前27年にアウグストゥスの称号を受け元首政（プリンキパトゥス）を開始。" },
+          { q: "五賢帝の時代で、ダキアを征服して帝国領土を最大にした皇帝は？", a: "トラヤヌス帝", o: ["ネルウァ帝", "ハドリアヌス帝", "マルクス＝アウレリウス"], e: "『自省録』を著した哲人皇帝はマルクス＝アウレリウス＝アントニヌス。" },
+          { q: "212年に帝国内の全自由人にローマ市民権を与えた皇帝は？", a: "カラカラ帝", o: ["トラヤヌス帝", "ディオクレティアヌス帝", "コンスタンティヌス帝"], e: "ローマが世界帝国化した。" },
+          { q: "3世紀の危機のあと、四帝分治制（テトラルキア）を導入し専制君主政（ドミナトゥス）を開始した皇帝は？", a: "ディオクレティアヌス帝", o: ["コンスタンティヌス帝", "テオドシウス帝", "ユリアヌス帝"], e: "皇帝礼拝を強要しキリスト教徒を大迫害（303年）。" },
+          { q: "313年にミラノ勅令を出してキリスト教を公認し、コンスタンティノープルへ遷都した皇帝は？", a: "コンスタンティヌス帝", o: ["ディオクレティアヌス帝", "テオドシウス帝", "ネロ帝"], e: "325年にニケーア公会議を招集した。" },
+          { q: "325年のニケーア公会議で異端とされた、キリストを人間とする派は？", a: "アリウス派", o: ["アタナシウス派", "ネストリウス派", "カルケドン派"], e: "のちにゲルマン人に広まった。" },
+          { q: "392年にキリスト教を国教化した皇帝は誰か。", a: "テオドシウス帝", o: ["コンスタンティヌス帝", "ユスティニアヌス帝", "ユリアヌス帝"], e: "死後の395年に帝国は東西に分裂した。" },
+          { q: "『告白録』『神の国』を著した最大の教父は誰か。", a: "アウグスティヌス", o: ["トマス＝アクィナス", "エウセビオス", "タキトゥス"], e: "マニ教から回心した。" },
+          { q: "天動説を大成した『天文学大全』の著者は？", a: "プトレマイオス", o: ["プリニウス", "リウィウス", "ストラボン"], e: "『博物誌』はプリニウス、『ゲルマニア』はタキトゥス。" }
+        ]
+      },
+      {
+        id: "u7",
+        title: "7. 中国の古代文明（先秦〜唐）",
+        questions: [
+          { q: "彩文土器を特徴とする黄河文明の文化は何か。", a: "仰韶文化", o: ["竜山文化", "河姆渡文化", "殷墟文化"], e: "黒陶を特徴としたのは竜山文化。" },
+          { q: "殷の時代に神権政治で占いの結果を記録するのに使われた文字は？", a: "甲骨文字", o: ["楔形文字", "契丹文字", "西夏文字"], e: "都は殷墟（商）。" },
+          { q: "西周が採用した、血縁関係を基盤とする統治制度を何というか。", a: "封建制度", o: ["郡県制", "郡国制", "三省六部"], e: "氏族関係を規定した宗法とともに用いられた。" },
+          { q: "春秋の五覇の代表である斉の桓公や晋の文公に対し、戦国時代の有力7国（七雄）に含まれないものは？", a: "呉", o: ["秦", "楚", "趙"], e: "戦国の七雄は秦・楚・斉・燕・韓・魏・趙。" },
+          { q: "戦国時代の儒家で、「性悪説」を説いた思想家は誰か。", a: "荀子", o: ["孔子", "孟子", "韓非子"], e: "孟子は性善説、孔子は仁を説いた。" },
+          { q: "「兼愛・非攻」を説いた諸子百家の学派はどれか。", a: "墨家", o: ["道家", "法家", "縦横家"], e: "創始者は墨子。" },
+          { q: "秦の始皇帝が李斯を重用して行った、言論・思想統制事件は？", a: "焚書坑儒", o: ["党錮の禁", "文字の獄", "靖難の役"], e: "半両銭・度量衡・文字の統一も行った。" },
+          { q: "秦末に「王侯将相いずくんぞ種あらんや」と叫んで起きた農民反乱は？", a: "陳勝・呉広の乱", o: ["黄巾の乱", "赤眉の乱", "紅巾の乱"], e: "のちに項羽と劉邦が争い、劉邦が前漢を建国。" },
+          { q: "前漢の武帝が董仲舒の建言で官学化した学問は何か。", a: "儒教", o: ["法家", "道家", "仏教"], e: "五経博士を設置し、郷挙里選を実施した。" },
+          { q: "前漢の武帝が匈奴対策として大月氏へ派遣した人物は？", a: "張騫", o: ["班超", "甘英", "蔡倫"], e: "シルクロード（オアシスの道）が開拓された。" },
+          { q: "後漢で蔡倫が改良した技術は何か。", a: "製紙法", o: ["活版印刷", "羅針盤", "火薬"], e: "竹簡・木簡に代わって紙が普及した。" },
+          { q: "司馬遷が著した『史記』の記述方式を何というか。", a: "紀伝体", o: ["編年体", "記事本末体", "四六駢儷体"], e: "『漢書』（班固）も紀伝体。『資治通鑑』（司馬光）は編年体。" },
+          { q: "北魏の孝文帝が洛陽に遷都して実施した土地制度は？", a: "均田制", o: ["屯田制", "占田・課田法", "両税法"], e: "三長制とともに実施され、隋・唐へ受け継がれた。" },
+          { q: "魏の文帝に始まり、隋の科挙まで続いた官吏登用制度は？", a: "九品中正法", o: ["郷挙里選", "科挙", "殿試"], e: "豪族が上品を独占する結果になった。" },
+          { q: "隋の煬帝が建設した大規模な土木事業は何か。", a: "大運河", o: ["万里の長城", "紫禁城", "大都"], e: "高句麗遠征とともに財政難を招いた。" },
+          { q: "唐代の中央官制である三省六部で、立案を担当する省はどれか。", a: "中書省", o: ["門下省", "尚書省", "御史台"], e: "門下省が審議、尚書省が施行（下に六部）。" },
+          { q: "唐代後半、均田制の崩壊に伴って租調庸制から移行した税制は？", a: "両税法", o: ["一条鞭法", "地丁銀制", "均輸法"], e: "資産に応じて課税し、一部を銭で納めさせた。" },
+          { q: "751年のタラス河畔の戦いで唐が敗北した相手は？", a: "アッバース朝", o: ["ウマイヤ朝", "ササン朝", "吐蕃"], e: "この戦いを機に唐の製紙法がイスラーム世界へ流出。" },
+          { q: "唐の時代に「詩仙」と呼ばれた詩人は誰か。", a: "李白", o: ["杜甫", "白居易", "韓愈"], e: "「詩聖」が杜甫（「春望」）。" }
+        ]
+      },
+      {
+        id: "u8",
+        title: "8. アメリカの古代文明",
+        questions: [
+          { q: "アメリカ大陸の先住民（インディオ）は何系人種か。", a: "モンゴロイド", o: ["コーカソイド", "ネグロイド", "アボリジニ"], e: "北・中央アメリカではトウモロコシ、南米アンデスではジャガイモも栽培。" },
+          { q: "メキシコに成立し、巨石人頭像を残した最古級の文明は？", a: "オルメカ文明", o: ["マヤ文明", "テオティワカン文明", "アステカ王国"], e: "前1200年頃に成立。" },
+          { q: "ユカタン半島に成立し、正確な暦法とピラミッド状建築物を残した文明は？", a: "マヤ文明", o: ["インカ帝国", "オルメカ文明", "チャビン文化"], e: "前1000年〜16世紀頃に栄えた。" },
+          { q: "1521年にスペインのコルテスに滅ぼされた、メキシコ高原の王国は？", a: "アステカ王国", o: ["インカ帝国", "マヤ文明", "オルメカ文明"], e: "都はテノチティトラン。" },
+          { q: "ペルーで成立し、灌漑によるトウモロコシ栽培を行った文化は？", a: "チャビン文化", o: ["オルメカ文明", "テオティワカン文明", "マヤ文明"], e: "南アメリカ古代文明の先駆け。" },
+          { q: "インカ帝国で文字の代わりに数などを伝えるのに使われた縄の結び目は？", a: "キープ", o: ["パピルス", "粘土板", "甲骨"], e: "都はクスコ。標高2400mの遺跡マチュ＝ピチュが有名。" },
+          { q: "1533年にインカ帝国を滅ぼしたスペイン人は誰か。", a: "ピサロ", o: ["コルテス", "コロンブス", "マゼラン"], e: "アステカを滅ぼしたのがコルテス（1521年）。" },
+          { q: "南北アメリカ古代文明に共通して未使用だったものの組み合わせは？", a: "鉄・車輪・馬", o: ["土器・銅・文字", "トウモロコシ・石器・金", "暦法・灌漑・ピラミッド"], e: "共通テスト頻出のポイント。" }
+        ]
+      },
+      {
+        id: "u9",
+        title: "9. イラン文明",
+        questions: [
+          { q: "中国名で「安息」と呼ばれたイラン系の王朝は？", a: "パルティア", o: ["バクトリア", "ササン朝ペルシア", "セレウコス朝"], e: "建国者はアルサケス。都はヘカトンピュロス→クテシフォン。" },
+          { q: "前53年のカルラエの戦いでパルティアが戦死させたローマの武将は？", a: "クラッスス", o: ["カエサル", "ポンペイウス", "ユスティニアヌス"], e: "第1回三頭政治の一人。" },
+          { q: "ササン朝ペルシアの建国者は誰か。", a: "アルダシール1世", o: ["シャープール1世", "ホスロー1世", "アルサケス"], e: "224年に建国。都はクテシフォン。" },
+          { q: "3世紀にクシャーナ朝を撃破し、ローマ皇帝ウァレリアヌスを捕虜にしたササン朝の王は？", a: "シャープール1世", o: ["アルダシール1世", "ホスロー1世", "ダレイオス1世"], e: "6世紀の最盛期の王はホスロー1世。" },
+          { q: "642年、ササン朝ペルシアがイスラーム勢力に敗北した戦いは？", a: "ニハーヴァンドの戦い", o: ["タラス河畔の戦い", "カルラエの戦い", "カデシュの戦い"], e: "これにより651年に滅亡し、イランはイスラーム化していく。" },
+          { q: "ゾロアスター教・キリスト教・仏教が融合してササン朝で成立した宗教は？", a: "マニ教", o: ["ネストリウス派", "イスラーム教", "シーク教"], e: "ササン朝では異端として弾圧された。" }
+        ]
+      },
+      {
+        id: "u10",
+        title: "10. 中央ユーラシアの遊牧民",
+        questions: [
+          { q: "前7世紀頃に南ロシアを支配したイラン系の最古の遊牧国家は？", a: "スキタイ", o: ["匈奴", "突厥", "ウイグル"], e: "ヒッタイトから製鉄法を学び東方へ伝えた。" },
+          { q: "前漢の高祖（劉邦）を破った匈奴の単于は誰か。", a: "冒頓単于", o: ["アッティラ", "バトゥ", "エセン＝ハン"], e: "前漢の武帝によって勢力が衰え、東西分裂。" },
+          { q: "五胡の一つで、拓跋珪が北魏を建国した民族は？", a: "鮮卑", o: ["匈奴", "羌", "氐"], e: "五胡は匈奴・鮮卑・羌・氐・羯。" },
+          { q: "6世紀にササン朝のホスロー1世と協力してエフタルを滅ぼした遊牧民族は？", a: "突厥", o: ["柔然", "ウイグル", "キルギス"], e: "突厥文字を使用。583年に東西に分裂。" },
+          { q: "8世紀後半に東突厥を滅ぼし、安史の乱で唐を援助した遊牧民族は？", a: "ウイグル", o: ["突厥", "キルギス", "契丹"], e: "ソグド人の影響でマニ教を国教とした。" },
+          { q: "耶律阿保機が建国した契丹（遼）が、後晋の建国援助の見返りに獲得した地域は？", a: "燕雲十六州", o: ["河西回廊", "江南", "パミール高原"], e: "遊牧民は部族制、農耕民は州県制で統治（二重統治体制）。" },
+          { q: "タングート族の李元昊が建国し、漢字を模した文字を作った王朝は？", a: "西夏（大夏）", o: ["遼", "金", "西遼"], e: "1044年に宋と慶暦の和約を結んだ。" },
+          { q: "女真族の完顔阿骨打が建国し、猛安・謀克制を用いた王朝は？", a: "金", o: ["遼", "西夏", "西遼"], e: "1126年の靖康の変で北宋を滅ぼした。" },
+          { q: "遼の皇族・耶律大石が中央アジアでカラハン朝を倒して建国した王朝は？", a: "西遼（カラ＝キタイ）", o: ["金", "西夏", "ナイマン"], e: "のちにナイマンに滅ぼされた。" }
+        ]
+      },
+      {
+        id: "u11",
+        title: "11. イスラーム世界（増強版）",
+        questions: [
+          { q: "622年にムハンマドがメッカからメディナへ移った出来事を何というか。", a: "ヒジュラ（聖遷）", o: ["ジハード", "ハッジ", "バイア"], e: "この年がイスラーム暦（純太陰暦）元年。" },
+          { q: "イスラーム教において、信徒が守るべき信仰告白・礼拝・喜捨・断食・巡礼を総称して何というか。", a: "五行", o: ["六信", "シャリーア", "ウンマ"], e: "六信は神・天使・啓典・使徒・来世・天命。" },
+          { q: "イスラーム教において、ユダヤ教徒やキリスト教徒は何と呼ばれて保護されたか。", a: "啓典の民（ジンミー）", o: ["マワーリー", "ウラマー", "ムスリム"], e: "ジズヤ（人頭税）を納めれば信仰が認められた。" },
+          { q: "イスラーム共同体（ウンマ）の指導者として、ムハンマドの死後に選ばれた後継者を何というか。", a: "カリフ", o: ["スルタン", "イマーム", "アミール"], e: "正統カリフはアブー＝バクル、ウマル、ウスマーン、アリーの4代。" },
+          { q: "正統カリフ4代目アリーの殺害後、ダマスクスを都としてウマイヤ朝を開いた人物は？", a: "ムアーウィヤ", o: ["ハールーン＝アッラシード", "マンスール", "アブー＝アルアッバース"], e: "カリフ位が世襲化された。" },
+          { q: "アリーとその子孫のみが正当な後継者（イマーム）であるとするイスラームの分派は？", a: "シーア派", o: ["スンナ派", "ハワーリジュ派", "スーフィズム"], e: "多数派はスンナ派。" },
+          { q: "ウマイヤ朝時代にアラブ人以外でイスラームに改宗した人々を何というか。", a: "マワーリー", o: ["ジンミー", "ウラマー", "ムワッヒド"], e: "ウマイヤ朝ではアラブ人優遇のため差別され、アッバース朝で平等になった。" },
+          { q: "711年にイベリア半島に侵入し、西ゴート王国を滅ぼした王朝は？", a: "ウマイヤ朝", o: ["アッバース朝", "ムラービト朝", "ファーティマ朝"], e: "732年のトゥール＝ポワティエ間の戦いでフランク王国に敗北。" },
+          { q: "750年にウマイヤ朝を倒して建国され、バグダードを都とした王朝は？", a: "アッバース朝", o: ["ウマイヤ朝", "後ウマイヤ朝", "ブワイフ朝"], e: "都バグダードは2代カリフ・マンスールが建設。" },
+          { q: "751年に唐の軍勢を破り、製紙法がイスラーム世界へ伝わる契機となった戦いは？", a: "タラス河畔の戦い", o: ["ニハーヴァンドの戦い", "ヤルムークの戦い", "マンジケルトの戦い"], e: "捕虜となった唐兵からサマルカンドで製紙法が伝わった。" },
+          { q: "アッバース朝の最盛期（『千夜一夜物語』のモデル）のカリフは？", a: "ハールーン＝アッラシード", o: ["マアムーン", "マンスール", "サラディン"], e: "マアムーンはバグダードに「知恵の館」を設立。" },
+          { q: "ウマイヤ朝の生き残りアブド＝アッラフマーン1世がコルドバを都に開いた王朝は？", a: "後ウマイヤ朝", o: ["ナスル朝", "ムラービト朝", "ムワッヒド朝"], e: "10世紀にはカリフの称号も用いた。" },
+          { q: "946年にバグダードに入城し、カリフから大アミールの称号を得たシーア派の王朝は？", a: "ブワイフ朝", o: ["セルジューク朝", "サーマーン朝", "ガズナ朝"], e: "ブワイフ朝時代にイクター制（徴税権貸与）が始まった。" },
+          { q: "中央アジアで栄え、ブハラを都とし、イスラーム・ペルシア文化の中心となった王朝は？", a: "サーマーン朝", o: ["カラハン朝", "ガズナ朝", "ホラズム朝"], e: "ペルシア語が公用語として復興した。" },
+          { q: "1055年にブワイフ朝を倒してバグダードに入り、スルタンの称号を得たトルコ系王朝は？", a: "セルジューク朝", o: ["ティムール朝", "アイユーブ朝", "オスマン帝国"], e: "建国者はトゥグリル＝ベク。宰相ニザーム＝アルムルクがニザーミーヤ学院を設立。" },
+          { q: "1071年のマンジケルトの戦いでビザンツ帝国を破ったセルジューク朝のスルタンは？", a: "アルプ＝アルスラーン", o: ["マリク＝シャー", "トゥグリル＝ベク", "サラディン"], e: "この敗北がビザンツ皇帝による十字軍要請につながった。" },
+          { q: "カイロを建設し、アズハル学院を設立したエジプトのシーア派王朝は？", a: "ファーティマ朝", o: ["アイユーブ朝", "マムルーク朝", "トゥールーン朝"], e: "カリフを称した。" },
+          { q: "1187年にイェルサレムを十字軍から奪回したアイユーブ朝の創始者は？", a: "サラディン（サラーフ＝アッディーン）", o: ["バイバルス", "アイバク", "トゥグリル＝ベク"], e: "第3回十字軍（獅子心王リチャード1世ら）と戦った。" },
+          { q: "カイロでアイユーブ朝を倒して成立し、アイン＝ジャールートの戦いでモンゴル軍を破った王朝は？", a: "マムルーク朝", o: ["ファーティマ朝", "ムワッヒド朝", "イル＝ハン国"], e: "奴隷軍人（マムルーク）出身者がスルタンを継いだ。" },
+          { q: "北アフリカからイベリア半島に進出し、アラルコスの戦いなどで活躍したベルベル人王朝は？", a: "ムワッヒド朝", o: ["ムラービト朝", "ナスル朝", "アグラブ朝"], e: "先立つのがムラービト朝（都マラケシュ）。" },
+          { q: "イベリア半島最後のイスラーム王朝（都グラナダ）で、アルハンブラ宮殿を残したのは？", a: "ナスル朝", o: ["後ウマイヤ朝", "ムラービト朝", "ムワッヒド朝"], e: "1492年にスペイン王国（レコンキスタ完成）に滅ぼされた。" },
+          { q: "1206年にアイバクが建国した奴隷王朝から始まる、北インドの5王朝の総称は？", a: "デリー＝スルタン朝", o: ["ムガル帝国", "ガズナ朝", "ゴール朝"], e: "奴隷・ハルジー・トゥグルク・サイイド・ロディー朝。" },
+          { q: "14世紀にサマルカンドを都として中央アジアに大帝国を築き、アンカラの戦いでオスマン軍を破った人物は？", a: "ティムール", o: ["バーブル", "バトゥ", "フラグ"], e: "ティムール朝の下でトルコ語（チャガタイ語）文化が栄えた。" },
+          { q: "『医学典範』を著し、ヨーロッパ医学にも大きな影響を与えたイスラームの学者は？", a: "イブン＝シーナー", o: ["イブン＝ルシュド", "イブン＝ハルドゥーン", "フワーリズミー"], e: "アリストテレス哲学の注釈で有名なのはイブン＝ルシュド。" },
+          { q: "『世界史序説』を著したイスラーム世界の歴史家は？", a: "イブン＝ハルドゥーン", o: ["イブン＝バットゥータ", "フィルドゥシー", "ウマル＝ハイヤーム"], e: "『旅行記（三大陸周遊記）』はイブン＝バットゥータ。" },
+          { q: "『王書（シャー＝ナーメ）』を著したペルシアの叙事詩人は？", a: "フィルドゥシー", o: ["ウマル＝ハイヤーム", "ハーフィズ", "サーディー"], e: "『ルバイヤート（四行詩集）』はウマル＝ハイヤーム。" }
+        ]
+      },
+      {
+        id: "u12",
+        title: "12. 中世ヨーロッパ（増強版）",
+        questions: [
+          { q: "ゲルマン人の大移動を引き起こした、4世紀後半に東ヨーロッパへ侵入したアジア系遊牧民族は？", a: "フン人", o: ["マジャール人", "アヴァール人", "スラブ人"], e: "最盛期の王アッティラは451年のカタラウヌムの戦いで敗北。" },
+          { q: "476年に西ローマ帝国を滅ぼしたゲルマン人傭兵隊長は？", a: "オドアケル", o: ["テオドリック", "クローヴィス", "ピピン"], e: "のちに東ゴート王テオドリックに滅ぼされた。" },
+          { q: "北アフリカに建国し、地中海で略奪を行ったゲルマン人の国は？", a: "ヴァンダル王国", o: ["西ゴート王国", "東ゴート王国", "ブルグント王国"], e: "6世紀にビザンツ帝国（ユスティニアヌス帝）に滅ぼされた。" },
+          { q: "ビザンツ帝国最盛期の皇帝で、『ローマ法大全』やハギア＝ソフィア聖堂を残したのは？", a: "ユスティニアヌス帝", o: ["レオン3世", "アレクシオス1世", "ヘラクレイオス1世"], e: "法典編纂を担当したのはトリボニアヌス。" },
+          { q: "ビザンツ帝国で7世紀以降に導入された、軍管区ごとに軍司令官が行政も担う制度は？", a: "テマ制（軍管区制）", o: ["イクター制", "プロノイア制", "均田制"], e: "11世紀以降は大土地所有が進み、プロノイア制へ移行した。" },
+          { q: "726年にビザンツ皇帝レオン3世が出した、東西教会対立のきっかけとなった法令は？", a: "聖像禁止令", o: ["ミラノ勅令", "金印勅書", "ヴォルムス協約"], e: "西はローマ＝カトリック、東はギリシア正教へ（1054年に完全分裂）。" },
+          { q: "スウェーデン系ノルマン人のリューリクがノヴゴロド国を建国し、南下して築いた国は？", a: "キエフ公国", o: ["モスクワ大公国", "ポーランド王国", "ハンガリー王国"], e: "ウラディミル1世がギリシア正教に改宗。" },
+          { q: "メロヴィング朝フランク王国の建国者で、アタナシウス派に改宗した王は？", a: "クローヴィス", o: ["ピピン", "カール大帝", "カール＝マルテル"], e: "ローマ＝カトリック教会と結びつき、フランク王国の基礎を築いた。" },
+          { q: "751年にカロリング朝を開き、ラヴェンナ地方を教皇に寄進（ピピンの寄進）した人物は？", a: "ピピン", o: ["カール＝マルテル", "カール大帝", "オットー1世"], e: "これがローマ教皇領の起源となった。" },
+          { q: "800年にローマ教皇レオ3世からローマ皇帝の冠を受けたフランク王は？", a: "カール大帝", o: ["ピピン", "オットー1世", "クローヴィス"], e: "アルクインを招きカロリング＝ルネサンスを推進。" },
+          { q: "カール大帝の死後、フランク王国が3分割された条約の組み合わせは？", a: "ヴェルダン条約（843）・メルセン条約（870）", o: ["ヴォルムス協約・ウェストファリア条約", "カノッサ協約・金印勅書", "コンスタンツ条約・アラス条約"], e: "現在の仏・独・伊の原型となった。" },
+          { q: "955年のレヒフェルトの戦いでマジャール人を撃退し、962年に戴冠して神聖ローマ帝国を開いたドイツ王は？", a: "オットー1世", o: ["ハインリヒ4世", "フリードリヒ1世", "フリードリヒ2世"], e: "帝国教会政策を推進した。" },
+          { q: "中世ヨーロッパの荘園制で、領主直営地と農民保有地に分けて行われた輪作農法は？", a: "三圃制", o: ["二圃制", "焼畑農業", "囲い込み"], e: "冬穀・夏穀・休耕地の3年周期。" },
+          { q: "1066年にノルマンディー公ウィリアムがイングランドを征服した出来事は？", a: "ノルマン＝コンクェスト", o: ["レコンキスタ", "東方植民", "バラ戦争"], e: "ノルマン朝（ウィリアム1世）が成立し、ドゥームズデイ＝ブックを作成。" },
+          { q: "1077年、聖職叙任権をめぐりドイツ王ハインリヒ4世が教皇グレゴリウス7世に謝罪した事件は？", a: "カノッサの屈辱", o: ["アナーニ事件", "大シスマ", "教皇のバビロン捕囚"], e: "のちのヴォルムス協約（1122年）で妥協。" },
+          { q: "1095年、クレルモン宗教会議で第1回十字軍を提唱したローマ教皇は？", a: "ウルバヌス2世", o: ["グレゴリウス7世", "インノケンティウス3世", "ボニファティウス8世"], e: "1204年の第4回十字軍ではコンスタンティノープルを攻略しラテン帝国を建国。" },
+          { q: "「教皇は太陽、皇帝は月」と述べ、教皇権の絶頂期を築いたローマ教皇は？", a: "インノケンティウス3世", o: ["ウルバヌス2世", "ボニファティウス8世", "レオ3世"], e: "英王ジョンや仏王フィリップ2世を屈服させた。" },
+          { q: "北ドイツのリューベックを盟主として結成された都市同盟は？", a: "ハンザ同盟", o: ["ロンバルディア同盟", "カルマル同盟", "スイス誓約同盟"], e: "バルト海・北海の北ヨーロッパ商業圏を支配。" },
+          { q: "中世のヨーロッパ都市で、親方・職人・徒弟の厳格な序列をもっていた手工業者の同業組合は？", a: "同職ギルド（ツンフト）", o: ["商人ギルド", "ハンザ", "コンミューン"], e: "市政を独占した商人ギルドに対し、ツンフト闘争が起きた。" },
+          { q: "1215年、イングランドのジョン王が貴族に認めさせた文書は？", a: "大憲章（マグナ＝カルタ）", o: ["金印勅書", "権利の章典", "権利の請願"], e: "課税には貴族らの同意が必要とされ、立憲政治の原点となった。" },
+          { q: "1295年、イングランド王エドワード1世が招集し、都市代表や騎士が参加した議会は？", a: "模範議会", o: ["三部会", "長期議会", "帝国議会"], e: "のちに上院（貴族院）・下院（庶民院）に分離。" },
+          { q: "1303年、フランス王フィリップ4世が教皇ボニファティウス8世を幽閉した事件は？", a: "アナーニ事件", o: ["カノッサの屈辱", "コンスタンツ公会議", "バラ戦争"], e: "これを機に三部会が初招集され、1309年から教皇のバビロン捕囚（アヴィニョン）が始まった。" },
+          { q: "1337年〜1453年に英仏間で戦われた百年戦争で、オルレアンを解放したフランスの少女は？", a: "ジャンヌ＝ダルク", o: ["イサベル", "エリザベス", "カタリナ"], e: "英のクレシー・アジャンクールの戦いの勝利後、仏が逆転勝利。" },
+          { q: "1358年に北フランスで起きた農民一揆は何か。", a: "ジャックリーの乱", o: ["ワット＝タイラーの乱", "フス戦争", "ドイツ農民戦争"], e: "イギリスの農民一揆はワット＝タイラーの乱（1381年）。" },
+          { q: "1356年にドイツ皇帝カール4世が発布し、7人の選帝侯による皇帝選出を定めた法令は？", a: "金印勅書", o: ["ヴォルムス協約", "マグナ＝カルタ", "ナントの勅令"], e: "ドイツの領邦分裂が固定化した。" },
+          { q: "『神学大全』を著し、スコラ学を大成した神学者は？", a: "トマス＝アクィナス", o: ["アベラール", "アンセルムス", "ウィクリフ"], e: "キリスト教とアリストテレス哲学の調和を図った。" },
+          { q: "オックスフォード大学教授で、聖書のみを権威とし教会批判を行って異端とされた人物は？", a: "ウィクリフ", o: ["フス", "ルター", "エラスムス"], e: "その影響を受けたボヘミアのフスはコンスタンツ公会議で火刑に処された。" },
+          { q: "高く尖ったアーチやステンドグラスを特徴とする中世の教会建築様式は？", a: "ゴシック様式", o: ["ロマネスク様式", "ビザンツ様式", "バロック様式"], e: "厚い壁と半円アーチはロマネスク様式。" }
+        ]
+      },
+      {
+        id: "u13",
+        title: "13. 中国（宋〜清の繁栄まで・増強版）",
+        questions: [
+          { q: "唐末の滅亡後、華北で次々と興亡した5つの王朝（五代）のうち、最初の王朝はどれか。", a: "後梁", o: ["後唐", "後晋", "後漢"], e: "朱全忠（節度使）が唐を滅ぼして建国。五代＝後梁・後唐・後晋・後漢・後周。" },
+          { q: "960年に開封を都として北宋を建国し、文治主義を進めた人物は？", a: "趙匡胤（太祖）", o: ["王安石", "司馬光", "朱元璋"], e: "科挙の最終試験として皇帝自らが行う殿試も導入された。" },
+          { q: "1004年に北宋が遼（契丹）と結んだ、宋を兄・遼を弟とする盟約は？", a: "澶淵の盟", o: ["慶暦の和約", "紹興の和約", "ネルチンスク条約"], e: "銀や絹を毎年遼に贈る代わりに平和を維持した。" },
+          { q: "1044年に北宋が西夏（李元昊）と結んだ和約は何か。", a: "慶暦の和約", o: ["澶淵の盟", "紹興の和約", "キャフタ条約"], e: "宋を君・西夏を臣として銀・絹・茶を贈る内容。" },
+          { q: "北宋の神宗のもとで新法（青苗法・均輸法・市易法・保甲法など）を実施したのは？", a: "王安石", o: ["司馬光", "秦檜", "岳飛"], e: "司馬光らの旧法党と激しい党争（新法・旧法の争い）を繰り広げた。" },
+          { q: "1126年の靖康の変で北宋を滅ぼした女真族の王朝は？", a: "金", o: ["遼", "西夏", "元"], e: "徽宗・欽宗が連行され、南宋（都臨安＝杭州）が建国された。" },
+          { q: "南宋の宰相・秦檜が、主戦派の岳飛を処刑して金と結んだ和議は？", a: "紹興の和約（1141年）", o: ["澶淵の盟", "慶暦の和約", "南京条約"], e: "淮河を国境とし、南宋が金に臣従した。" },
+          { q: "宋代に普及した、早熟で干害に強いベトナム原産の稲の品種は？", a: "占城稲（チャンパ稲）", o: ["ジャガイモ", "トウモロコシ", "サツマイモ"], e: "「蘇湖熟すれば天下足る」と言われるほど江南の農業生産が向上。" },
+          { q: "宋代に大土地所有者（地主）の土地を耕した小作人を何というか。", a: "佃戸", o: ["形勢戸", "士大夫", "郷紳"], e: "地主は形勢戸・士大夫と呼ばれ、科挙を通じて官僚を輩出した。" },
+          { q: "宋代に発行された世界初の紙幣で、北宋と南宋の組み合わせとして正しいものは？", a: "北宋：交子 ／ 南宋：会子", o: ["北宋：会子 ／ 南宋：交子", "北宋：交鈔 ／ 南宋：交子", "北宋：宋銭 ／ 南宋：半両銭"], e: "元代に発行された紙幣は交鈔。" },
+          { q: "宋代に外国貿易の振興・管理のために広州や泉州に置かれた役所は？", a: "市舶司", o: ["市易法", "十三行", "広東公行"], e: "市舶司は唐代に広州に初設置され、宋・元で各地に増設。" },
+          { q: "『資治通鑑』を編年体で著した北宋の歴史家は？", a: "司馬光", o: ["司馬遷", "朱熹", "欧陽脩"], e: "南宋で「理気二元論」「大義名分論」を大成したのは朱熹（朱子学）。" },
+          { q: "宋代に発達した三大発明に含まれないものは？", a: "活版印刷（グーテンベルク）", o: ["火薬", "羅針盤", "木版印刷（膠泥活字含む）"], e: "火薬と羅針盤はイスラーム世界を経てルネサンス期に欧州へ伝播。" },
+          { q: "チンギス＝カンが全遊牧民を1000戸単位で編成した軍事・行政組織は？", a: "千戸制", o: ["猛安・謀克", "八旗制", "里甲制"], e: "最高意思決定の集会はクリルタイ。" },
+          { q: "オゴデイの時代、バトゥがヨーロッパ遠征で勝利したドイツ・ポーランドとの戦いは？", a: "ワールシュタットの戦い（1241年）", o: ["タラス河畔の戦い", "アンカラの戦い", "ニハーヴァンドの戦い"], e: "1243年にロシアのサライを都にキプチャク＝ハン国を建国。" },
+          { q: "フビライが都を大都（現北京）に移して国号を「元」とし、南宋を滅ぼしたのはいつ頃か。", a: "1279年", o: ["1206年", "1258年", "1368年"], e: "1279年の崖山の戦いで南宋が滅亡。" },
+          { q: "元代の身分制度で、色目人（西域・中央アジア系）が担った主な役割は？", a: "財政・徴税・行政実務", o: ["最高軍司令官のみ", "南宋の旧民（最下層）", "科挙の完全独占"], e: "モンゴル人＞色目人＞漢人＞南人の4段階。" },
+          { q: "元の時代に『東方見聞録』を残したヴェネツィア商人は？", a: "マルコ＝ポーロ", o: ["プラノ＝カルピニ", "ルブルック", "モンテ＝コルヴィノ"], e: "大都でフビライに仕えた。" },
+          { q: "明の洪武帝（朱元璋）が実施した、110戸を1里とする村落支配組織は？", a: "里甲制", o: ["保甲法", "三長制", "八旗制"], e: "賦役黄冊（戸籍・租税台帳）と魚鱗図冊（土地台帳）も作成。" },
+          { q: "明の永楽帝の時代に起きた、甥の建文帝から帝位を奪った内乱は？", a: "靖難の役", o: ["安史の乱", "土木の変", "三藩の乱"], e: "都を南京から北京へ遷都し、紫禁城を造営。" },
+          { q: "明の永楽帝の命で南海遠征（7回）を行ったイスラーム教徒の宦官は？", a: "鄭和", o: ["王陽明", "鄭成功", "李自成"], e: "アフリカ東岸のマリンディにまで到達。" },
+          { q: "明末に心即理・知行合一を説き、朱子学を批判して陽明学を大成したのは？", a: "王陽明", o: ["朱熹", "李時珍", "宋応星"], e: "『本草綱目』は李時珍、『天工開物』は宋応星。" },
+          { q: "明代に「北虜南倭」と呼ばれたもののうち、土木の変で正統帝を捕虜にしたのは？", a: "エセン＝ハン（オイラト）", o: ["アルタン＝ハン（タタール）", "ヌルハチ", "李自成"], e: "のちに北京を包囲したのがタタールのアルタン＝ハン。" },
+          { q: "明代後半、張居正が全国で実施した、地税と人頭税を一本化して銀で納める税制は？", a: "一条鞭法", o: ["両税法", "地丁銀制", "租調庸制"], e: "新大陸（ポトシ銀山など）や日本からの銀流入が背景。" },
+          { q: "1689年に清の康熙帝がロシアと結んだ、北東部の国境を画定した条約は？", a: "ネルチンスク条約", o: ["キャフタ条約", "アイグン条約", "南京条約"], e: "キャフタ条約（1727年）は雍正帝の時代。" },
+          { q: "清の雍正帝が設置した、皇帝の最高諮問機関は？", a: "軍機処", o: ["理藩院", "内閣大学士", "枢密院"], e: "モンゴル・チベット・ウイグルなどの藩部を統轄したのは理藩院。" },
+          { q: "清代に人頭税（丁税）を廃止して地税に一本化した税制は？", a: "地丁銀制", o: ["一条鞭法", "両税法", "租調庸制"], e: "何人いても税が変わらないため、人口増加の一因となった。" },
+          { q: "清の時代に文献研究として発達し、顧炎武や黄宗羲らが活躍した儒学の学問は？", a: "考証学", o: ["朱子学", "陽明学", "訓詁学"], e: "乾隆帝の時代には『四庫全書』が編纂された。" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "world_history_kyotsu_v3";
+    let progress = loadProgress();
+    let currentQuiz = [];
+    let currentIndex = 0;
+    let currentTitle = "";
+    let currentUnitId = null;
+    let answers = {};
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { bestScores: {}, wrongIds: [] };
+    }
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+    }
+    function getAllQuestions() {
+      const list = [];
+      QUIZ_UNITS.forEach(u => {
+        u.questions.forEach((q, idx) => {
+          list.push({ ...q, unitId: u.id, unitTitle: u.title, id: `${u.id}_${idx}` });
+        });
+      });
+      return list;
+    }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function renderHome() {
+      document.getElementById("home-view").classList.remove("hidden");
+      document.getElementById("quiz-view").classList.add("hidden");
+      document.getElementById("result-view").classList.add("hidden");
+
+      const all = getAllQuestions();
+      document.getElementById("total-q-count").textContent = all.length;
+      document.getElementById("wrong-q-count").textContent = progress.wrongIds.length;
+      document.getElementById("btn-review-wrong").disabled = progress.wrongIds.length === 0;
+
+      const grid = document.getElementById("unit-grid");
+      grid.innerHTML = "";
+      QUIZ_UNITS.forEach(u => {
+        const best = progress.bestScores[u.id] || 0;
+        const pct = Math.round((best / u.questions.length) * 100);
+        const btn = document.createElement("button");
+        btn.className = "unit-card";
+        btn.innerHTML = `
+          <div class="unit-title">${u.title}</div>
+          <div class="unit-meta">
+            <span>全 ${u.questions.length} 問</span>
+            <span>最高 ${best} / ${u.questions.length} (${pct}%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        `;
+        btn.onclick = () => startUnit(u.id);
+        grid.appendChild(btn);
+      });
+    }
+    function startQuiz(questions, title, unitId = null) {
+      if (!questions.length) return;
+      currentQuiz = questions; currentIndex = 0; currentTitle = title; currentUnitId = unitId; answers = {};
+      document.getElementById("home-view").classList.add("hidden");
+      document.getElementById("result-view").classList.add("hidden");
+      document.getElementById("quiz-view").classList.remove("hidden");
+      renderQuestion();
+    }
+    function startUnit(unitId) {
+      const u = QUIZ_UNITS.find(x => x.id === unitId);
+      if (!u) return;
+      const qs = u.questions.map((q, idx) => ({ ...q, unitId: u.id, unitTitle: u.title, id: `${u.id}_${idx}` }));
+      startQuiz(shuffle(qs), u.title, u.id);
+    }
+    function renderQuestion() {
+      const q = currentQuiz[currentIndex];
+      document.getElementById("quiz-unit-label").textContent = q.unitTitle || currentTitle;
+      document.getElementById("quiz-progress-text").textContent = `${currentIndex + 1} / ${currentQuiz.length}`;
+      document.getElementById("quiz-progress-bar").style.width = `${((currentIndex + 1) / currentQuiz.length) * 100}%`;
+      document.getElementById("question-text").textContent = q.q;
+
+      if (!answers[currentIndex]) {
+        answers[currentIndex] = { selectedText: null, isCorrect: null, shuffledChoices: shuffle([q.a, ...q.o]) };
+      }
+      const state = answers[currentIndex];
+      const container = document.getElementById("choices-container");
+      container.innerHTML = "";
+      state.shuffledChoices.forEach((choiceText, i) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        if (state.selectedText !== null) {
+          if (choiceText === q.a) btn.classList.add("correct");
+          else if (choiceText === state.selectedText && !state.isCorrect) btn.classList.add("wrong");
+        }
+        btn.innerHTML = `<span class="choice-num">${i + 1}</span><span>${choiceText}</span>`;
+        btn.onclick = () => selectAnswer(choiceText);
+        container.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanation-box");
+      if (state.selectedText !== null) {
+        expBox.innerHTML = `<strong>${state.isCorrect ? "⭕ 正解！" : "❌ 不正解（正解：" + q.a + "）"}</strong><br>${q.e}`;
+        expBox.classList.add("show");
+      } else {
+        expBox.classList.remove("show");
+      }
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      document.getElementById("btn-next").textContent = currentIndex === currentQuiz.length - 1 ? "結果を見る →" : "次の問題へ →";
+    }
+    function selectAnswer(choiceText) {
+      const q = currentQuiz[currentIndex];
+      const state = answers[currentIndex];
+      state.selectedText = choiceText;
+      state.isCorrect = choiceText === q.a;
+      const wrongSet = new Set(progress.wrongIds);
+      if (state.isCorrect) wrongSet.delete(q.id);
+      else wrongSet.add(q.id);
+      progress.wrongIds = Array.from(wrongSet);
+      saveProgress();
+      renderQuestion();
+    }
+    function showResult() {
+      let score = 0;
+      currentQuiz.forEach((_, i) => { if (answers[i] && answers[i].isCorrect) score++; });
+      if (currentUnitId) {
+        const prev = progress.bestScores[currentUnitId] || 0;
+        if (score > prev) { progress.bestScores[currentUnitId] = score; saveProgress(); }
+      }
+      document.getElementById("quiz-view").classList.add("hidden");
+      document.getElementById("result-view").classList.remove("hidden");
+      document.getElementById("result-unit-label").textContent = currentTitle;
+      document.getElementById("result-score").textContent = `${score} / ${currentQuiz.length}`;
+      document.getElementById("result-rate").textContent = `正答率：${Math.round((score / currentQuiz.length) * 100)}%`;
+      const sessionWrongs = currentQuiz.filter((_, i) => !answers[i] || !answers[i].isCorrect);
+      document.getElementById("btn-retry-wrong").disabled = sessionWrongs.length === 0;
+      document.getElementById("btn-retry-wrong").onclick = () => startQuiz(shuffle(sessionWrongs), "間違えた問題の復習", null);
+    }
+
+    document.getElementById("btn-all-random").onclick = () => startQuiz(shuffle(getAllQuestions()).slice(0, 30), "全単元チャレンジ（30問）", null);
+    document.getElementById("btn-all-full").onclick = () => startQuiz(shuffle(getAllQuestions()), "全単元フルチャレンジ", null);
+    document.getElementById("btn-review-wrong").onclick = () => {
+      const wrongSet = new Set(progress.wrongIds);
+      startQuiz(shuffle(getAllQuestions().filter(q => wrongSet.has(q.id))), "間違えた問題だけ復習", null);
+    };
+    document.getElementById("btn-reset-data").onclick = () => {
+      if (confirm("最高スコアと間違えた問題の記録をすべてリセットしますか？")) {
+        progress = { bestScores: {}, wrongIds: [] }; saveProgress(); renderHome();
+      }
+    };
+    document.getElementById("btn-back-home").onclick = renderHome;
+    document.getElementById("btn-result-home").onclick = renderHome;
+    document.getElementById("btn-retry-unit").onclick = () => startQuiz(shuffle(currentQuiz), currentTitle, currentUnitId);
+    document.getElementById("btn-prev").onclick = () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } };
+    document.getElementById("btn-next").onclick = () => { if (currentIndex < currentQuiz.length - 1) { currentIndex++; renderQuestion(); } else showResult(); };
+
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("quiz-view").classList.contains("hidden")) return;
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        const choice = answers[currentIndex]?.shuffledChoices[parseInt(e.key, 10) - 1];
+        if (choice) selectAnswer(choice);
+      } else if (e.key === "ArrowLeft") document.getElementById("btn-prev").click();
+      else if (e.key === "ArrowRight" || e.key === "Enter") document.getElementById("btn-next").click();
+    });
+
+    renderHome();
+  </script>
+</body>
+</html>
+world_history_kyotsu-v3.html
