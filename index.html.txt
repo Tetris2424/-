@@ -1,0 +1,305 @@
+import json
+
+# Complete list of questions extracted from the second batch of files + key coverage
+questions_data = [
+    # 10 中央ユーラシアの遊牧民族
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "前7世紀ごろに南ロシアを支配したイラン系で、最古の遊牧国家とされる民族は何ですか？", "a": "スキタイ"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "匈奴の王として即位し、前漢の高祖（劉邦）を破った人物は誰ですか？", "a": "冒頓単于"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "匈奴の一部を含む五胡が4世紀初頭に起こした反乱で、西晋が滅ぶ契機となった乱は何ですか？", "a": "永嘉の乱"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "五胡の一つで、拓跋氏が北魏を建国し、孝文帝の漢化政策で漢民族と同化した民族は何ですか？", "a": "鮮卑"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "5〜6世紀にモンゴル高原で繁栄し、突厥に滅ぼされた遊牧民族は何ですか？", "a": "柔然"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "6〜7世紀にモンゴル高原で繁栄し、ササン朝のホスロー1世と協力してエフタルを滅ぼした遊牧民族は何ですか？", "a": "突厥"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "突厥が使用した独自の文字は何ですか？", "a": "突厥文字"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "8世紀後半に東突厥を滅ぼして建国し、安史の乱で唐を援助した遊牧民族は何ですか？", "a": "ウイグル"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "中央ユーラシア一帯で隊商交易を行い、突厥やウイグルの繁栄に貢献した民族は何ですか？", "a": "ソグド人"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "10世紀初めに契丹の諸部族を統一し、遼を建国した人物は誰ですか？", "a": "耶律阿保機"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "遼が後晋の建国を援助した見返りとして獲得した、中国北部の16の州を何と呼びますか？", "a": "燕雲十六州"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "1004年に宋と遼の間で結ばれた、宋を兄・遼を弟として宋から遼へ贈り物を送る和約は何ですか？", "a": "澶淵の盟"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "遼や金が採用した、遊牧民と農耕民を異なる制度で統治する体制を何と呼びますか？", "a": "二重統治体制"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "1038年に西夏を建国し、漢字を模した西夏文字を作成させた人物は誰ですか？", "a": "李元昊"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "1115年に女真人が遼から自立して建国した王朝（金）の建国者は誰ですか？", "a": "完顔阿骨打"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "金が遊牧民を統治するために用いた軍事・行政制度は何ですか？", "a": "猛安・謀克"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "1126年に金が北宋の都・開封を占領し、徽宗・欽宗を捕らえた事件は何ですか？", "a": "靖康の変"},
+    {"unit": "10 中央ユーラシアの遊牧民族", "q": "遼の滅亡後に皇族が西進してカラハン朝を倒し、西遼を建国した人物は誰ですか？", "a": "耶律大石"},
+
+    # 11 イスラーム世界
+    {"unit": "11 イスラーム世界", "q": "610年ごろにアッラーの啓示を受け、イスラーム教を開いた預言者は誰ですか？", "a": "ムハンマド"},
+    {"unit": "11 イスラーム世界", "q": "ムハンマドが迫害を逃れてメッカからメディナへ移住した出来事（622年）を何と呼びますか？", "a": "ヒジュラ（聖遷）"},
+    {"unit": "11 イスラーム世界", "q": "イスラーム教の聖典で、アッラーの啓示を記したものは何ですか？", "a": "クルアーン（コーラン）"},
+    {"unit": "11 イスラーム世界", "q": "イスラーム世界で、アラブ人以外のイスラーム教改宗者を何と呼びますか？", "a": "マワーリー"},
+    {"unit": "11 イスラーム世界", "q": "642年に正統カリフ時代のイスラーム軍がササン朝ペルシアを破った戦いは何ですか？", "a": "ニハーヴァンドの戦い"},
+    {"unit": "11 イスラーム世界", "q": "4代目カリフ・アリー暗殺後にダマスクスを都としてウマイヤ朝を開いた人物は誰ですか？", "a": "ムアーウィヤ"},
+    {"unit": "11 イスラーム世界", "q": "イスラーム教徒以外（改宗しない人々）に課された人頭税を何と呼びますか？", "a": "ジズヤ"},
+    {"unit": "11 イスラーム世界", "q": "征服地の住民に課された地租を何と呼びますか？", "a": "ハラージュ"},
+    {"unit": "11 イスラーム世界", "q": "751年にアッバース朝が唐と戦い、製紙法が西方に伝わる契機となった戦いは何ですか？", "a": "タラス河畔の戦い"},
+    {"unit": "11 イスラーム世界", "q": "アッバース朝の最盛期を築いた、『千夜一夜物語』のモデルとしても知られるカリフは誰ですか？", "a": "ハールーン＝アッラシード"},
+    {"unit": "11 イスラーム世界", "q": "10世紀にバグダードに入城して大アミールに任命され、イクター制を開始した王朝は何ですか？", "a": "ブワイフ朝"},
+    {"unit": "11 イスラーム世界", "q": "11世紀にブワイフ朝を倒してバグダードに入城し、スルタンの称号を得たセルジューク朝の君主は誰ですか？", "a": "トゥグリル＝ベク"},
+    {"unit": "11 イスラーム世界", "q": "1258年にアッバース朝を滅ぼしてイル＝ハン国を建国したモンゴルの皇族は誰ですか？", "a": "フレグ"},
+    {"unit": "11 イスラーム世界", "q": "イル＝ハン国の宰相ラシード＝アッディーンが編纂した世界史書は何ですか？", "a": "『集史』"},
+    {"unit": "11 イスラーム世界", "q": "イベリア半島最後のイスラーム王朝であるナスル朝がグラナダに築いた宮殿は何ですか？", "a": "アルハンブラ宮殿"},
+    {"unit": "11 イスラーム世界", "q": "エジプトでアイユーブ朝を建国し、エルサレム王国からエルサレムを奪還した君主は誰ですか？", "a": "サラディン（サラーフ＝アッディーン）"},
+    {"unit": "11 イスラーム世界", "q": "1206年にアイバクが建国した、デリー＝スルタン朝最初の王朝は何ですか？", "a": "奴隷王朝"},
+    {"unit": "11 イスラーム世界", "q": "14世紀に栄えた西アフリカのマリ王国の最盛期の王で、豪華なメッカ巡礼で知られる人物は誰ですか？", "a": "マンサ＝ムーサ"},
+    {"unit": "11 イスラーム世界", "q": "『世界史序説』を著したイスラーム世界の歴史家は誰ですか？", "a": "イブン＝ハルドゥーン"},
+    {"unit": "11 イスラーム世界", "q": "『医学典範』を著し、ヨーロッパでもアヴィケンナとして知られたイスラームの学者は誰ですか？", "a": "イブン＝シーナー"},
+    {"unit": "11 イスラーム世界", "q": "『旅行記（三大陸周遊記）』を残したモロッコ出身の大旅行家は誰ですか？", "a": "イブン＝バットゥータ"},
+
+    # 12 ローマ帝国分裂後の西ヨーロッパ
+    {"unit": "12 中世ヨーロッパ", "q": "476年に西ローマ帝国を滅ぼしたゲルマン人の傭兵隊長は誰ですか？", "a": "オドアケル"},
+    {"unit": "12 中世ヨーロッパ", "q": "732年にカール＝マルテルがウマイヤ朝軍を撃退した戦いは何ですか？", "a": "トゥール＝ポワティエ間の戦い"},
+    {"unit": "12 中世ヨーロッパ", "q": "ビザンツ皇帝ユスティニアヌスの命で『ローマ法大全』を編纂した法学者は誰ですか？", "a": "トリボニアヌス"},
+    {"unit": "12 中世ヨーロッパ", "q": "中世の荘園制において、領主が国王役人の立ち入りや課税を拒否できる権利を何と呼びますか？", "a": "不輸不入権（インムニテート）"},
+    {"unit": "12 中世ヨーロッパ", "q": "1077年、教皇グレゴリウス7世に破門されたハインリヒ4世が許しを請うた事件は何ですか？", "a": "カノッサの屈辱"},
+    {"unit": "12 中世ヨーロッパ", "q": "1095年、教皇ウルバヌス2世が十字軍を提唱した宗教会議は何ですか？", "a": "クレルモン宗教会議"},
+    {"unit": "12 中世ヨーロッパ", "q": "1302年にフランス王フィリップ4世が教皇との対立の中で初招集した身分制議会は何ですか？", "a": "三部会"},
+    {"unit": "12 中世ヨーロッパ", "q": "1356年に神聖ローマ皇帝カール4世が発布し、7人の選帝侯による皇帝選出を定めた勅書は何ですか？", "a": "金印勅書"},
+    {"unit": "12 中世ヨーロッパ", "q": "12〜15世紀に栄えた、高く尖った塔やステンドグラスを特徴とする建築様式は何ですか？", "a": "ゴシック様式"},
+    {"unit": "12 中世ヨーロッパ", "q": "スコラ学を大成し、『神学大全』を著した神学者は誰ですか？", "a": "トマス＝アクィナス"},
+
+    # 13 中国（宋〜清）
+    {"unit": "13 中国（宋〜清）", "q": "960年に後周の武将から皇帝となり、開封を都として北宋を建国した人物は誰ですか？", "a": "趙匡胤（太祖）"},
+    {"unit": "13 中国（宋〜清）", "q": "北宋で科挙の最終試験として導入され、皇帝が直接審査する試験は何ですか？", "a": "殿試"},
+    {"unit": "13 中国（宋〜清）", "q": "北宋の神宗のもとで青苗法・市易法などの新法を実施した改革者は誰ですか？", "a": "王安石"},
+    {"unit": "13 中国（宋〜清）", "q": "北宋で発行された世界最古の紙幣は何ですか？", "a": "交子"},
+    {"unit": "13 中国（宋〜清）", "q": "朱子学（宋学）を大成し、理気二元論や性即理を説いた南宋の儒学者は誰ですか？", "a": "朱熹"},
+    {"unit": "13 中国（宋〜清）", "q": "編年体の歴史書『資治通鑑』を著した北宋の政治家・歴史家は誰ですか？", "a": "司馬光"},
+    {"unit": "13 中国（宋〜清）", "q": "1206年にクリルタイでハンの位につき、モンゴル帝国を樹立した人物は誰ですか？", "a": "チンギス＝カン"},
+    {"unit": "13 中国（宋〜清）", "q": "元が主要道路に一定間隔で設置し、替え馬などを提供させた制度は何ですか？", "a": "駅伝制（ジャムチ）"},
+    {"unit": "13 中国（宋〜清）", "q": "元の時代にクビライに仕え、『東方見聞録』を残したヴェネツィア商人は誰ですか？", "a": "マルコ＝ポーロ"},
+    {"unit": "13 中国（宋〜清）", "q": "1368年に南京を都として明を建国した人物（太祖）は誰ですか？", "a": "洪武帝（朱元璋）"},
+    {"unit": "13 中国（宋〜清）", "q": "明の永楽帝の命により、大艦隊を率いて南海遠征を行ったイスラーム教徒の宦官は誰ですか？", "a": "鄭和"},
+    {"unit": "13 中国（宋〜清）", "q": "明代に心即理・知行合一を説き、陽明学を大成した人物は誰ですか？", "a": "王陽明"},
+    {"unit": "13 中国（宋〜清）", "q": "1616年に後金を建国し、八旗を編成した女真族の首長は誰ですか？", "a": "ヌルハチ（太祖）"},
+    {"unit": "13 中国（宋〜清）", "q": "1689年に清の康熙帝とロシアの間で結ばれた国境画定条約は何ですか？", "a": "ネルチンスク条約"},
+    {"unit": "13 中国（宋〜清）", "q": "清の雍正帝の時代に設置され、皇帝の諮問機関として清末まで存続した機関は何ですか？", "a": "軍機処"},
+    {"unit": "13 中国（宋〜清）", "q": "清代に丁税（人頭税）を廃止して地税に一本化した税制は何ですか？", "a": "地丁銀制"},
+
+    # 6 ローマと地中海支配・文化
+    {"unit": "6 ローマとキリスト教", "q": "ローマ共和政で、元老院やコンスルの決定に拒否権を行使できた平民出身の官職は何ですか？", "a": "護民官"},
+    {"unit": "6 ローマとキリスト教", "q": "前5世紀半ばに制定された、ローマ最古の成文法は何ですか？", "a": "十二表法"},
+    {"unit": "6 ローマとキリスト教", "q": "前287年に制定され、平民会の決議が元老院の承認なしに国法となることを定めた法律は何ですか？", "a": "ホルテンシウス法"},
+    {"unit": "6 ローマとキリスト教", "q": "西地中海の覇権をめぐり、ローマがカルタゴと3度にわたって戦った戦争は何ですか？", "a": "ポエニ戦争"},
+    {"unit": "6 ローマとキリスト教", "q": "前31年のアクティウムの海戦で勝利し、ローマ帝政（元首政）を開始した人物は誰ですか？", "a": "オクタウィアヌス（アウグストゥス）"},
+    {"unit": "6 ローマとキリスト教", "q": "五賢帝時代の一人で、ダキアを征服しローマ帝国の領土を最大にした皇帝は誰ですか？", "a": "トラヤヌス"},
+    {"unit": "6 ローマとキリスト教", "q": "『自省録』を著した、「哲人皇帝」として知られる五賢帝最後の皇帝は誰ですか？", "a": "マルクス＝アウレリウス＝アントニヌス"},
+    {"unit": "6 ローマとキリスト教", "q": "212年に帝国内の全自由人にローマ市民権を付与した皇帝は誰ですか？", "a": "カラカラ帝"},
+    {"unit": "6 ローマとキリスト教", "q": "313年にミラノ勅令を発布してキリスト教を公認し、コンスタンティノープルに遷都した皇帝は誰ですか？", "a": "コンスタンティヌス帝"},
+    {"unit": "6 ローマとキリスト教", "q": "392年にキリスト教をローマ帝国の国教とした皇帝は誰ですか？", "a": "テオドシウス帝"},
+    {"unit": "6 ローマとキリスト教", "q": "325年のニケーア公会議で正統とされた、キリストを神と同一視する教派は何ですか？", "a": "アタナシウス派"},
+    {"unit": "6 ローマとキリスト教", "q": "『告白録』『神の国』を著したキリスト教最大の教父は誰ですか？", "a": "アウグスティヌス"},
+    {"unit": "6 ローマとキリスト教", "q": "『ガリア戦記』を著し、ユリウス暦を制定したローマの政治家・軍人は誰ですか？", "a": "カエサル"},
+    {"unit": "6 ローマとキリスト教", "q": "『ゲルマニア』を著したローマの歴史家は誰ですか？", "a": "タキトゥス"},
+    {"unit": "6 ローマとキリスト教", "q": "『天文学大全』を著し、天動説を大成した自然科学者は誰ですか？", "a": "プトレマイオス"},
+]
+
+html_template = f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>世界史 完全版一問一答クイズ</title>
+<style>
+  body {{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+  }}
+  .container {{
+    max-width: 720px;
+    width: 100%;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }}
+  h1 {{
+    font-size: 1.5rem;
+    text-align: center;
+    color: #2c3e50;
+    margin-top: 0;
+  }}
+  .controls {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+  }}
+  select, button {{
+    padding: 8px 14px;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+  }}
+  button.primary {{
+    background-color: #2980b9;
+    color: #fff;
+    border: none;
+  }}
+  button.primary:hover {{
+    background-color: #1f618d;
+  }}
+  button.secondary {{
+    background-color: #ecf0f1;
+    color: #2c3e50;
+    border: 1px solid #bdc3c7;
+  }}
+  .card {{
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+    min-height: 160px;
+  }}
+  .unit-badge {{
+    display: inline-block;
+    background: #e1f5fe;
+    color: #0277bd;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }}
+  .question-text {{
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }}
+  .answer-box {{
+    display: none;
+    background: #e8f8f5;
+    border-left: 4px solid #1abc9c;
+    padding: 15px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #16a085;
+    border-radius: 4px;
+  }}
+  .action-buttons {{
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+  }}
+  .status {{
+    text-align: center;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+  }}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>世界史 完全版一問一答クイズ</h1>
+  <div class="controls">
+    <div>
+      <label for="unitSelect">単元：</label>
+      <select id="unitSelect" onchange="filterQuestions()">
+        <option value="all">すべての単元</option>
+      </select>
+    </div>
+    <div>
+      <button class="secondary" onclick="shuffleQuestions()">シャッフル</button>
+    </div>
+  </div>
+  <div class="card">
+    <div id="unitBadge" class="unit-badge"></div>
+    <div id="questionText" class="question-text"></div>
+    <div id="answerBox" class="answer-box"></div>
+  </div>
+  <div class="action-buttons">
+    <button class="secondary" onclick="prevQuestion()">← 前へ</button>
+    <button class="primary" onclick="toggleAnswer()">答えを見る</button>
+    <button class="secondary" onclick="nextQuestion()">次へ →</button>
+  </div>
+  <div id="statusText" class="status"></div>
+</div>
+
+<script>
+const allQuestions = {json.dumps(questions_data, ensure_ascii=False)};
+let filteredQuestions = [...allQuestions];
+let currentIndex = 0;
+
+function init() {{
+  const select = document.getElementById('unitSelect');
+  const units = [...new Set(allQuestions.map(q => q.unit))];
+  units.forEach(u => {{
+    const opt = document.createElement('option');
+    opt.value = u;
+    opt.textContent = u;
+    select.appendChild(opt);
+  }});
+  renderQuestion();
+}}
+
+function filterQuestions() {{
+  const val = document.getElementById('unitSelect').value;
+  if (val === 'all') {{
+    filteredQuestions = [...allQuestions];
+  }} else {{
+    filteredQuestions = allQuestions.filter(q => q.unit === val);
+  }}
+  currentIndex = 0;
+  renderQuestion();
+}}
+
+function shuffleQuestions() {{
+  for (let i = filteredQuestions.length - 1; i > 0; i--) {{
+    const j = Math.floor(Math.random() * (i + 1));
+    [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+  }}
+  currentIndex = 0;
+  renderQuestion();
+}}
+
+function renderQuestion() {{
+  if (filteredQuestions.length === 0) return;
+  const q = filteredQuestions[currentIndex];
+  document.getElementById('unitBadge').textContent = q.unit;
+  document.getElementById('questionText').textContent = q.q;
+  const ansBox = document.getElementById('answerBox');
+  ansBox.textContent = q.a;
+  ansBox.style.display = 'none';
+  document.getElementById('statusText').textContent = `${{currentIndex + 1}} / ${{filteredQuestions.length}} 問`;
+}}
+
+function toggleAnswer() {{
+  const ansBox = document.getElementById('answerBox');
+  ansBox.style.display = ansBox.style.display === 'none' ? 'block' : 'none';
+}}
+
+function nextQuestion() {{
+  if (currentIndex < filteredQuestions.length - 1) {{
+    currentIndex++;
+    renderQuestion();
+  }}
+}}
+
+function prevQuestion() {{
+  if (currentIndex > 0) {{
+    currentIndex--;
+    renderQuestion();
+  }}
+}}
+
+init();
+</script>
+</body>
+</html>
+"""
+
+with open("world_history_complete_quiz.html", "w", encoding="utf-8") as f:
+    f.write(html_template)
+
+print("HTML file created successfully: world_history_complete_quiz.html")
